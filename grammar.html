@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#edf3e9">
+<title>文法研究室｜ことばの魔法使い</title>
+<style>
+:root{--ink:#40564f;--muted:#87988d;--paper:#fffdf5;--green:#e6efe4;--deep:#789889;--gold:#d6b879;--line:#e5eadf;--lav:#eee8f2}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 0%,#fffdf5,transparent 38%),linear-gradient(135deg,#e9f0e7,#eef0eb 60%,#f2ebed);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{outline:3px solid #b99bce;outline-offset:3px}
+.app{max-width:1000px;margin:auto;padding:26px 20px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.back{background:#ffffffc9;border:1px solid white;border-radius:18px;padding:10px 15px;font-size:13px;text-decoration:none;color:inherit}.eyebrow{font-size:10px;letter-spacing:.22em;color:#94a397}.hero{text-align:center;margin:34px 0 25px}.hero h1{font-family:Georgia,serif;font-weight:500;font-size:clamp(27px,5vw,40px);color:#668272;margin:8px 0}.hero p{font-size:13px;color:#8c9b90;margin:0}
+.tabs{display:flex;gap:8px;justify-content:center;margin:22px 0 25px;flex-wrap:wrap}.tab{padding:10px 18px;border-radius:24px;background:#ffffffa8;border:1px solid white;font-size:13px}.tab.active{background:#7f9d8b;color:white}
+.layout{display:grid;grid-template-columns:280px 1fr;gap:18px;align-items:start}.box{background:#ffffffc9;border:1px solid white;border-radius:22px;padding:20px;box-shadow:0 10px 28px #647b6810}.box h2{font-family:Georgia,serif;font-weight:500;color:#668272;font-size:21px;margin:0 0 14px}.pattern-list{display:grid;gap:8px}.pattern{padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left}.pattern small{display:block;color:#9aa69b;font-size:10px;margin-top:4px}.pattern.active{border-color:#a9c0ad;background:#edf4eb}.detail{min-height:380px}.tag{display:inline-block;background:#f0eadb;color:#9b875a;border-radius:20px;padding:5px 10px;font-size:10px}.detail h2{font-size:34px;margin:12px 0 4px;color:#587564}.sub{color:#91a095;font-size:12px}.meaning{background:#f2f6ef;border-radius:14px;padding:15px;margin:18px 0;line-height:1.8}.detail h3{font-size:13px;color:#789083;margin:20px 0 8px}.example{background:#fff;border:1px solid #edf0e8;border-radius:13px;padding:12px 14px;margin:8px 0;line-height:1.8}.example span{display:block;color:#9aa69b;font-size:12px}.form{font-family:Georgia,serif;color:#6d8376;background:#f7f3e9;padding:12px;border-radius:12px;font-size:15px}.related{display:flex;gap:7px;flex-wrap:wrap}.related button{background:#f1edf5;border-radius:18px;padding:7px 11px;font-size:12px}
+.quiz-wrap{max-width:720px;margin:auto}.quiz-meta{display:flex;justify-content:space-between;color:#92a095;font-size:12px}.progress{height:6px;background:#edf0e8;border-radius:9px;overflow:hidden;margin:12px 0 22px}.progress span{display:block;height:100%;background:#9bb6a0;width:0;transition:width .2s}.question{font-size:19px;line-height:1.9;text-align:center;background:#fff;border:1px solid #edf0e8;border-radius:18px;padding:25px 18px;margin:16px 0}.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}.choice{padding:14px;border:1px solid var(--line);border-radius:13px;background:#fff;text-align:left}.choice:hover{background:#f2f6ef}.choice.correct{border-color:#8db39a;background:#eaf4eb}.choice.wrong{border-color:#d8aaa0;background:#fbefec}.feedback{display:none;margin-top:14px;padding:15px;border-radius:14px;background:#f1f5ee;line-height:1.8;font-size:13px}.feedback.show{display:block}.actions{display:flex;justify-content:center;gap:10px;margin-top:18px;flex-wrap:wrap}.primary{background:#7f9d8b;color:white;padding:11px 23px;border-radius:24px}.secondary{background:#f0f2eb;padding:11px 20px;border-radius:24px}.muted{font-size:12px;color:#97a398;text-align:center;margin-top:18px}.result{text-align:center;padding:28px}.result strong{font-size:38px;color:#668272;font-family:Georgia,serif}
+@media(max-width:720px){.app{padding:18px 13px 35px}.layout{grid-template-columns:1fr}.pattern-list{grid-template-columns:1fr 1fr}.detail{min-height:0}.choices{grid-template-columns:1fr}.hero{margin:26px 0 18px}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><a class="back" href="index.html">← 回到小屋</a><span class="eyebrow">KOTOBA NO MAHOUTSUKAI</span></header>
+<section class="hero"><div class="eyebrow">GRAMMAR GARDEN · 文法花园</div><h1>让文法彼此连接</h1><p>理解一个表达，再看看它与其他表达有什么不同。</p></section>
+<div class="tabs"><button class="tab active" id="studyTab" onclick="setMode('study')">文法图鉴</button><button class="tab" id="quizTab" onclick="setMode('quiz')">练习小测</button></div>
+<section id="studyView" class="layout">
+<aside class="box"><h2>文法目录 <span class="eyebrow">N3 · DEMO</span></h2><div id="patternList" class="pattern-list"></div></aside>
+<article class="box detail" id="detail"></article>
+</section>
+<section id="quizView" class="quiz-wrap" hidden>
+<div class="box">
+<div class="quiz-meta"><span id="quizCount">练习 1 / 5</span><span id="score">正确 0</span></div><div class="progress"><span id="progressBar"></span></div>
+<div id="quizContent"></div>
+</div><p class="muted">练习题为本项目原创示例，用于验证题目、反馈和复习流程。</p>
+</section>
+<footer class="muted">A SMALL WORLD OF WORDS · GRAMMAR MODULE V0.1</footer>
+</main>
+<script>
+const patterns=[
+{id:"wake",name:"〜わけがない",meaning:"绝不可能……；不可能……",formation:"普通形 + わけがない（ナ形容词／名词：なわけがない）",note:"说话人根据常识、事实或已有判断，强烈否定某种可能性。语气比单纯的「ない」更强。",examples:[["あのまじめな人が、約束を忘れるわけがない。","那么认真的人，不可能忘记约定。"],["こんなに簡単な問題、子どもでもできないわけがない。","这么简单的问题，连小孩子也不可能做不到。"]],related:["wake-d"],tip:"注意：它表达的是说话人的强烈判断，不是客观证明。"},
+{id:"wake-d",name:"〜わけだ",meaning:"难怪……；也就是说……；当然……",formation:"普通形 + わけだ（ナ形容词／名词：なわけだ）",note:"根据前面的事实或理由，得出一个自然的结论，也常用于表示理解后的恍然大悟。",examples:[["毎日練習しているんですね。上手なわけだ。","原来你每天都练习啊，难怪这么熟练。"],["今日は祝日だから、銀行が休みなわけだ。","今天是假日，所以银行休息是理所当然的。"]],related:["wake"],tip:"和「わけがない」不要混淆：一个表示有理由的结论，一个表示强烈否定可能性。"},
+{id:"kawari",name:"〜かわりに",meaning:"代替……；作为交换；虽然……但是……",formation:"动词普通形／名词 + の + かわりに；ナ形容词 + な + かわりに",note:"常见用法有三种：用A替代B；做A作为得到B的交换；A有某种优点，同时也有相应的另一面。要结合上下文判断。",examples:[["今日は母のかわりに、私が料理します。","今天我代替妈妈做饭。"],["この部屋は狭いかわりに、家賃が安い。","这个房间虽然小，但房租便宜。"]],related:[],tip:"看到「かわりに」先判断前后是替代关系、交换关系，还是优缺点对照。"},
+{id:"bakari",name:"〜ばかりだ",meaning:"不断……；越来越……（变化朝一个方向发展）",formation:"动词辞书形 + ばかりだ",note:"表示某种变化持续朝同一个方向发展，常与「増える」「悪くなる」「高くなる」等变化动词搭配。",examples:[["物価は上がるばかりで、生活が大変だ。","物价一个劲儿地上涨，生活很不容易。"],["仕事が増えるばかりで、休む時間がない。","工作只是不停增加，没有休息时间。"]],related:[],tip:"这里的「ばかり」不是「只有」的意思，而是强调变化不断持续。"}
+];
+const questions=[
+{sentence:"あの人がそんなうそをつく（　　　）。いつも正直だから。",options:["わけがない","わけだ","かわりに","ばかりだ"],answer:0,why:"后句「いつも正直だから」给出理由，支持说话人强烈否定这种可能性，因此用「わけがない」。",pattern:"wake"},
+{sentence:"毎日少しずつ練習していたんですね。上手になった（　　　）。",options:["わけがない","わけだ","かわりに","ばかりだ"],answer:1,why:"根据「每天一点点练习」得出「难怪变熟练了」的结论，用「わけだ」。",pattern:"wake-d"},
+{sentence:"この仕事は給料が高い（　　　）、残業も多い。",options:["わけがない","わけだ","かわりに","ばかりだ"],answer:2,why:"前后说明工作的优缺点：工资高，但加班也多。这里是「〜かわりに」表示相反的一面。",pattern:"kawari"},
+{sentence:"最近、仕事が増える（　　　）で、毎日忙しい。",options:["わけがない","わけだ","かわりに","ばかりだ"],answer:3,why:"「増えるばかりだ」表示增加的趋势不断持续。",pattern:"bakari"},
+{sentence:"こんなに遠い場所まで、歩いて行ける（　　　）。",options:["わけがない","わけだ","かわりに","ばかりだ"],answer:0,why:"说话人认为距离这么远，不可能走着去，因此使用「わけがない」。",pattern:"wake"}
+];
+let selected=0,mode="study",order=[],qi=0,correct=0,answered=false;
+const $=id=>document.getElementById(id);
+function renderList(){$("patternList").innerHTML=patterns.map((p,i)=>'<button class="pattern '+(i===selected?'active':'')+'" onclick="selectPattern('+i+')">'+p.name+'<small>'+p.meaning+'</small></button>').join("")}
+function renderDetail(){const p=patterns[selected];$("detail").innerHTML='<span class="tag">JLPT N3 · 文法</span><h2>'+p.name+'</h2><div class="sub">核心意思与使用方法</div><div class="meaning"><b>意思：</b>'+p.meaning+'<br>'+p.note+'</div><h3>接续方式</h3><div class="form">'+p.formation+'</div><h3>例句</h3>'+p.examples.map(x=>'<div class="example">'+x[0]+'<span>'+x[1]+'</span></div>').join("")+'<h3>记忆提醒</h3><div class="example">'+p.tip+'</div>'+(p.related.length?'<h3>关联文法</h3><div class="related">'+p.related.map(id=>{const q=patterns.find(x=>x.id===id);return '<button onclick="openRelated(\''+id+'\')">'+q.name+'</button>'}).join("")+'</div>':'')}
+function selectPattern(i){selected=i;renderList();renderDetail()}
+function openRelated(id){const i=patterns.findIndex(p=>p.id===id);if(i>=0)selectPattern(i)}
+function setMode(m){mode=m;$("studyView").hidden=m!=="study";$("quizView").hidden=m!=="quiz";$("studyTab").classList.toggle("active",m==="study");$("quizTab").classList.toggle("active",m==="quiz");if(m==="quiz")startQuiz()}
+function startQuiz(){order=[...questions.keys()].sort(()=>Math.random()-.5);qi=0;correct=0;renderQuestion()}
+function renderQuestion(){answered=false;if(qi>=order.length){$("quizContent").innerHTML='<div class="result"><div class="eyebrow">PRACTICE COMPLETE</div><strong>'+correct+' / '+order.length+'</strong><p>这次练习完成了。可以再试一次，也可以回到文法图鉴查看知识点。</p><div class="actions"><button class="primary" onclick="startQuiz()">再练一次</button><button class="secondary" onclick="setMode(\'study\')">查看文法</button></div></div>';$("quizCount").textContent="练习完成";$("progressBar").style.width="100%";return}
+const q=questions[order[qi]];$("quizCount").textContent="练习 "+(qi+1)+" / "+order.length;$("score").textContent="正确 "+correct;$("progressBar").style.width=(qi/order.length*100)+"%";
+$("quizContent").innerHTML='<div class="eyebrow">QUESTION '+String(qi+1).padStart(2,"0")+'</div><div class="question">'+q.sentence+'</div><div class="choices">'+q.options.map((o,i)=>'<button class="choice" onclick="answer('+i+')" id="choice'+i+'">'+(i+1)+'.　'+o+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary" id="nextQuestion" onclick="nextQuestion()" disabled>下一题 →</button><button class="secondary" onclick="openPatternFromQuiz()">查看相关文法</button></div>'}
+function answer(i){if(answered)return;answered=true;const q=questions[order[qi]];if(i===q.answer)correct++;q.options.forEach((o,n)=>{const b=$("choice"+n);if(n===q.answer)b.classList.add("correct");else if(n===i)b.classList.add("wrong");b.disabled=true});$("feedback").classList.add("show");$("feedback").innerHTML=(i===q.answer?"✧ 回答正确！":"再看看这个区别。正确答案是「"+q.options[q.answer]+"」。")+"<br>"+q.why;$("nextQuestion").disabled=false;$("score").textContent="正确 "+correct}
+function nextQuestion(){qi++;renderQuestion()}
+function openPatternFromQuiz(){const q=questions[order[qi]];const i=patterns.findIndex(p=>p.id===q.pattern);if(i>=0)selected=i;renderList();renderDetail();setMode("study")}
+renderList();renderDetail();
+</script></body></html>
