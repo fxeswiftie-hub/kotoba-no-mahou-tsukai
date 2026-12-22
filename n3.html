@@ -25,6 +25,7 @@ function menu(){
  active=false
  const d=due(),last=db.last
  draw('<center><div class="fish"></div><small>文法花园　·　N3</small><h1>云间小课</h1>先说答案，再看选项</center><hr>'+
+ btn('旧知寻宝　·　01 — 33 全章复习','hub()','go')+btn('新课　·　くらい／ほど／だらけ','teach()')+'<hr>'+
  (d.length?btn('到期复习　·　'+d.length+' 项','start(due())','go'):'')+
  '<small>第一课　·　租房的取舍　／　2 个语法 + 3 个词</small>'+btn('找一间小屋　›','start([0,1,2,3,4])','go')+
  '<small>第二课　·　意料之外　／　1 个语法 + 2 个词</small>'+btn('新人的拿手好戏　›','start([5,6,7])')+
@@ -55,5 +56,87 @@ function report(arr){
  let first=arr.filter(x=>!x[2]),weak=first.filter(x=>x[1]).map(x=>x[0]),names=['独立想起','借助提示','还没记住']
  draw('<center><small>本轮记录　·　按首次表现统计</small><h1>独立想起 '+(first.length-weak.length)+' / '+first.length+'</h1></center>'+first.map(([i,g])=>{let r=arr.find(x=>x[0]===i&&x[2]);return '<div class="record"><div class="row"><b>'+items[i][0]+'</b><span>'+names[g]+'</span></div>'+(r?'<small>换句后　'+names[r[1]]+'</small>':'')+'</div>'}).join('')+'<p class="note">'+(local?'未记住的约 10 分钟后复习，借助提示或重练答对的明天再试。独立想起的按 1、3、7、14 天逐步拉长间隔。':'当前浏览器无法存储进度，请截图。')+'</p>'+(weak.length?btn('只练首次卡住的内容','start(['+weak+'])'):'')+btn('回到选课','menu()','go'))
 }
-menu()
+// No textbook examples. Fields: answer | prompt | context | distractors | second context.
+const lessons=`せいで|寝坊した＿、バスに乗り遅れた。|把坏结果归因于某件事。|おかげで|とおりに|大雨の＿、試合が中止になった。
+おかげで|助けてくれた＿、間に合ったよ。|对带来好结果的原因表示感谢。|せいで|まま|地図の＿、迷わずに着いた。
+もの|「どうして食べないの？」「だって、辛いんだ＿。」|口语中为自己解释理由。|ために|以来|「もう帰るの？」「だって、眠いんだ＿。」
+ため|工事の＿、この道は通れません。|公告里客观说明原因。|とおり|まま|強風の＿、船は出ません。
+のだから|明日は試験な＿、今日は早く寝なさい。|用对方也知道的事实劝告或鼓励。|まま|にとって|自分で決めた＿、最後までやろう。
+をきっかけに|一枚の写真＿、旅を始めた。|某件事促成了新行动。|にとって|として|留学＿、料理に興味を持った。
+わけだ|「彼はプロだよ」「なるほど、上手な＿。」|知道原因后恍然大悟。|わけがない|まま|「今日は祝日だよ」「道がすいている＿。」
+以来|卒業して＿、一度も会っていない。|从那时起一直如此。|をきっかけに|に対して|日本に来て＿、毎日日記を書いている。
+によって|地震＿、多くの橋が壊れた。|前面的名词表示造成损害的原因。|にとって|について|台風＿、木が何本も倒れた。
+まま|靴を履いた＿、部屋に入った。|保持原来的状态。|つつ|ほど|電気をつけた＿、寝てしまった。
+つつ|地図を見＿、山道を歩いた。|两个动作同时进行，接ます形去ます。|まま|以来|音楽を聞き＿、手紙を書いた。
+とともに|日の出＿、鳥が鳴き始めた。|两个事件同时发生。|にとって|について|卒業＿、故郷に帰った。
+つつある|この町の人口は減り＿。|变化正在逐渐发生。|ままだ|ばかりだ|古い習慣が消え＿。
+ほど|読めば読む＿、面白くなる。|与前面的ば呼应，越……越……。|まま|ため|練習すればする＿、上手になる。
+にしたがって|山を登る＿、気温が下がった。|随着一种变化，另一件事也发生变化。|に対して|として|年を取る＿、朝早く目が覚めるようになった。
+ばかりだ|何もしなければ、状況は悪くなる＿。|强调一直朝坏的方向发展。|つつある|ままに|薬を飲んでも、痛みは強くなる＿。
+として|私は通訳＿、会議に参加した。|说明以什么身份参加。|にとって|について|彼は代表＿、意見を述べた。
+にとって|私＿、家族が一番大切だ。|从某人的角度作价值判断。|として|について|学生＿、この出費は大きい。
+に基づいて|実際の事件＿、映画を作った。|以事实为创作依据。|にとって|として|調査の結果＿、計画を立てた。
+を中心に|駅＿、店が集まっている。|空间上围绕一个中心。|にとって|のせいで|広場＿、町が広がっている。
+とおりに|先生が書いた＿、名前を書いてください。|照着示范做。|以来|反面|私が言った＿、並べてください。
+という|これは「こもれび」＿名前のお茶です。|介绍名称。|に対して|にとって|「星の庭」＿店で働いています。
+に対して|店員は客＿、丁寧に挨拶した。|指出行为指向的对象。|について|にとって|先生は生徒＿、公平に接している。
+について|今日は日本の祭り＿話します。|提出谈论的话题，回答时用「つ」提示自己。|にとって|として|将来＿、家族と話し合った。
+に関して|入学手続き＿、ご質問はありますか。|询问有关某事的内容，较正式，用「関」。|にとって|として|契約＿、一点確認したいです。
+わけではない|甘い物が全部嫌いな＿。ケーキは好きだ。|否定一个过于绝对的推断。|わけだ|はずだ|毎日料理する＿。外食する日もある。
+ながらも|彼は学生であり＿、会社を経営している。|虽然……却……，与预期不同。|まま|以来|彼女は忙しい＿、毎日手紙を書いてくれる。
+かわりに|この部屋は広い＿、家賃が高い。|有得有失，需要权衡优点和代价。|とおりに|たびに|この仕事は給料が高い＿、休みが少ない。
+反面|一人暮らしは自由な＿、寂しさもある。|突出同一件事的两面。|以来|とおり|ネットは便利な＿、危険もある。
+ようがない|住所が分からず、手紙の送り＿。|缺少必要条件，找不到办法。|がたい|ばかりだ|手がかりがなく、探し＿。
+がたい|親友を裏切るなんて、許し＿。|感情上难以接受。|つつある|ばかりだ|こんな話は信じ＿。
+ずに|朝ご飯を食べ＿、家を出た。|没做前项就做后项。|たまま|つつある|傘を持た＿、出かけた。
+はずがない|彼は今海外にいる。ここにいる＿。|根据已知事实强烈否定，也可说「わけがない」。|わけだ|ばかりだ|この箱は空だ。重い＿。
+くらい|昨日は立っていられない＿疲れた。|用一个具体例子说明程度。口语里常用，ほど也可以。|まま|以来|ほっぺたが落ちる＿おいしい。
+ほど|声が出ない＿驚いた。|用结果表现程度。这里也可换くらい。|として|まま|涙が出る＿笑った。
+だらけ|雨の中で遊んで、靴が泥＿になった。|名词后表示满是某物，常带负面感受。|について|にとって|急いで書いたので、作文は間違い＿だ。`.split('\n').map(x=>x.split('|'))
+const sections=['原因与理由','状态与变化','立场与基准','逆接与否定','程度与强调']
+const chapter=i=>i<9?0:i<16?1:i<25?2:i<33?3:4
+const recordKey='garden.review.36b'
+let r
+try{r=JSON.parse(localStorage.getItem(recordKey))}catch{}
+function keep(){try{localStorage.setItem(recordKey,JSON.stringify(r))}catch{local=false}}
+function hub(){
+ draw('<center><small>文法花园　·　N3</small><h1>旧知寻宝</h1><p>读句子，先说出空缺的表达。</p></center>'+
+ (r?btn(r.queue.length?'继续上次练习':'看上次记录','runRound()','go'):'')+
+ btn('全章复习　01 — 33','begin(0,33)','go')+btn('只到「わけではない」　01 — 26','begin(0,26)')+
+ '<hr><small>按章短练</small>'+[[0,9],[9,16],[16,25],[25,33]].map(([s,e],j)=>btn(sections[j]+'　·　'+(e-s)+' 题','begin('+s+','+e+')')).join('')+
+ '<hr>'+btn('新课　34 — 36','teach()')+btn('返回云间小课','menu()','light')+'<p class="note">开始新一轮会替换上次的寻宝记录。仅保存在本浏览器。</p>')
+}
+function begin(s,e){if(r?.queue.length&&!confirm('还有未完成的题，确定重新开始吗？'))return;r={queue:Array.from({length:e-s},(_,j)=>s+j),log:[],prev:[],newLesson:s===33};keep();runRound()}
+function teach(){
+ draw('<small>教材 P156　·　程度与强调</small><h2>有多累？累到站不住。</h2><div class="jp">立っていられない<b>くらい</b>疲れた。<br>立っていられない<b>ほど</b>疲れた。</div><p>这里两种都自然。前半句用来说明累到什么程度。换成你自己的经历说一句。</p>'+btn('先练这两个','begin(33,35)','go')+'<hr><h2>鞋上沾满了什么？</h2><div class="jp">靴が泥<b>だらけ</b>だ。</div>名词＋だらけ，满是……。多带负面感受。试着把「泥」换成「傷」。'+btn('三个一起练','begin(33,36)')+btn('返回选课','hub()','light'))
+}
+function runRound(hint=false,choose=false){
+ if(!r.queue.length)return results()
+ const i=r.queue[0],a=lessons[i],n=r.log.length,total=n+r.queue.length
+ let options=[a[0],a[3],a[4]]
+ for(let k=2;k>0;k--){let j=Math.floor(Math.random()*(k+1));[options[j],options[k]]=[options[k],options[j]]}
+ draw('<header>'+btn('‹ 选课','hub()','light')+'<small>'+sections[chapter(i)]+'　'+(n+1)+' / '+total+'</small></header><div class="bar"><div style="width:'+100*n/total+'%"></div></div><div class="jp" lang="ja">'+(r.prev.length?a[5]:a[1]).replace('＿','<b>（　）</b>')+'</div>'+
+ (hint?'<div class="tip">'+a[2]+'</div>':'')+
+ (choose?options.map(x=>btn(x,'checkRound('+(x===a[0]?1:2)+')')).join(''):btn('说好了，核对答案','checkRound('+(hint?4:3)+')','go')+(!hint?btn('给我一点提示','runRound(true)'):'')+btn('看三个选项','runRound('+hint+',true)'))+btn('想不起来','checkRound(2)','light')+
+ (n?btn('先看记录','results()','light'):''))
+}
+function checkRound(m){
+ const i=r.queue[0],a=lessons[i]
+ draw('<small>第 '+(i+1)+' 项　·　'+(['','借助选项答对了','再记一次','核对口答','核对口答'][m])+'</small><div class="jp" lang="ja">'+(r.prev.length?a[5]:a[1]).replace('＿','<b>'+a[0]+'</b>')+'</div><p>'+a[2]+'</p>'+
+ (m>=3?'<p class="note">口答由老师核对。意思和接续都合适的其他说法也算对。</p>'+btn('说对了','markRound('+(m-3)+')','go')+btn('还没想起来','markRound(2)'):btn('继续','markRound('+m+')','go')))
+}
+function markRound(g){r.log.push([r.queue.shift(),g]);keep();runRound()}
+function retryRound(){r={prev:r.log,log:[],queue:r.log.filter(x=>x[1]).map(x=>x[0]),newLesson:r.newLesson};keep();runRound()}
+function results(){
+ let a=r.prev.length?r.prev:r.log,weak=a.filter(x=>x[1]),right=a.length-weak.length
+ const labels=['独立想起','借助提示','还没想起']
+ draw('<small>第一轮记录　·　已练 '+a.length+' 项</small><h2>独立想起 '+right+' / '+a.length+'</h2>'+
+ (r.queue.length?btn('继续本轮','runRound()','go'):'')+
+ (!r.queue.length&&!r.prev.length&&weak.length?btn('换句重练　'+weak.length+' 项','retryRound()','go'):'')+
+ (!r.newLesson?btn('看新课　34 — 36','teach()'):'')+
+ '<small>开始新课练习会替换记录，可先截图。</small>'+
+ [...weak,...a.filter(x=>!x[1])].map(([i,g])=>{let again=r.prev.length&&r.log.find(x=>x[0]===i);return '<div class="record"><div class="row">'+(i+1)+'　'+lessons[i][0]+'<span>'+labels[g]+'</span></div>'+(again?'<small>换句后　'+labels[again[1]]+'</small>':'')+'</div>'}).join('')+btn('返回选课','hub()'))
+}
+
+if(location.hash==='#review')hub();else menu()
 </script></html>
