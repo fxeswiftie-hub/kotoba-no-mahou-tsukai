@@ -1,101 +1,127 @@
-<!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#e8f1ee">
-<title>ことばの魔法使い｜言葉の魔法使い</title>
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ことばの魔法使い · 云上词书</title>
+<link rel="preload" as="image" href="garden.png">
 <style>
-:root{--ink:#63564e;--muted:#9b8f82;--paper:#fff9ed;--gold:#cba66e;--lilac:#aaa0d1;--sage:#9ab7a8}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;color:var(--ink);font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif;background:#e9f2ef;overflow-x:hidden}
-button{font:inherit;cursor:pointer;border:0;color:inherit}button:focus-visible{outline:3px solid #a89bd1;outline-offset:4px}
-.world{min-height:100vh;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#dcecf1 0%,#eff4eb 48%,#f8eee2 100%)}
-.sky{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.haze{position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 48%,#fff9edc9 0,transparent 48%),linear-gradient(180deg,#ffffff24,transparent 40%,#f8eee2a8)}
-.app{max-width:1600px;margin:auto;min-height:100vh;padding:18px 28px 30px;position:relative}
-.topbar{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:4}
-.profile{display:flex;align-items:center;gap:14px;background:#fff9edc9;border:1px solid #fff;border-radius:60px;padding:7px 15px 7px 7px;box-shadow:0 5px 20px #8a9e9a22;backdrop-filter:blur(8px)}
-.avatar{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,#f7f5e9,#d9e8e6 65%,#b7d0d0);border:3px solid #fff;box-shadow:inset 0 0 0 1px #d8c59f;font-size:39px;color:#657c83}
-.profile-name{font-family:Georgia,serif;font-size:13px;color:#8c7864;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(115px,1fr));gap:6px 9px;margin-top:6px}
-.stat{display:flex;align-items:center;gap:7px;border:1px solid #e9d9c3;background:#fffaf1;border-radius:20px;padding:4px 9px;font-size:12px;color:#887969;box-shadow:0 2px 5px #947f6414}
-.stat b{font-family:Georgia,serif;font-size:15px;color:#665d59;font-weight:600}
-.stat i{font-style:normal;font-size:16px}
-.nav{display:flex;gap:15px}.nav button{width:78px;height:84px;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#796b5c;font-family:serif;font-size:14px;text-shadow:0 1px #fff}
-.nav .nav-icon{font-size:43px;line-height:1.1;filter:drop-shadow(0 4px 4px #7d827522)}
-.brand{text-align:center;margin:4px 0 -5px;position:relative;z-index:1}.brand small{font-family:Georgia,serif;letter-spacing:.28em;font-size:11px;color:#9a8e81}.brand h1{font-family:"Yu Mincho",serif;font-weight:500;font-size:clamp(18px,2.1vw,27px);letter-spacing:.14em;margin:5px 0;color:#8d7968}.brand p{font-size:12px;color:#a99b8c;margin:0}
-.stage{max-width:1120px;margin:0 auto;position:relative;padding:12px 0 0}
-.book-wrap{position:relative;filter:drop-shadow(0 22px 22px #697b7333)}
-.book{position:relative;display:grid;grid-template-columns:1fr 1fr;min-height:520px;padding:22px 25px 26px;border-radius:34px 30px 38px 32px;background:linear-gradient(90deg,#b9a58b 0,#e6d6b8 2%,#fff4dc 5%,#f8e9cc 48%,#d4bd99 50%,#fff2d7 53%,#f9edda 96%,#b49d7e 100%);box-shadow:inset 0 0 0 2px #fff9e9,inset 0 0 0 5px #dfcba8,0 8px 20px #796b5230}
-.book:before,.book:after{content:"";position:absolute;left:2%;right:2%;height:13px;border-radius:50%;background:linear-gradient(#cbb896,#fff4dc,#c9b18d);z-index:-1}.book:before{bottom:-8px}.book:after{bottom:-15px;left:5%;right:5%;opacity:.7}
-.page{position:relative;overflow:hidden;min-height:468px;padding:34px 34px 28px;background:radial-gradient(ellipse at 50% 50%,#fffdf6 0,#fff8eb 74%,#f1e4ce 100%);border:1px solid #ead7b7}
-.left{border-radius:20px 5px 5px 17px;border-right:0}.right{border-radius:5px 20px 17px 5px;border-left:0}
-.page:before{content:"";position:absolute;inset:11px;border:1px solid #ead4ad;border-radius:14px;pointer-events:none;opacity:.7}
-.page:after{content:"✿　　✧　　❀";position:absolute;bottom:15px;left:0;right:0;text-align:center;color:#d9c39b;letter-spacing:1.2em;font-size:13px;opacity:.75}
-.spine{position:absolute;z-index:2;left:50%;top:22px;bottom:22px;width:28px;transform:translateX(-50%);background:linear-gradient(90deg,#c7ad88aa,#fff7e8,#c4a980aa);border-radius:50%;box-shadow:0 0 12px #8d765633}
-.kicker{font-family:Georgia,serif;text-align:center;font-size:10px;letter-spacing:.2em;color:#b8a68b;position:relative;z-index:1}
-.art{height:330px;position:relative;display:grid;place-items:center}
-.orb{position:absolute;width:255px;height:255px;border-radius:50%;background:radial-gradient(circle,#f5f0df 0 30%,#e5eee8a8 55%,transparent 72%)}
-.spirit{position:relative;z-index:1;font-size:clamp(115px,15vw,185px);color:#8bbbc0;filter:drop-shadow(0 9px 8px #90b9b944);transform:rotate(-9deg)}
-.sparkle{position:absolute;color:#d9b976;font-size:24px}.s1{top:42px;left:22%}.s2{top:90px;right:20%}.s3{bottom:48px;right:30%}
-.art-note{text-align:center;font-family:"Yu Mincho",serif;color:#a79884;font-size:14px;letter-spacing:.05em}
-.word-label{text-align:center;margin-top:19px;color:#a58f77;font-family:"Yu Mincho",serif;font-size:14px;letter-spacing:.22em}
-.word{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;text-align:center;font-size:clamp(58px,7vw,86px);line-height:1.15;color:#514b4b;letter-spacing:.12em;margin:13px 0 0}
-.reading{text-align:center;font-family:"Yu Mincho",serif;font-size:19px;color:#897d72;margin-top:4px}
-.sound{display:inline-grid;place-items:center;vertical-align:middle;margin-left:16px;width:47px;height:47px;border-radius:50%;background:#f6f1eb;border:1px solid #e8d9c7;color:#8796b8;font-size:24px;box-shadow:0 3px 7px #84775b22}
-.meaning{display:flex;align-items:center;justify-content:center;gap:13px;margin:28px 0 16px;font-size:18px;color:#72645b}
-.meaning span{font-size:13px;padding:6px 15px;border-radius:25px;background:#eeebf6;border:1px solid #dcd4ec;color:#9588b4}
-.example{text-align:center;font-family:"Yu Mincho",serif;font-size:19px;color:#76675e;line-height:1.7}
-.translation{text-align:center;font-size:13px;color:#a29384;margin-top:3px}
-.learn-btn{display:flex;align-items:center;justify-content:center;gap:20px;margin:35px auto 0;min-width:270px;padding:13px 27px;border-radius:35px;background:linear-gradient(180deg,#b8addd,#9188c5);border:2px solid #e9d9bd;color:#fff;font-family:"Yu Mincho",serif;font-size:19px;box-shadow:0 5px 0 #c7ae8e,0 8px 16px #9485b044;text-shadow:0 1px 2px #746a9a66}
-.learn-btn:hover{transform:translateY(-2px);filter:brightness(1.04)}
-.book-controls{display:flex;justify-content:space-between;align-items:center;gap:18px;margin:-68px 5% 0;position:relative;z-index:3;pointer-events:none}
-.turn{pointer-events:auto;border:1px solid #e5d2b2;border-radius:35px;padding:12px 24px;min-width:190px;background:linear-gradient(#fffaf0,#f1e2c9);color:#917a61;font-family:"Yu Mincho",serif;font-size:17px;box-shadow:0 4px 8px #8c765022}
-.turn:disabled{opacity:.45;cursor:default}.page-no{position:absolute;left:50%;transform:translateX(-50%);top:72px;color:#ad9a80;font:12px Georgia}
-.home-hint{text-align:center;margin:78px 0 0;color:#9d8b76;font-family:"Yu Mincho",serif;font-size:12px}
-.home-button{position:fixed;right:25px;top:42%;z-index:5;width:105px;height:150px;border-radius:55px;background:transparent;color:#826c55;font-family:"Yu Mincho",serif;font-size:18px;text-shadow:0 1px #fff}
-.home-button .house{display:grid;place-items:center;margin:0 auto 9px;width:77px;height:92px;border:5px solid #c7a56d;border-radius:22px;background:linear-gradient(145deg,#fff5dc,#c6d3d1);box-shadow:0 0 0 5px #fff8e8,0 0 20px #d2b77b;font-size:44px}
-.panel{max-width:760px;margin:20px auto;background:#fff9edeb;border:1px solid #fff;border-radius:28px;padding:28px;box-shadow:0 15px 35px #647b681b;backdrop-filter:blur(12px)}.hidden{display:none!important}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.panel h2{font-family:"Yu Mincho",serif;font-weight:500;color:#88745e;margin:0;font-size:25px}.back{background:#f1e8d9;border-radius:20px;padding:9px 14px;font-size:12px}.learn-card{text-align:center;padding:18px}.learn-card .big{font-family:"Yu Mincho",serif;font-size:56px;color:#587564;margin:18px}.learn-card p{line-height:1.9;color:#7c8c80}.choice-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px}.choice{border:1px solid #e4d8c5;background:#fff;border-radius:14px;padding:12px 20px;min-width:110px}.choice:hover,.choice.selected{background:#eeeaf7;border-color:#b5a9d4}
-.room{min-height:290px;border-radius:20px;background:linear-gradient(#dcecf0 0 65%,#d9e4d1 65%);position:relative;display:grid;place-items:center;overflow:hidden}.room-book{font-size:65px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.tile{background:#fffdf7;border:1px solid #eee3d2;border-radius:17px;padding:20px;text-align:left;color:inherit;text-decoration:none}.tile b{display:block;margin-bottom:5px}.tile small{color:#91a096}.footer{text-align:center;color:#aa9b87;font-size:10px;margin-top:24px;letter-spacing:.08em}
-@media(max-width:760px){.app{padding:10px 10px 25px}.avatar{width:48px;height:48px;font-size:28px}.profile{gap:7px;padding:5px 9px 5px 5px}.profile-name{font-size:10px}.stats{grid-template-columns:repeat(2,82px);gap:3px}.stat{font-size:9px;padding:3px 5px}.stat b{font-size:11px}.nav{gap:0}.nav button{width:49px;font-size:10px}.nav .nav-icon{font-size:29px}.brand{margin:8px 0 0}.brand h1{font-size:17px}.stage{padding-top:12px}.book{min-height:390px;padding:9px 8px 13px;border-radius:18px}.page{min-height:365px;padding:20px 11px}.page:before{inset:5px}.art{height:215px}.orb{width:140px;height:140px}.spirit{font-size:90px}.kicker{font-size:8px}.word-label{font-size:10px;margin-top:18px}.word{font-size:44px;margin-top:20px}.reading{font-size:13px}.sound{width:32px;height:32px;font-size:17px;margin-left:5px}.meaning{font-size:12px;gap:5px;margin:20px 0 12px}.meaning span{font-size:10px;padding:4px 8px}.example{font-size:12px}.translation{font-size:10px}.learn-btn{min-width:0;width:88%;font-size:13px;margin-top:22px;padding:11px 8px}.book-controls{margin:-47px 3% 0}.turn{min-width:0;padding:9px 11px;font-size:11px}.page-no{top:53px;font-size:9px}.home-button{position:relative;right:auto;top:auto;display:block;margin:55px auto 0;width:90px;height:90px;font-size:13px}.home-button .house{width:53px;height:56px;font-size:28px;border-width:3px;margin-bottom:3px}.home-hint{margin-top:17px}.panel{padding:20px 14px}.tiles{grid-template-columns:1fr}}
+*{box-sizing:border-box}body{margin:0;background:#f7eee1;color:#5e514d;font:17px/1.6 "Songti SC","Noto Serif CJK SC",serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;isolation:isolate}
+body:before{content:'';position:fixed;inset:-50px;background:url(garden.png) center/cover;filter:blur(28px);opacity:.76;z-index:-1}
+button,a,input{font:inherit;color:inherit;touch-action:manipulation}button,a{cursor:pointer;transition:.2s;-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:3px solid #8362ad;outline-offset:1px}
+#scene{width:min(100vw,177.68vh);width:min(100vw,177.68dvh);aspect-ratio:1672/941;position:relative;background:url(garden.png) center/100% 100%;container-type:inline-size;box-shadow:0 0 48px #8a73864a}
+.hit{position:absolute;padding:0;border:none;background:transparent;border-radius:50px;left:var(--x);top:var(--y);width:var(--w);height:var(--h)}
+.hit:hover,.hit:active{background:#fff7db30;box-shadow:0 0 1.5cqw #ffe5a6,inset 0 0 1cqw #fff9e7}
+#power{position:absolute;left:16%;top:4.6%;width:4.2%;height:3.35%;background:linear-gradient(#faf6f0,#f6f2eb);font:1.57cqw/1.9cqw sans-serif;border-radius:30%;pointer-events:none;text-align:center}
+#spark{pointer-events:none;position:absolute;inset:0;overflow:hidden}i{position:absolute;left:var(--x);top:var(--y);color:#fffefa;font:2cqw serif;text-shadow:0 0 6px #ffbb32;animation:shine 3s infinite alternate;animation-delay:var(--d)}
+@keyframes shine{0%,25%{opacity:0;transform:translateY(6px) scale(.2)}80%,100%{opacity:1;transform:translateY(-8px)}}
+#leaf{position:absolute;left:50%;top:21%;width:33%;height:59%;pointer-events:none;transform-origin:left;opacity:0;background:linear-gradient(90deg,#dbc7ae,#fff8eb 15%,#fff6e6 90%,#e0caaf);border-radius:6%;box-shadow:0 5px 25px #6f535042}
+.flip{animation:turn .42s ease-in-out}.back{animation-direction:reverse}
+@keyframes turn{0%{transform:perspective(900px) rotateY(0)}20%,80%{opacity:1}100%{transform:perspective(900px) rotateY(-180deg)}}
+#mobile{display:none}
+dialog{margin:auto;border:1px solid #c29b64;outline:1px solid #e1c394;outline-offset:-7px;border-radius:28px;padding:30px clamp(20px,5vw,44px);width:min(480px,94vw);max-height:92dvh;text-align:center;color:inherit;background:radial-gradient(ellipse at top,#fffdf4,#fff7eb 68%,#f5e4da);box-shadow:0 18px 70px #4c39493d}
+dialog::backdrop{background:#635c7340;backdrop-filter:blur(8px)}
+dialog[open]{animation:appear .24s ease-out}@keyframes appear{from{opacity:0;transform:translateY(10px)}}
+h1,h2,p{margin:.5em 0}h1{font-size:clamp(29px,5vw,40px);font-family:"Hiragino Mincho ProN","Noto Serif CJK JP",serif}h2{font-size:24px;letter-spacing:.08em}
+small{color:#846748;letter-spacing:.06em}button:not(.hit),a,input{display:block;text-decoration:none;border:1px solid #d7bc99;background:#fffaf1;border-radius:22px;margin:10px auto;padding:9px 16px;width:100%;box-shadow:0 3px 0 #c9a37c33}
+button.primary{color:white;background:linear-gradient(#afa3d5,#867ab1);border-color:#9386af;text-shadow:0 1px 3px #654b82}
+button:not(.hit):hover,a:hover{filter:brightness(.965);transform:translateY(-1px)}
+button.close{position:absolute;top:3px;right:13px;border:none;background:none;font-size:26px;width:42px;padding:0;box-shadow:none}
+.piece{background-image:url(garden.png);background-repeat:no-repeat;background-size:var(--size);background-position:var(--pos);aspect-ratio:var(--ratio);width:var(--width);margin:auto}
+.fish{--size:357%;--pos:30.5% 44%;--ratio:280/200;--width:72%;mask-image:radial-gradient(ellipse,#000 52%,transparent 73%);-webkit-mask-image:radial-gradient(ellipse,#000 52%,transparent 73%)}
+.mage{--size:1111%;--pos:3.4% 1.6%;--ratio:1;--width:90px;border-radius:50%}
+.friend{--size:1333%;--pos:92% 89%;--ratio:1;--width:84px;border-radius:50%}
+#toast{position:fixed;bottom:4%;background:#fff6e7;border-radius:24px;padding:8px 20px;z-index:9}#toast:empty{display:none}
+.row{display:flex;gap:10px;align-items:center;justify-content:center}.row button{margin:3px 0}
+@media(max-aspect-ratio:11/10){
+#scene{display:none}#mobile{display:grid;gap:10px;width:min(94vw,480px);padding:14px 0;align-content:center}
+header{display:flex;justify-content:space-between;align-items:center}header button.piece{padding:0;margin:0;width:var(--width);border:none;background-image:url(garden.png);background-size:var(--size);background-position:var(--pos);border-radius:50%}
+header .mage{--width:17%}header button.piece.link{border-radius:16px;--width:17%;--size:1316%;--ratio:76/80}
+.stats{font:clamp(12px,3.5vw,16px)/1.85 sans-serif;background:#fff8eaed;border:1px solid #dcb993;border-radius:15px;padding:3px 9px}
+article{background:linear-gradient(90deg,#efdfcc,#fffaef 6%,#fff7eb 95%,#f0ddc3);border:1px solid #cca878;border-radius:34px 14px;box-shadow:0 4px #f7ecda,0 6px #c4a784,0 10px #817088,0 16px 20px #65454530;outline:1px solid #dfc18a;outline-offset:-7px;text-align:center;padding:18px}
+article .fish{--width:min(77%,35dvh)}article h1{margin:0;font-size:36px}article button.sound{display:inline-block;width:40px;height:40px;padding:0;vertical-align:middle;background:url(garden.png) 77.5% 35.1%/2500%;border:none}
+article p{margin:4px 0}article .row{margin-top:14px}article .row button{padding:10px 3px}
+#mobile>button{width:auto;background:#fff8eced;padding:6px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
-</head>
-<body><div class="world">
-<svg class="sky" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="mount" x2="0" y2="1"><stop stop-color="#b7d0c8"/><stop offset="1" stop-color="#e9e8d9"/></linearGradient><linearGradient id="cloud" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#f6e8db" stop-opacity=".25"/></linearGradient></defs>
-<path d="M0 420 Q180 260 360 390 T730 360 T1100 330 T1440 380 V1000 H0Z" fill="url(#mount)" opacity=".58"/><path d="M0 520 Q230 360 440 500 T850 470 T1250 450 T1440 490 V1000 H0Z" fill="#d7e5d9" opacity=".75"/><path d="M0 620 Q260 480 500 590 T980 560 T1440 600 V1000 H0Z" fill="#f4e9d8" opacity=".65"/>
-<g fill="url(#cloud)" opacity=".9"><ellipse cx="170" cy="230" rx="240" ry="82"/><ellipse cx="350" cy="250" rx="180" ry="70"/><ellipse cx="1110" cy="190" rx="270" ry="95"/><ellipse cx="1330" cy="300" rx="200" ry="80"/></g>
-<g stroke="#b7a78d" stroke-width="7" fill="#e8d8bc" opacity=".8"><path d="M1150 410V285h110v125M1135 285h140l-70-50zM1170 260l35-25 35 25M1172 330h24v35h-24zM1210 330h24v35h-24z"/><path d="M1100 418h210" fill="none"/></g>
-<g fill="none" stroke="#8fae9e" stroke-width="7" stroke-linecap="round" opacity=".6"><path d="M0 20 Q120 80 180 180 T330 240"/><path d="M1440 0 Q1320 95 1280 190 T1160 260"/></g>
-<g fill="#f4c9c5" stroke="#fff4e8" stroke-width="3" opacity=".9"><g transform="translate(115 95)"><circle cx="0" cy="-22" r="18"/><circle cx="21" cy="-6" r="18"/><circle cx="13" cy="18" r="18"/><circle cx="-13" cy="18" r="18"/><circle cx="-21" cy="-6" r="18"/><circle r="8" fill="#e7c47c"/></g><g transform="translate(1320 135) scale(.8)"><circle cx="0" cy="-22" r="18"/><circle cx="21" cy="-6" r="18"/><circle cx="13" cy="18" r="18"/><circle cx="-13" cy="18" r="18"/><circle cx="-21" cy="-6" r="18"/><circle r="8" fill="#e7c47c"/></g></g>
-<g fill="#f0c9c9" opacity=".75"><circle cx="70" cy="760" r="13"/><circle cx="100" cy="790" r="10"/><circle cx="1370" cy="720" r="14"/><circle cx="1320" cy="770" r="10"/><circle cx="280" cy="120" r="8"/><circle cx="1060" cy="90" r="9"/></g>
-</svg><div class="haze"></div>
-<main class="app">
-<header class="topbar">
-<button class="profile" onclick="show('profile')"><span class="avatar">◉</span><span><span class="profile-name">见习魔法使</span><span class="stats"><span class="stat"><i>⭐</i><b>128</b> ＋</span><span class="stat"><i>🧠</i><b>76</b> ＋</span><span class="stat"><i>⚡</i><b>60</b> ＋</span><span class="stat"><i>💗</i><b>85</b> ＋</span></span></span></button>
-<nav class="nav"><button onclick="show('collection')"><span class="nav-icon">📖</span>图鉴</button><button onclick="show('library')"><span class="nav-icon">📘</span>魔法书</button></nav>
-</header>
-<div class="brand"><small>ことばの魔法使い</small><h1>今日も、ことばに出会う。</h1><p>今天，也与一个新的词语相遇。</p></div>
-<section id="home" class="stage">
-<div class="book-wrap"><div class="book">
-<div class="page left"><div class="kicker">A LITTLE MAGIC EVERY DAY</div><div class="art"><div class="orb"></div><span class="spirit" id="plant">𓆝</span><span class="sparkle s1">✧</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span></div><div class="art-note" id="caption">在微风经过的地方，发现新的词语。</div></div>
-<div class="page right"><div class="kicker">TODAY'S WORD · 每日一词</div><div class="word-label">今日のことば</div><div style="display:flex;align-items:center;justify-content:center"><div class="word" id="word">芽</div><button class="sound" aria-label="播放发音" onclick="speak()">◖))</button></div><div class="reading" id="reading">め</div><div class="meaning"><span>意思</span><b id="meaning">新芽；萌芽</b></div><div class="example" id="example">小さな芽が出ました。</div><div class="translation" id="translation">（冒出了小小的新芽。）</div><button class="learn-btn" onclick="location.href='learn.html'">学习新词　 ❯</button></div><div class="spine"></div>
-</div></div>
-<div class="book-controls"><button class="turn" id="prev" onclick="turn(-1)">❮　复习一下</button><span class="page-no" id="pageNo">01 / 03</span><button class="turn" id="next" onclick="turn(1)">向后翻 · 新词　❯</button></div>
-<div class="home-hint">合上魔法书，就回到自己的小小居所</div>
-</section>
-<button class="home-button" onclick="show('room')"><span class="house">⌂</span>回家</button>
-<section id="learn" class="panel hidden"><div class="panel-head"><h2>与词语相遇</h2><button class="back" onclick="show('home')">← 返回魔法书</button></div><div class="learn-card"><div class="big" id="learnWord">芽</div><div id="learnReading">め</div><p id="learnMeaning">你觉得这个词是什么意思？</p><div class="choice-row"><button class="choice" onclick="reveal(this,'花朵')">花朵</button><button class="choice" onclick="reveal(this,'新芽')">新芽</button><button class="choice" onclick="reveal(this,'树枝')">树枝</button></div><p id="feedback" aria-live="polite">选一个你觉得最接近的答案。</p></div></section>
-<section id="room" class="panel hidden"><div class="panel-head"><h2>栖灵居</h2><button class="back" onclick="show('home')">打开魔法书 →</button></div><div class="room"><div class="room-book">🏡　📖　🌿</div></div><p style="text-align:center;color:#89988d;font-size:13px">这里会慢慢住进你的故事、收藏与精灵。</p></section>
-<section id="collection" class="panel hidden"><div class="panel-head"><h2>拾得的微光 · 图鉴</h2><button class="back" onclick="show('home')">← 返回</button></div><div class="tiles"><div class="tile"><b>📚 单词图鉴</b><small>已经遇见的词语 · 12</small></div><div class="tile"><b>✨ 精灵图鉴</b><small>偶然相遇的小生命 · 1</small></div></div></section>
-<section id="library" class="panel hidden"><div class="panel-head"><h2>魔法书 · 词汇记录</h2><button class="back" onclick="show('home')">← 返回</button></div><div class="tiles"><a class="tile" href="learn.html"><b>📖 单词修习室</b><small>三种背诵模式 · 即时反馈 · 错词回访</small></a><a class="tile" href="grammar.html"><b>🌸 文法花园</b><small>N3 文法图鉴与练习小测</small></a></div></section>
-<section id="profile" class="panel hidden"><div class="panel-head"><h2>魔法使的个人页</h2><button class="back" onclick="show('home')">← 返回</button></div><p style="text-align:center;font-size:38px">◉</p><p style="text-align:center;color:#89988d">这里将用于装扮主人公、选择陪伴自己的精灵，以及查看成长记录。</p></section>
-<footer class="footer">A SMALL WORLD OF WORDS · PROTOTYPE V0.2</footer>
-</main></div>
+<main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
+<div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
+<section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
+<article><small>❀　今日一词　❀</small><div class="piece fish"></div><h1 lang="ja">とぶ <button class="sound" aria-label="播放读音" onclick="say('とぶ')"></button></h1><p>飛ぶ　·　飞，飞翔</p><div onclick="say(words[0].ex)"><p lang="ja">鳥が空をとぶ。</p><small>鸟在空中飞翔。</small></div><div class="row"><button onclick="turn(true)">‹　复习一下</button><button class="primary" onclick="turn(false)">学习新词　›</button></div></article>
+<button onclick="home()">合上书　·　回家</button></section>
+<dialog id="panel"><button class="close" aria-label="关闭" onclick="panel.close()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
 <script>
-const words=[{w:"芽",r:"め",m:"新芽；萌芽",e:"小さな芽が出ました。",t:"（冒出了小小的新芽。）",c:"在微风经过的地方，发现新的词语。",p:"𓆝"},{w:"灯",r:"ひ",m:"灯；灯火",e:"窓に小さな灯がともっています。",t:"（窗边亮着一盏小小的灯。）",c:"有些温柔，是从一盏灯开始的。",p:"🏮"},{w:"風",r:"かぜ",m:"风",e:"風がやさしく吹いています。",t:"（风正轻轻地吹着。）",c:"听见风的时候，也听见了新的语言。",p:"🍃"}];let index=0;
-function render(){const x=words[index];document.getElementById("word").textContent=x.w;document.getElementById("reading").textContent=x.r;document.getElementById("meaning").textContent=x.m;document.getElementById("example").textContent=x.e;document.getElementById("translation").textContent=x.t;document.getElementById("caption").textContent=x.c;document.getElementById("plant").textContent=x.p;document.getElementById("pageNo").textContent=String(index+1).padStart(2,"0")+" / 03";document.getElementById("prev").disabled=index===0;document.getElementById("next").disabled=index===2;document.getElementById("learnWord").textContent=x.w;document.getElementById("learnReading").textContent=x.r;document.getElementById("learnMeaning").textContent="你觉得「"+x.w+"」是什么意思？先凭直觉猜一猜吧。";document.getElementById("feedback").textContent="选一个你觉得最接近的答案。"}
-function turn(n){index=Math.max(0,Math.min(2,index+n));render()}
-function show(id){document.querySelectorAll("main section").forEach(s=>s.classList.add("hidden"));document.getElementById(id).classList.remove("hidden");window.scrollTo({top:0,behavior:"smooth"})}
-function speak(){if(!("speechSynthesis"in window))return;const u=new SpeechSynthesisUtterance(words[index].w);u.lang="ja-JP";speechSynthesis.speak(u)}
-function reveal(btn,answer){document.querySelectorAll(".choice").forEach(b=>b.classList.remove("selected"));btn.classList.add("selected");const correct=(index===0&&answer==="新芽");document.getElementById("feedback").textContent=correct?"✧ 没错！「"+words[index].w+"」读作 "+words[index].r+"。"+words[index].e:"这是一次很好的猜测。正确意思是「"+words[index].m+"」。"}
-render();
-</script></body></html>
+const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
+const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
+{jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
+{jp:"灯",kana:"ひ",romaji:"hi",cn:"灯；灯火",emoji:"🏮",ex:"窓に小さな灯がともっています。",tr:"窗边亮着一盏小小的灯。"},
+{jp:"風",kana:"かぜ",romaji:"kaze",cn:"风",emoji:"🍃",ex:"風がやさしく吹いています。",tr:"风正轻轻地吹着。"},
+{jp:"約束",kana:"やくそく",romaji:"yakusoku",cn:"约定；约会",emoji:"🎐",ex:"友達と約束があります。",tr:"我和朋友有约。"},
+{jp:"懐かしい",kana:"なつかしい",romaji:"natsukashii",cn:"令人怀念的",emoji:"📷",ex:"この写真を見ると懐かしいです。",tr:"看到这张照片，令人很怀念。"},
+{jp:"育てる",kana:"そだてる",romaji:"sodateru",cn:"培育；养育",emoji:"🌿",ex:"庭で花を育てています。",tr:"我正在院子里培育花朵。"},
+{jp:"静か",kana:"しずか",romaji:"shizuka",cn:"安静；宁静",emoji:"🌙",ex:"ここは静かな町です。",tr:"这里是一座宁静的小镇。"},
+{jp:"見つける",kana:"みつける",romaji:"mitsukeru",cn:"找到；发现",emoji:"🔍",ex:"森で小さな花を見つけました。",tr:"我在森林里发现了一朵小花。"}
+]
+let known=[],timer,queue,mode,pos,score,missed
+try{known=JSON.parse(localStorage.kotobaGarden||'[]').filter(i=>words[i])}catch{}
+function sync(){ $('mp').textContent=$('power').textContent=known.length }
+sync()
+function hit(label,x,y,w,h,fn){
+ const b=document.createElement('button')
+ b.title=label;b.setAttribute('aria-label',label);b.className='hit'
+ b.style.cssText='--x:'+x/10+'%;--y:'+y/5.63+'%;--w:'+w/10+'%;--h:'+h/5.63+'%'
+ b.onclick=fn;$('scene').append(b)
+}
+hit('个人主页',26,6,98,94,profile)
+;['灵力','知力','体力','爱力'].forEach((l,i)=>hit(l,128+i%2*114,19+Math.floor(i/2)*34,106,32,profile))
+hit('图鉴',815,8,84,83,catalog);hit('魔法书',906,8,85,83,book);hit('回家',867,155,128,149,home)
+hit('播放读音',742,178,48,49,()=>say('とぶ'));hit('とぶ',575,174,150,86,()=>say('とぶ'))
+hit('朗读例句',515,311,196,66,()=>say(words[0].ex))
+hit('复习一下',261,393,151,49,()=>turn(true));hit('学习新词',561,393,206,50,()=>turn(false))
+hit('小精灵',844,431,86,78,catalog)
+for(let [x,y] of [[27,30],[44,28],[69,12],[38,59],[11,48],[90,32],[84,75],[13,17],[76,71]]){
+ $('spark').innerHTML+='<i style="--x:'+x+'%;--y:'+y+'%;--d:-'+Math.random()*5+'s">✦</i>'
+}
+function show(html){page.innerHTML=html;$('notice').textContent='';if(!panel.open)panel.showModal();panel.scrollTop=0}
+panel.onclose=()=>window.speechSynthesis?.cancel()
+panel.onclick=e=>{if(e.target===panel&& !panel.getBoundingClientRect().containsPoint){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
+function say(t){
+ const el=$(panel.open?'notice':'toast')
+ const fail=()=>{el.textContent='未能播放，请检查设备的日语语音。';setTimeout(()=>el.textContent='',3200)}
+ if(!window.speechSynthesis)return fail()
+ speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.84;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)
+}
+const btn=(t,f,p='')=>'<button class="'+p+'" onclick="'+f+'">'+t+'</button>'
+const title=t=>'<small>✧　ことばの魔法使い　✧</small><h2>'+t+'</h2>'
+function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'<p>灵力 '+known.length+'　·　知力 76<br>体力 60　·　爱力 85</p><small>每学会一个新词，灵力增加 1 点。<br>知力、体力和爱力暂为示例值。</small>'+btn('我的图鉴','catalog()'))}
+function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
+function book(){show(title('魔法书')+btn('学习新词','turn(false)','primary')+btn('复习一下','review()')+'<a href="grammar.html">N3 语法练习</a><a href="learn.html">八词专项练习</a>')}
+function catalog(){show(title('单词图鉴')+'<p>已经收集 '+known.length+' / '+words.length+' 词</p>'+known.map(i=>btn(words[i].jp+'　'+words[i].kana,'detail('+i+')')).join('')+btn('学习新词','turn(false)','primary')+'<small>精灵图鉴　·　等待相遇</small>')}
+function turn(prev){
+ panel.close();const l=$('leaf');l.className='';void l.offsetWidth;l.className=prev?'flip back':'flip'
+ clearTimeout(timer);timer=setTimeout(()=>prev?review():start(0),matchMedia('(max-aspect-ratio:11/10)').matches?0:340)
+}
+function review(){show(title('复习一下')+'<small>'+(known.length?'复习已收集的 '+known.length+' 个词':'还没有收集单词，先用 9 个示例词试试吧')+'</small>'+['看日语选中文','看中文选日语','听读音选日语','拼写假名','混合练习'].map((l,i)=>btn(l,'start('+(i+1)+')')).join(''))}
+function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function start(m,ids){
+ mode=m;let all=words.map((_,i)=>i)
+ queue=ids||(m?shuffle(known.length?known:all):all.filter(i=>!known.includes(i)))
+ if(!queue.length)queue=all
+ pos=score=0;missed=[];ask()
+}
+function ask(){
+ if(pos===queue.length)return show(title('本轮完成')+'<p>答对 '+score+' / '+queue.length+'　·　灵力 '+known.length+'</p>'+(missed.length?btn('再练错词','start(mode,missed)','primary'):'')+btn('选择复习方式','review()')+btn('回到词书','panel.close()'))
+ let id=queue[pos],w=words[id],m=mode===5?pos%4+1:mode
+ let head=['猜一猜词义','选择中文意思','选择日语单词','听读音选日语','写出平假名'][m]
+ let html='<small>'+head+'　'+(pos+1)+' / '+queue.length+'</small>'+(m===0&&id===0?'<div class="piece fish"></div>':'')+'<h1>'+(m===3?'听一听':m===2?w.cn:w.jp)+'</h1>'
+ if(m<2||m===3)html+=(m<2?'<span>'+w.kana+'</span>':'')+btn('▷　播放读音','say(words[queue[pos]].kana)')
+ if(m===4)html+='<form onsubmit="event.preventDefault();answer($(\'kana\').value.trim()===words[queue[pos]].kana)"><input id="kana" autocomplete="off" placeholder="输入假名" required><button class="primary">确认</button></form>'
+ else html+=shuffle([id,...shuffle(words.map((_,i)=>i).filter(i=>i!==id)).slice(0,2)]).map(i=>btn(m<2?words[i].cn:words[i].jp,'answer('+(i===id)+')')).join('')
+ show(html);if(m===0||m===3)say(w.kana)
+}
+function answer(ok){
+ let i=queue[pos];if(ok){score++;if(!known.includes(i)){known.push(i);sync();try{localStorage.kotobaGarden=JSON.stringify(known)}catch{}}}else missed.push(i)
+ detail(i,ok?'答对了':'再记一次')
+}
+function detail(i,result){
+ let w=words[i]
+ show('<small>'+(result||'单词图鉴')+'</small><h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
+ if(result)say(w.ex)
+}
+</script></html>
