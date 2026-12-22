@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>N3 · 云间小课</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f1e5;color:#51444d;font:17px/1.65 "Songti SC","Noto Serif CJK SC",serif}body:before{content:"";position:fixed;inset:-30px;z-index:-1;background:url(garden.png) center/cover;filter:blur(22px);opacity:.54}main{width:min(94%,550px);margin:auto;padding:18px 0 36px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{margin:0 7px 15px;font-size:15px}a{color:inherit;text-decoration:none}article{border:1px solid #cfa777;border-radius:26px;background:#fffaf1;outline:1px solid #e9d4b5;outline-offset:-7px;box-shadow:0 5px #e8d6bf,0 8px #a398b4,0 13px 26px #59414824;padding:clamp(22px,5vw,36px)}.fish{height:120px;width:175px;margin:auto;background:url(garden.png) 30% 43%/360%;mask-image:radial-gradient(ellipse,black 49%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,black 49%,transparent 72%)}small,nav,.note{color:#796574;font:14px/1.7 system-ui}h1,h2,p{margin:10px 0}h1{font-size:27px}h2{font-size:21px}center{letter-spacing:.04em}button{cursor:pointer;font:inherit;background:#fffdf8;color:inherit;border:1px solid #d8b998;border-radius:17px;padding:11px 12px;margin:6px 0;width:100%;touch-action:manipulation}button:hover{box-shadow:0 3px 10px #9f7d6424;border-color:#987ba0}.go{background:linear-gradient(#9889bc,#78669e);color:white;border-color:#766193}.light{font:14px system-ui;width:auto;padding:8px 12px}.jp{font:600 clamp(21px,5vw,26px)/1.85 "Hiragino Mincho ProN","Noto Serif CJK JP",serif;white-space:pre-line;margin:20px 0;overflow-wrap:anywhere}b{color:#755993}hr{border:0;border-top:1px dashed #d7bd98;margin:18px 0}.tip{background:#f2ede4;padding:12px 16px;border-radius:12px;margin:14px 0}.bar{background:#e4dcee;height:5px;border-radius:6px;margin:14px 0}.bar div{background:#927ab5;height:100%;border-radius:6px}.record{padding:9px 0;border-bottom:1px solid #e4d6c6}.record span{font-size:14px;color:#735586}.success{color:#3b7665}
+</style><main><nav><a href="index.html">‹ 返回词书</a><a href="grammar.html">文法图鉴 ›</a></nav><article id="card" aria-live="polite"></article></main>
+<script>
+// Original prompts. Each item has a second context for delayed recall.
+const items=[
+['家賃','やちん · 房租','租房后每月付给房东的钱。','家賃を払う（はらう）',['毎月、大家さんに払うお金を何と言いますか。','每月这笔钱叫什么？用日语回答。','やちん · 房租','でんきだい · 电费','きゅうりょう · 工资','每月支付给房东的钱叫房租。'],['駅前の部屋は、家賃が月に六万円です。','说出「家賃」的读音和意思。','やちん · 房租','ちんぎん · 工资','こうつうひ · 交通费','车站前的房子月租六万日元。']],
+['わけではない','并非……','先想想说话人想否定哪个推断。','普通形＋わけではない。这里用「高い＋わけではない」。',['引っ越したい。でも、家賃が高い（　）。駅が遠いんだ。','想搬家，原因是房租贵吗？说出空缺的日语。','わけではない','に違いない','からだ','想搬家并非因为房租贵，真正的原因是车站远。'],['駅に近い部屋が、全部高い（　）。安い部屋もある。','想说“并非全都贵”，怎么填？','わけではない','に決まっている','はずだ','也有便宜的房子，否定的是“全部都贵”。']],
+['通勤','つうきん · 上下班通勤','想想家和工作地点之间的往返。','会社まで電車で通勤する',['家から会社まで毎日通っています。','「通勤」怎么读？是什么意思？','つうきん · 上下班','つうがく · 上下学','しゅっちょう · 出差','从家去公司上班叫通勤。'],['父は毎朝、自転車で通勤しています。','读出「通勤」，再说说父亲骑车去做什么。','つうきん · 上班','つうしん · 通信','さんぽ · 散步','父亲每天早上骑自行车上班。']],
+['かわりに①','有得有失','同一间房子，有一个优点，也要付出一点代价。','这里用「安い＋かわりに」或「便利な＋かわりに」。',['この部屋は家賃が安い（　）、駅まで歩いて四十分かかる。','想说“租金便宜，代价是车站很远”，怎么填？','かわりに','おかげで','たびに','省了房租，却多走了路。前后是得失关系。'],['ここは通勤に便利な（　）、家賃が高い。','想表达“上班方便，代价是租金贵”，怎么填？','かわりに','わけではなく','うちに','上班方便是优点，租金贵是代价。便利是な形容词。']],
+['引っ越す','ひっこす · 搬家','住的地方变了。','新しい家に引っ越す',['来月、今の家を出て、新しい町に住みます。','「引っ越す」怎么读？是什么意思？','ひっこす · 搬家','ひきだす · 取出','ひきかえす · 折返','下个月搬去新的城镇。小「っ」要停一拍。'],['学校の近くに引っ越しました。','说出句中动词的原形和意思。','ひっこす · 搬家','かよう · 定期往返','でかける · 外出','搬到了学校附近。引っ越しました的原形是引っ越す。']],
+['苦手','にがて · 不擅长','会做，但做起来不太拿手。','人前で話すのが苦手だ',['私は人前で話すのが苦手です。','「苦手」怎么读？他说自己怎么了？','にがて · 不擅长','じょうず · 擅长','きらい · 讨厌','他说自己不擅长在众人面前说话，未必讨厌。'],['私は暗算が苦手です。','读出「苦手」，说说他的心算水平。','にがて · 不拿手','とくい · 拿手','かんたん · 简单','我不擅长心算。']],
+['ながら（も）','虽然……却……','按常理不太会发生的事，偏偏发生了。','动词ます形去ます＋ながら（も）。这里表示转折。',['彼は答えを知ってい（　）、何も言わなかった。','明明知道答案却没说，怎么填？','ながらも','るうちに','るために','知道答案，按理可以回答，他却没说。知っています去掉ます。'],['彼はまだ新人であり（　）、チームをまとめている。','虽然是新人，却带着整个团队。怎么填？','ながらも','たいから','続ける','新人却能带团队，出乎意料。名词＋でありながらも。']],
+['得意','とくい · 擅长','与苦手相反。','絵を描くのが得意だ',['妹は絵を描くのが得意です。','「得意」怎么读？妹妹画画怎么样？','とくい · 擅长','にがて · 不擅长','ふあん · 不安','妹妹很擅长画画。'],['得意な科目は数学です。','读出「得意」，说说数学对他来说怎么样。','とくい · 拿手','きらい · 讨厌','にがて · 不擅长','数学是他的强项。']]
+]
+const card=document.getElementById('card'),key='n3.garden.1',day=86400000
+let db={},local=true,q,id,v,a,itemsLeft,log,idx,hinted,retry,active=false,done=false
+try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{local=false}
+function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{local=false}}
+const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
+function draw(s){card.innerHTML=s;window.scrollTo(0,0)}
+function due(){return items.map((_,i)=>i).filter(i=>db[i]&&db[i].due<=Date.now())}
+function menu(){
+ active=false
+ const d=due(),last=db.last
+ draw('<center><div class="fish"></div><small>文法花园　·　N3</small><h1>云间小课</h1>先说答案，再看选项</center><hr>'+
+ (d.length?btn('到期复习　·　'+d.length+' 项','start(due())','go'):'')+
+ '<small>第一课　·　租房的取舍　／　2 个语法 + 3 个词</small>'+btn('找一间小屋　›','start([0,1,2,3,4])','go')+
+ '<small>第二课　·　意料之外　／　1 个语法 + 2 个词</small>'+btn('新人的拿手好戏　›','start([5,6,7])')+
+ (last?btn('看上次记录','report(db.last)'):'')+
+ '<p class="note">每次只做一课。需要帮忙时可以看提示，答错的内容会换个例句再来一次。</p><small>'+(local?'进度仅保存在当前浏览器。':'无法保存，请记下本次结果。')+'</small>')
+}
+function start(ids){itemsLeft=ids.map(i=>[i,false]);log=[];idx=0;active=true;next()}
+function next(){
+ if(!itemsLeft.length)return report(log)
+ ;[id,retry]=itemsLeft.shift();a=items[id];v=db[id]?.v||0;q=a[4+v];hinted=0;done=false;idx++;promptCard()
+}
+function head(){return '<header>'+btn('‹ 选课','menu()','light')+'<small>'+(retry?'换个情境':'先自己说')+'　'+idx+' / '+(idx+itemsLeft.length)+'</small></header><div class="bar"><div style="width:'+100*(idx-1)/(idx+itemsLeft.length)+'%"></div></div>'}
+function promptCard(){draw(head()+'<div class="jp" lang="ja">'+q[0]+'</div><p>'+q[1]+'</p>'+(hinted?'<div class="tip">'+a[2]+'</div>':'')+btn('说好了，核对答案','reveal(0)','go')+(!hinted?btn('给我一点提示','hinted=1;promptCard()'):'')+btn('看三个选项','choices()')+btn('想不起来，学一遍','reveal(2)','light'))}
+function choices(){
+ hinted=1;let ids=[2,3,4];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
+ draw(head()+'<div class="jp" lang="ja">'+q[0]+'</div>'+q[1]+ids.map(i=>btn(q[i],'reveal('+(i===2?1:2)+')')).join(''))
+}
+function reveal(m){draw('<small>'+(m===2?'再看一次':m?'借助选项找到了':'对照刚才说的答案')+'</small><h2>'+a[0]+'　'+a[1]+'</h2><div class="jp" lang="ja">'+q[0].replace('（　）','<b>'+q[2]+'</b>')+'</div><p>'+q[5]+'</p><div class="tip">'+a[3]+'</div>'+(m===0?btn('说对了','grade('+hinted+')','go')+btn('没说对 / 没想全','grade(2)'):btn(itemsLeft.length?'继续':'看本轮记录','grade('+m+')','go')))}
+function grade(g){
+ if(done)return;done=true
+ let old=db[id]||{},step=g||retry?0:Math.min(3,(old.step||0)+(old.due<=Date.now()?1:0))
+ db[id]={v:1-v,step,due:Date.now()+day*(g===2?.007:[1,3,7,14][step])}
+ log.push([id,g,retry]);db.last=log;save()
+ if(g&&!retry)itemsLeft.splice(Math.min(2,itemsLeft.length),0,[id,true])
+ next()
+}
+function report(arr){
+ let first=arr.filter(x=>!x[2]),weak=first.filter(x=>x[1]).map(x=>x[0]),names=['独立想起','借助提示','还没记住']
+ draw('<center><small>本轮记录　·　按首次表现统计</small><h1>独立想起 '+(first.length-weak.length)+' / '+first.length+'</h1></center>'+first.map(([i,g])=>{let r=arr.find(x=>x[0]===i&&x[2]);return '<div class="record"><div class="row"><b>'+items[i][0]+'</b><span>'+names[g]+'</span></div>'+(r?'<small>换句后　'+names[r[1]]+'</small>':'')+'</div>'}).join('')+'<p class="note">'+(local?'未记住的约 10 分钟后复习，借助提示或重练答对的明天再试。独立想起的按 1、3、7、14 天逐步拉长间隔。':'当前浏览器无法存储进度，请截图。')+'</p>'+(weak.length?btn('只练首次卡住的内容','start(['+weak+'])'):'')+btn('回到选课','menu()','go'))
+}
+menu()
+</script></html>
