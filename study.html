@@ -6,10 +6,13 @@ main{width:min(1050px,94%);margin:auto;padding:0 0 60px}button,a,input{font:inhe
 .wrap{max-width:710px;margin:2vh auto}.sheet{padding:clamp(20px,4vw,40px);box-shadow:0 8px 32px #5f4e3208}.fade{animation:open .4s ease-out}@keyframes open{from{opacity:0;transform:translateY(7px)}}.intro{padding:clamp(25px,6vw,64px) 5%;background-position:76% 50%;animation:arrive 1s ease-out}@keyframes arrive{from{opacity:.3;background-position:55% 50%}}.intro h1{width:53%}.center{text-align:center}.jp{font-size:clamp(21px,3.4vw,28px);overflow-wrap:anywhere;line-height:1.85}.example{padding:22px 0;white-space:pre-line}.block{background:#f7f4ea;border-radius:15px;padding:20px;margin:16px 0}.block .jp{font-size:22px}.rule{padding:16px 0;min-height:135px;font-size:18px}.full{width:100%;margin-top:14px}mark{color:#735185;background:linear-gradient(transparent 61%,#eadcf6 61%);font-weight:bold}.tabs{grid-template-columns:repeat(4,1fr);gap:3px;padding:4px;border-radius:14px;background:var(--light)}.tabs button{font-size:15px;padding:9px 0}.tabs .on{background:#fff;color:#5b4978;box-shadow:0 2px 5px #52423612}.answers{grid-template-columns:1fr 1fr;margin-bottom:12px}.answers button{text-align:left;padding:14px;display:flex;gap:10px;align-items:center;min-height:68px}.answers button:disabled{opacity:1}.answers .yes{border-color:#518573;background:#e2f3e9}.answers .no{border-color:#c48168;background:#fff1ec}.bar{background:#eae4d9;height:5px;border-radius:6px;overflow:hidden;margin:12px 0 24px}.bar div{height:100%;background:#76a69a}.chapters{display:grid;grid-template-columns:1fr 1fr;gap:5px}.chapters button{text-align:left;border-bottom:1px solid var(--border)}.pick{display:block;width:100%;text-align:left;background:#f6f3ea;margin:10px 0;padding:14px}.pick small{display:block}.passage{white-space:pre-line;font-size:20px}.wrong{color:#a05243}.mobile{display:none}summary{cursor:pointer;color:var(--ink)}details{margin-top:15px}
 @media(max-width:730px){main{width:93%}.grid{display:block}aside{display:none}.mobile{display:block;width:100%;font:inherit;border:1px solid var(--border);border-radius:13px;padding:12px;margin-bottom:12px;background:#fffefa;color:inherit}.modes{gap:7px;margin:13px 0}.modes button{display:grid;text-align:center;place-items:center;padding:11px 0;gap:6px}.modes small{font-size:11px;letter-spacing:0}.badge{width:34px;height:34px}.banner{min-height:134px;padding:17px 5%;background-position:68% center}.banner small{font-size:12px}.line{gap:9px}.line .jp{font-size:17px}.line .quiet{display:none;max-width:44%;font-size:12px}nav{min-height:52px}.answers{grid-template-columns:1fr;gap:8px}.answers button{min-height:48px;padding:11px 14px}.chapters{grid-template-columns:1fr}.tabs button{font-size:14px}.wrap{margin:0 auto}.sheet{padding:20px 16px}.example{padding:13px 0}.list{padding:12px 8px}.row{flex-wrap:wrap}.block{padding:14px}.intro h1{font-size:24px}h2{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.rain{margin:15px auto 0;max-width:510px;width:100%;aspect-ratio:2;background:url(rain.png) center top/100% 200% no-repeat;border-radius:14px}.rain.green{background-position:center bottom}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair .jp{font-size:19px;line-height:1.65;margin:8px 0}.rule{padding:0 0 8px}.rule hr{border:0;border-top:1px dashed #dbcdb7;margin:18px 0}.rule .rain{max-width:380px;margin-bottom:14px}.rule .block{background:#f8f4eb}.rule .block p,.rule p{font-size:16px}.join{padding:14px;text-align:center;background:#f9f6ed;border-radius:14px;font:22px/1.8 serif;margin-bottom:12px}.ruleline{display:grid;grid-template-columns:30% 1fr;padding:10px 4px;border-bottom:1px solid var(--border)}.ruleline span{font:20px/1.6 serif}.theme{font-size:19px;margin:20px 0}.road{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.road span{padding:3px 12px;border-radius:16px;font-size:15px;color:#496a61;background:#edf2ec;animation:open .55s ease-out}.road span:nth-child(n+4){animation-duration:.85s}.road span:nth-child(n+7){animation-duration:1.1s}textarea{border:1px solid #d6caac;background:#fffcf5;border-radius:12px;padding:10px;margin:9px 0}.wrap .sheet{animation:none}.wrap .intro{animation:arrive .8s ease-out}mark{color:#754086;background:linear-gradient(transparent 62%,#efdef7 62%)}
+@media(max-width:550px){.pair{grid-template-columns:1fr;gap:5px}.rule .rain.mini{max-width:270px}.rain{max-width:345px}.theme{font-size:17px}.road span{font-size:14px}.banner.intro{min-height:145px}}
+@media(prefers-reduced-motion:reduce){.wrap .intro,.road span{animation:none}}
 </style>
-<main id="app"></main><script src="lessons.js?v=cfc8c66"></script><script>
+<main id="app"></main><script src="lessons.js?v=rain2"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
-const prompts=['一场雨让比赛取消，也让花开了。说原因时，怎样传达埋怨或感谢？','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
+const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
 const items=k=>D.slice(ends[k-1]||0,ends[k]),pad=n=>String(n).padStart(2,'0'),app=document.getElementById('app')
 D.forEach(d=>d.k=ends.findIndex(x=>x>=d.id))
@@ -32,9 +35,9 @@ function directory(k=state.k,stay=false){
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
 }
-function intro(k){
- state.k=k;save();let first=items(k).find(x=>!state.read[x.id])||items(k)[0]
- draw('<div class="banner intro"><small>新修 · 第 '+pad(k+1)+' 章</small><h1>'+chapters[k]+'</h1></div><p class="rule">'+prompts[k]+'</p>'+primary((first===items(k)[0]?'开始本章':'继续上次学习')+'　›','guess('+first.id+')')+(first!==items(k)[0]?B('从头学习','guess('+items(k)[0].id+')','full'):'')+'<center><small>共 '+items(k).length+' 项　·　学完后随机练习语法含义</small></center>','新修','pick(0)')
+function intro(k,fromStart=false){
+ state.k=k;save();let first=fromStart?items(k)[0]:items(k).find(x=>!state.read[x.id])||items(k)[0]
+ draw('<div class="banner intro"><small>新修 · 第 '+pad(k+1)+' 章</small><h1>'+chapters[k]+'</h1></div><p class="theme">'+prompts[k]+'</p><div class="road">'+items(k).map(x=>'<span lang="ja">'+x.name+'</span>').join('')+'</div>'+primary((first===items(k)[0]?'开始本章':'继续上次学习')+'　›','guess('+first.id+')')+(first!==items(k)[0]?B('从头学习','guess('+items(k)[0].id+')','full'):'')+'<center><small>共 '+items(k).length+' 项　·　学完后随机练习语法含义</small></center>','新修','pick(0)')
 }
 function example(x){
  let before=x.p+x.forms[0]+x.mid,after=x.post
@@ -42,7 +45,14 @@ function example(x){
  if([40,42].includes(x.id))after=after.replace('はない','<mark>はない</mark>')
  if(x.id===86)after=after.replace('とか','<mark>とか</mark>')
  if(x.id===65)return '<mark>たとえ</mark>雨が降っ<mark>ても</mark>'+after
- if([49,59,69,96,97,99,100,101,102,103,104,105,106,107,43].includes(x.id)){
+ if(x.id===49)return x.p+'出<mark>ようとした</mark>'+after
+ if(x.id===59)return x.p+'着い<mark>たところだ</mark>'+after
+ if(x.id===96)return '<mark>つい</mark>お菓子を食べ<mark>てしまった</mark>。'
+ if(x.id===43)return '結果が気になっ<mark>てしかたがない</mark>。'
+ if(x.id===69)return '先生に聞い<mark>てからでないと</mark>決められない。'
+ if(x.id===97)return '友達にそばにい<mark>てほしい</mark>。'
+ if(x.id===107)return '入口で待っ<mark>ております</mark>。'
+ if([99,100,101,102,103,104,105,106].includes(x.id)){
  let pre=x.p,tail=x.forms[0],lead=''
  if(x.id>=101&&x.id<=105){lead=pre.slice(-1);pre=pre.slice(0,-1)}
  if([99,96].includes(x.id))pre=pre.replace(/なんて|つい/,'<mark>$&</mark>')
@@ -52,14 +62,27 @@ function example(x){
 }
 function guess(i){
  const x=D[i-1];state.k=x.k;save()
- draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small><div class="jp example" lang="ja">'+example(x)+'</div><p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'))
+ draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div><p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'))
 }
 let thought=''
 function reveal(i){thought=document.getElementById('thought').value;lesson(i)}
+function scene(i,mini=false){
+ if(i>2)return ''
+ return '<div role="img" aria-label="'+(i===1?'小魔法使坐在野餐篮旁，望向窗外的雨':'雨后小魔法使看着院子里的嫩芽')+'" class="rain '+(i===2?'green ':'')+(mini?'mini':'')+'"></div>'
+}
+function pair(){
+ return '<p class="quiet">同一场雨，换个结果。只看前面的「雨の」还不能决定用哪个语法。</p><div class="pair">'+D.slice(0,2).map(x=>'<div>'+scene(x.id,true)+'<div class="jp" lang="ja">'+example(x)+'</div><small>'+x.t+'</small></div>').join('')+'</div>'
+}
+function syntax(x){
+ let head='<div class="join"><span lang="ja">'+x.forms[0]+'</span> ＋ <mark lang="ja">'+x.g+'</mark></div>'
+ if(x.id>2)return head+'<p>'+x.f+'</p>'
+ return head+'<p class="quiet">先看前面是什么词，再决定要不要加「の」或「な」。</p>'+['名词','な形容词','い形容词','动词'].map((t,j)=>'<div class="ruleline"><small>'+t+'</small><span lang="ja">'+(x.id===1?['雨<b>の</b>','不便<b>な</b>','寒い','寝坊した']:['雨<b>の</b>','丈夫<b>な</b>','暖かい','手伝ってくれた'])[j]+'<mark>'+x.g+'</mark></span></div>').join('')+'<p class="quiet">放在句末时用「'+x.name+'だ」。</p>'
+}
 function lesson(i,t=0){
  let x=D[i-1],k=x.k
- const panes=['<h2>'+x.m+'</h2><p>'+x.t+'</p><p class="quiet">'+(x.guide||'')+'</p>','<p>'+x.f+'</p><div class="jp">'+x.forms[0]+'<mark>'+x.g+'</mark></div>','<div lang="ja" class="jp">'+example(x)+'</div><p>'+x.t+'</p><hr style="border:0;border-top:1px solid #e4dacd;margin:20px 0"><div lang="ja" class="jp">'+x.jp+'</div><p>'+x.cn+'</p>','<p>'+x.c+'</p>']
- draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句','相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div>'+(t!==2?'<div class="block"><div class="jp" lang="ja">'+example(x)+'</div></div>':'')+'<p class="quiet" id="my"></p>'+primary((items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
+ const sample='<div class="jp" lang="ja">'+example(x)+'</div><p>'+x.t+'</p>'
+ const panes=['<h2>'+x.m+'</h2><p>'+x.guide+'</p><div class="block">'+sample+'</div>',syntax(x),scene(i)+sample+'<hr><div lang="ja" class="jp">'+x.jp+'</div><p>'+x.cn+'</p>','<p>'+x.c+'</p>'+(i<=2?pair():'<div class="block">'+sample+'</div>')]
+ draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句','相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div><p class="quiet" id="my"></p>'+primary((items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
  document.getElementById('my').textContent=thought?'我的猜想　'+thought:''
  app.querySelector('nav a').outerHTML=B('章节目录','directory()')
 }
@@ -116,12 +139,15 @@ function launch(a,l){deck=a;label=l;pos=0;miss=[];question()}
 function question(){
  if(pos>=deck.length)return summary()
  locked=false;const q=deck[pos]
- draw('<div class="row"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+names[q.type]+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div role="status" id="feedback"></div>')
+ draw('<div class="row"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div role="status" id="feedback"></div>')
 }
 function answer(n){
  if(locked)return;locked=true
  const q=deck[pos],x=D[q.id-1]
- if(n){miss.push(q);state.errors[x.id]=q.type}else if(state.errors[x.id]===q.type)delete state.errors[x.id]
+ if(n){
+   miss.push(q);state.errors[x.id]=q.type
+   if(label.startsWith('章末')&&!q.again)deck.splice(Math.min(pos+3,deck.length),0,{...build(x,0),again:true})
+ }else if(state.errors[x.id]===q.type)delete state.errors[x.id]
  save()
  app.querySelectorAll('[data-n]').forEach(b=>{b.disabled=true;if(+b.dataset.n===0)b.className='yes';else if(+b.dataset.n===n)b.className='no'})
  const el=document.getElementById('feedback')
@@ -133,9 +159,11 @@ function errors(){
  draw('<small>N3 文法</small><h1>我的错题</h1>'+(a.length?primary('重练 '+a.length+' 项','errorRun()')+a.map(q=>B(D[q.id-1].name+'<small>'+names[q.type]+'</small>','guess('+q.id+')','pick')).join(''):'<p>暂时没有错题。答错的语法会保存在这里。</p>'+primary('试试乱修','randomSet()')))
 }
 function errorRun(){launch(mix(Object.entries(state.errors)).map(([i,t])=>build(D[i-1],t)),'错题复习')}
+function repeatDeck(){launch(mix(deck.filter(q=>!q.again)),label)}
 function replayMiss(){launch(mix(miss),"错题复习")}
 function summary(){
- draw('<small>'+label+'</small><h1>答对 '+(deck.length-miss.length)+' / '+deck.length+'</h1>'+(miss.length?primary('只练本轮错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+primary('回到文法目录','directory()')+B('再来一轮',label.startsWith('乱修')?'randomSet()':'launch(mix(deck),label)','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
+ miss=miss.filter(q=>!q.again)
+ draw('<small>'+label+'</small><h1>首次答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+primary('回到文法目录','directory()')+B('再来一轮',label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
 }
-if(location.hash==='#errors')errors();else directory()
+if(location.hash==='#review')pick(1);else if(location.hash==='#errors')errors();else if(location.hash==='#rain')intro(0,true);else if(location.hash==='#pair')lesson(1,3);else directory()
 </script></html>
