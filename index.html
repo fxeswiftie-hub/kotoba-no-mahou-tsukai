@@ -95,11 +95,11 @@ function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢�
 function book(){
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="shelf">'+btn('文法<small>N5 — N1</small>','levels()')+btn('单词<small>学习与复习</small>','vocab()')+btn('词汇分类<small>按词性查看</small>','sortWords()')+btn('学习记录<small>进度与错题</small>','records()')+'</div>'+btn('我的笔记　✎','notes()'))
 }
-function levels(){show(title('文法')+['入门','初级','中级','中高级','高级'].map((x,i)=>i===2?'<a class="level open" href="study.html">N3　中级 <span>13 章　›</span></a>':'<div class="level">N'+(5-i)+'　'+x+' <span>待开放</span></div>').join('')+btn('‹ 魔法书','book()'))}
+function levels(){show(title('文法')+['入门','初级','中级','中高级','高级'].map((x,i)=>i===2?'<a class="level open" href="study.html?v=n310">N3　中级 <span>13 章　›</span></a>':'<div class="level">N'+(5-i)+'　'+x+' <span>待开放</span></div>').join('')+btn('‹ 魔法书','book()'))}
 const returnBook=()=>btn('‹ 魔法书','book()')
 function vocab(){show(title('单词')+btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+'<a href="learn.html">八词专项练习</a>'+returnBook())}
 function sortWords(){show(title('词汇分类')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
-function records(){let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}show(title('学习记录')+'<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>'+returnBook())}
+function records(){let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}show(title('学习记录')+'<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=n310#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>'+returnBook())}
 function notes(){show(title('我的笔记')+'<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>'+returnBook());let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 if(location.hash==='#levels')levels()
 if(location.hash==='#book')book()
