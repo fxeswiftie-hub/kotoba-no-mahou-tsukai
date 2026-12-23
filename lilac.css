@@ -1,0 +1,42 @@
+:root{--paper:#fffefe;--mist:#f1eafa;--violet:#715196;--line:#e4d8f2;--plum:#473657;--iris:linear-gradient(110deg,#7254a0,#8766b8 58%,#7358a6);--blossom:url(wisteria.webp) right top/auto 100% no-repeat;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+body,dialog,button,input,textarea,select,h1,h2,h3,.brand,.eyebrow{font-family:var(--font)}
+[lang=ja]{font-family:"Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif}
+body:not(:has(#scene)){background:radial-gradient(ellipse at 5% 30%,#fff7ff,transparent 52%),linear-gradient(145deg,#ece2ff,#f6f0ff 55%,#e6e0fc) fixed;color:var(--plum)}
+body:has(#scene){background:#efe7fd}
+body:has(#scene):before{opacity:.36}
+dialog#panel{background:linear-gradient(165deg,#fdfbff,#f5efff);color:var(--plum);border:1px solid #fff;outline-color:var(--line);box-shadow:0 20px 80px #38295344}
+dialog#panel::backdrop{background:#d6c8f0a8;backdrop-filter:blur(14px)}
+#panel :is(h1,h2,h3),#mobile h1{color:#513b70;font-family:var(--font)}
+#panel small,#mobile small,#panel .level,#panel .cheer b{color:#74618c}
+#panel #page :is(a,button,input),#memo,#mobile button:not(.piece,.sound),#mobile .stats,#toast{background:#fffdff;color:#584671;border:1px solid #ded2f0;box-shadow:0 3px 9px #68568d09}
+#panel #page .level{border-color:#e7def5}
+#panel #page .level.open{background:linear-gradient(110deg,#e8ddfe,#f1eafe);color:#573b84;border-color:#c6acef;border-radius:14px;margin:6px 0}
+#panel .booknav{background:#eee7f9;margin-top:12px;gap:2px}
+#panel #page .booknav button{border:none;background:transparent;box-shadow:none}
+#panel #page .booknav .selected{background:white;color:#624098;box-shadow:0 2px 7px #6f539922}
+#panel #page button.primary,#mobile button.primary,body button.primary,body a.primary{background:var(--iris);color:white;border-color:transparent;box-shadow:0 4px 12px #74569f22}
+#mobile article,body:has(#card) article{background:linear-gradient(155deg,#fffcff,#f6f0ff);border-color:#cab9e9;outline-color:#ded1ee;box-shadow:0 5px #e9def6,0 8px #b7a5cd,0 14px 32px #53397725}
+#mobile .stats{color:var(--plum)}
+#panel .booktop,.banner,.hero,.wrap>header{background:var(--blossom),radial-gradient(ellipse at 0 100%,#e3d7fb,transparent 70%),linear-gradient(120deg,#f2eaff,#fefaff);color:var(--plum);border:1px solid var(--line);border-radius:18px}
+#panel .booktop{padding:18px 20px;background-size:35% auto,cover,cover}
+.banner{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.hero,.wrap>header{padding:22px 12%;background-size:min(24%,150px) auto,cover,cover}
+.banner h1,.hero h1,.wrap>header h1{color:#513972;font-family:var(--font)}
+.modes button:last-child .badge,.modes button .badge,.road span,.on,.sheet .answers button.yes,.timer,.pick{color:#634586;background:#efe7fd;border-color:#c9b6e7}
+.sheet .answers button.yes{background:#e7ddfd;border:2px solid #8562b7}
+.answers .yes:before{content:"✓　"}
+.modes button:hover,.answers button:not(:disabled):hover{border-color:#ac8fd6}
+.bar div,.bar:not(:has(div)):not(:empty),#bar{background:var(--iris)}
+textarea,.mobile{background:#fffcff;border-color:var(--line);color:var(--plum)}
+aside button small,.number,footer,.quiet{color:#75668a}
+.sheet .rule .dist .quote:last-child,.sheet .rule .extra .quote{background:#fff4fa;border-color:#dcabcd}
+.sheet .rule .entry .note8,.sheet .quiet{color:#625771}
+.sheet .cheer strong:not(.oops){color:#654192}
+.sheet .tabs button.on{background:#fff}
+.sheet .banner.intro{background-size:min(32%,165px) auto,cover,cover}
+.sheet:has(.intro):before{display:none}
+body:has(#card):before{background:none}
+#card button:not(.light),#card .tip{border-color:#e5d9f7}
+#card .light{color:#6a4b92;background:#f3ebff}
+@media(max-width:600px){.banner{background-size:34% auto,cover,cover;min-height:134px}.hero,.wrap>header{padding:20px 12px}.sheet .banner.intro h1{font-size:22px}.sheet .banner.intro{padding-right:21%}.list .row{flex-wrap:wrap}.list .row h2{font-size:19px}.sheet .rows section div{overflow-wrap:anywhere}.sheet>h1{padding-right:7%}}
+.wand{vertical-align:middle}.wand g{animation:starLight 2.2s ease-in-out infinite}@keyframes starLight{50%{opacity:.3;filter:drop-shadow(0 0 3px #ffd576)}}@media(prefers-reduced-motion:reduce){.wand g{animation:none}}
