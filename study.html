@@ -309,7 +309,7 @@ function repeatDeck(){
 function replayMiss(){launch(mix(miss.map(refresh7)),"错题复习")}
 function summary(){
  miss=miss.filter(q=>!q.again)
- draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B('(label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
+ draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B((label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
 }
 const stops=[
  ['烟花有多美？','程度与最高评价',[34,35,40,42],'先看句尾。「眠れないほど暑い」说热到了什么程度。「今日ほど暑い日はない」把今天和其他日子放在一起比较。','同样是ほど，哪一句可以换成「いちばん」来解释？','第二句。今日は一番暑い。'],
