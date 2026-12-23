@@ -40,3 +40,10 @@ body:has(#card):before{background:none}
 #card .light{color:#6a4b92;background:#f3ebff}
 @media(max-width:600px){.banner{background-size:34% auto,cover,cover;min-height:134px}.hero,.wrap>header{padding:20px 12px}.sheet .banner.intro h1{font-size:22px}.sheet .banner.intro{padding-right:21%}.list .row{flex-wrap:wrap}.list .row h2{font-size:19px}.sheet .rows section div{overflow-wrap:anywhere}.sheet>h1{padding-right:7%}}
 .wand{vertical-align:middle}.wand g{animation:starLight 2.2s ease-in-out infinite}@keyframes starLight{50%{opacity:.3;filter:drop-shadow(0 0 3px #ffd576)}}@media(prefers-reduced-motion:reduce){.wand g{animation:none}}
+.sheet .quizHead{padding-right:16%}
+.sheet .quizHead+.bar{width:84%}
+.sheet .rule .dist h2{overflow-wrap:anywhere}
+.sheet .rule .rows div{overflow-wrap:anywhere}
+.sheet .rule .entry:first-of-type{border-top:none}
+.sheet .rows strong{display:block}
+.sheet .rule .rows section div{margin-top:4px}

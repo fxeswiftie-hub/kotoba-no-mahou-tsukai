@@ -101,8 +101,8 @@ button:hover .wand{transform:rotate(12deg);transition:.25s}
 @media(max-width:600px){.sheet:before{width:19%;height:74px;right:-5px}.sheet h1{font-size:25px;overflow-wrap:anywhere}.sound{gap:2px}.sound button{min-height:41px}.wand{width:24px;height:24px}}
 @media(prefers-reduced-motion:reduce){.wand g{animation:none}button:hover .wand{transform:none}}
 </style>
-<link rel="stylesheet" href="lilac.css?v=iris10">
-<main id="app"></main><script src="lessons.js?v=lilac9"></script><script>
+<link rel="stylesheet" href="lilac.css?v=iris11">
+<main id="app"></main><script src="lessons.js?v=iris11"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -135,7 +135,7 @@ function readExample(){
  spoken=u
  u.onstart=()=>{if(spoken===u){clearTimeout(watchdog);reportVoice('正在朗读…')}}
  u.onend=()=>{if(spoken===u){spoken=null;clearTimeout(watchdog);reportVoice('')}}
- u.onerror=()=>{if(spoken===u){spoken=null;clearTimeout(watchdog);reportVoice('请点朗读重试，或检查设备的日语语音。')}}
+ u.onerror=()=>{if(spoken===u){spoken=null;clearTimeout(watchdog);reportVoice('轻点「朗读例句」重试，需设备支持日语语音。')}}
  watchdog=setTimeout(()=>{if(spoken===u)reportVoice('若没有声音，请点朗读例句。')},3200)
  engine.speak(u)
  }catch{reportVoice('当前浏览器无法朗读，请用支持日语语音的浏览器。')}
@@ -156,7 +156,7 @@ const wand='<svg class="wand" aria-hidden="true" width="29" height="29" viewBox=
 const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+String(t).replaceAll('›',wand)+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
 function draw(s,back='目录',fn='directory()',stay=false){
  const y=window.scrollY
- app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=iris10#levels">‹　文法分级</a>')+'<a href="index.html?v=iris10">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=iris11#levels">‹　文法分级</a>')+'<a href="index.html?v=iris11">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
  const id=Number(s.match(/data-lesson="(\d+)"/)?.[1]||0)
  if(id!==reading){
    silence();reading=id
@@ -199,14 +199,14 @@ function hint(){
  app.querySelectorAll('[data-n]').forEach(b=>{if(+b.dataset.n===hide){b.disabled=true;b.style.opacity='.3'}})
  document.getElementById('cue').textContent='已排除一项。'+hint
 }
-function rows(x){return '<div class="rows">'+x.rules.map(([a,b])=>'<section><strong>'+a+'</strong><div lang="ja">'+b+'</div></section>').join('')+'</div>'+(x.extraRule?'<div class="helper">'+x.extraRule+(x.id===43?'<div lang="ja">会いたい → 会いたくてしかたがない</div>':'')+'</div>':'')}
+function rows(x){return '<div class="rows">'+(x.rules||x.lines).map(([a,b])=>'<section><strong>'+a+'</strong><div lang="ja">'+b+'</div></section>').join('')+'</div>'+(x.extraRule?'<div class="helper">'+x.extraRule+(x.id===43?'<div lang="ja">会いたい → 会いたくてしかたがない</div>':'')+'</div>':'')}
 function cards(list){return list.map(([a,b])=>'<div class="exampleCard"><div lang="ja" class="jp">'+a+'</div><p>'+b+'</p></div>').join('')}
 function spirit(ok,assisted){return '<div class="cheer"><span class="cub '+(ok?'':'sad')+'" aria-hidden="true"></span><strong class="'+(ok?'':'oops')+'">'+(ok?(assisted?'想起来啦！下次自己试试':'ぽん！答对啦'):'残念… 一起再看一遍吧')+'</strong></div>'}
 let helped=false
 
 function directory(k=state.k,stay=false){
  tour=-1;state.k=+k;save();let n=Object.keys(state.read).length
- draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="n3.html?v=iris10">云间小课 · 旧知寻宝</a><a href="grammar.html?v=iris10">文法图鉴</a></footer>','',null,stay)
+ draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="n3.html?v=iris11">云间小课 · 旧知寻宝</a><a href="grammar.html?v=iris11">文法图鉴</a></footer>','',null,stay)
 }
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
@@ -250,7 +250,7 @@ function scene(i,mini=false){
 function pair(){
  return '<p class="quiet">同一场雨，换个结果。只看前面的「雨の」还不能决定用哪个语法。</p><div class="pair">'+D.slice(0,2).map(x=>'<div>'+scene(x.id,true)+'<div class="jp" lang="ja">'+example(x)+'</div><small>'+x.t+'</small></div>').join('')+'</div>'
 }
-function syntax(x){if(x.rules)return rows(x);
+function syntax(x){if(x.rules||x.lines)return rows(x);
  let head='<div class="join"><span lang="ja">'+x.forms[0]+'</span> ＋ <mark lang="ja">'+x.g+'</mark></div>'
  if(x.id>2)return head+'<p>'+x.f+'</p>'
  return head+'<p class="quiet">先看前面是什么词，再决定要不要加「の」或「な」。</p>'+['名词','な形容词','い形容词','动词'].map((t,j)=>'<div class="ruleline"><small>'+t+'</small><span lang="ja">'+(x.id===1?['雨<b>の</b>','不便<b>な</b>','寒い','寝坊した']:['雨<b>の</b>','丈夫<b>な</b>','暖かい','手伝ってくれた'])[j]+'<mark>'+x.g+'</mark></span></div>').join('')+'<p class="quiet">放在句末时用「'+x.name+'だ」。</p>'
@@ -275,7 +275,7 @@ function refresh7(q){
  if(q.type===4)return fresh(q.id,q.exit)
  if(q.type===3)return build(D[q.id-1],2)
  if(q.type===0)return build(D[q.id-1],1)
- if(!alt7[q.id])return changeType(q.id,q.type)
+ if(!alt7[q.id]&&!(q.type===1&&D[q.id-1].practiceLine))return changeType(q.id,q.type)
  return build(D[q.id-1],q.type)
 }
 function bilingual(jp,cn){
@@ -296,6 +296,14 @@ function lesson(i,t=0){
  let x=D[i-1],k=x.k;state.k=k
  const sample='<div class="jp" lang="ja">'+example(x)+'</div><p class="trans">'+x.t+'</p>'
  const panes=['<h2>'+x.m+'</h2><p>'+x.guide+'</p><div class="block">'+sample+'</div>',syntax(x),(i===45?art(3):scene(i))+sample+(x.examples?cards(x.examples):cards([[x.jp,x.cn]]))+(x.ask?'<details class="talk"><summary>开口说　·　'+x.ask+'</summary><p lang="ja">'+x.ans+'</p></details>':''),'<p>'+x.c+'</p>'+(x.pairs?cards(x.pairs):i<=2?pair():'<div class="block">'+sample+'</div>')]
+ if(x.usage){
+   const [title,jp,cn]=x.contrast
+   const more=x.related?'<details class="extra"><summary>'+x.related[0]+'</summary><p>'+x.related[1]+'</p>'+bilingual(x.related[2],x.related[3])+'</details>':''
+   panes[0]='<div class="flag">本章重点</div><section class="entry"><h3>'+x.m+'</h3><p>'+x.usage+'</p>'+bilingual(example(x),x.t)+'<p class="note8">'+x.guide+'</p></section>'+more
+   panes[2]=scene(i)+cards([[example(x),x.t],x.additional,[x.jp,x.cn]])
+   panes[3]='<section class="dist"><h2 lang="ja">'+x.name+'　／　'+title+'</h2><p>'+x.c+'</p>'+bilingual(example(x),x.t)+bilingual(jp,cn)+'</section>'
+   if(i<=2)panes[3]=pair()
+ }
  if(lessonNotes[i]){
    panes[0]=explain8(x)
    panes[3]=difference8(x)
@@ -336,6 +344,7 @@ function practice(k,j,only){start(items(k).filter(x=>!only||state.read[x.id]),j=
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const variants=[3,4,5,7,9,16,23,27,28,33,45,50,51,58,70,71,75,82,84,89,90,93,94,95,98,100]
 function build(x,type){
+ if(type===1&&x.practiceLine&&spin('fill'+x.id,2)===1)return fromLine(x.id,type,x.practiceLine)
  if(type===1&&alt7[x.id]){
    const v=spin('fill'+x.id,3)
    if(v!==2)return fromLine(x.id,type,alt7[x.id][v])
@@ -362,7 +371,7 @@ function launch(a,l){deck=a;label=l;pos=0;miss=[];question()}
 function question(){
  if(pos>=deck.length)return summary()
  locked=false;helped=false;const q=deck[pos]
- draw('<div class="row"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>')
+ draw('<div class="row quizHead"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>')
 }
 function answer(n){
  if(locked)return;locked=true
@@ -451,7 +460,7 @@ function tourFinish(i){
  if(next)guess(next);else drill(tour)
 }
 
-const lessonLink=location.hash.match(/^#lesson-(18|3[4-9]|4[0-7])$/)
+const lessonLink=location.hash.match(/^#lesson-([1-9]|[1-9][0-9]|10[0-9]|110)$/)
 if(lessonLink||location.hash==='#compare'||location.hash==='#view18'){
  const id=lessonLink?Number(lessonLink[1]):location.hash==='#view18'?18:34
  state.k=D[id-1].k;lesson(id,0)
