@@ -69,8 +69,39 @@ body,button,select,input,textarea,h1,h2,h3,.modes strong,.number,.join,.ruleline
 .sheet .rule .point{margin-right:8px;color:#558980;font-size:16px}
 .sheet .rule .entry p.note8{margin:10px 0 2px}
 @media(max-width:570px){:root{--sentence:17px}.sheet .rule .quote{padding:10px 12px}.sheet .rule{padding:8px 0}}
+body{--ink:#715196;--border:#e5dbf3;--light:#f2edfb;min-height:100vh;color:#413852;background:radial-gradient(ellipse at 5% 30%,#fef7ff,transparent 51%),radial-gradient(ellipse at 93% 84%,#edf2ff,transparent 54%),linear-gradient(150deg,#ede4ff,#f4edff 65%,#e5dcf9) fixed}
+nav,small,.quiet,.stop div[lang]{color:#726184}
+.sheet,.list,aside,.modes button,.answers button{background:#fffefe;border-color:var(--border)}
+.sheet{position:relative;background:linear-gradient(165deg,#fcf9ff,white 42%,#fefcff);border-radius:24px;box-shadow:0 14px 50px #70509816,inset 0 0 0 4px #fff}
+.sheet:before,body:before{content:"";position:absolute;pointer-events:none;background:url(wisteria.webp) top right/contain no-repeat}
+.sheet:before{top:-7px;right:-8px;width:min(23%,164px);height:125px}
+body:before{position:fixed;left:0;bottom:0;transform:rotate(180deg);width:clamp(0px,50vw - 410px,275px);aspect-ratio:1}
+.sheet>small:first-child{display:block;padding-right:16%}
+.sheet h1,h1,h2,h3{color:#493563}
+.sheet .rule h2,.sheet .rule h3,.sheet .rule .point,.sheet .rule .extra>summary,.sheet .tabs button.on,.sheet .rows strong{color:#62488c}
+.sheet .rule .flag,.timer,.link7,.badge,aside button.on,.pick,.talk,.join,.block,.secondary,.sheet .rule .block{background:#f2ecfc;color:#63478b;border-color:#dfd1f7}
+.tabs,.bar{background:#ede6f8}
+.sheet .rule .quote{background:#f6f2fe;border-color:#b3a1e3}
+.sheet .rule .dist .quote:last-child,.sheet .rule .extra .quote{background:#eef8f7;border-color:#92cabb}
+mark,.sheet .rule mark{color:#603d94;background:#eae0ff;border-radius:4px}
+.line,.rows section,.exampleCard{border-color:var(--border)}
+button:hover,a:hover,.line:hover,.pick:hover{background:#f4effd;color:#64419a}
+.primary,button.primary:hover{background:linear-gradient(105deg,#73569f,#8664b6 58%,#7056a7);box-shadow:0 5px 16px #69539825;color:white}
+button.primary:hover{filter:brightness(1.07)}
+.wand{vertical-align:middle;overflow:visible;transform-origin:15% 90%}
+.wand g{animation:glint 2.4s ease-in-out infinite}
+button:hover .wand{transform:rotate(12deg);transition:.25s}
+@keyframes glint{0%,100%{opacity:.28}55%{opacity:1;filter:drop-shadow(0 0 3px #ffe59a)}}
+.sound{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:10px 0;color:#69508e;font-size:14px}
+.sound button{padding:7px 11px;display:flex;align-items:center;gap:6px}
+.sound button:first-child{background:#efe7fc;font-weight:600;border-radius:24px}
+.sound span:empty{display:none}
+.sheet .rule .helper{padding:12px 15px;background:#f6f2fd;border-radius:12px;margin-top:12px}
+.helper div{color:#674892;line-height:1.8;margin-top:6px}
+@media(max-width:600px){.sheet:before{width:19%;height:74px;right:-5px}.sheet h1{font-size:25px;overflow-wrap:anywhere}.sound{gap:2px}.sound button{min-height:41px}.wand{width:24px;height:24px}}
+@media(prefers-reduced-motion:reduce){.wand g{animation:none}button:hover .wand{transform:none}}
 </style>
-<main id="app"></main><script src="lessons.js?v=sun7"></script><script>
+<main id="app"></main><script src="lessons.js?v=lilac9"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -80,10 +111,56 @@ let state={read:{},errors:{},k:0},saved=true
 try{if(localStorage.studyN3)state=JSON.parse(localStorage.studyN3)}catch{saved=false}
 function save(){try{localStorage.studyN3=JSON.stringify(state)}catch{saved=false}}
 const count=k=>items(k).filter(x=>state.read[x.id]).length
-const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+t+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
+let reading=0,spoken=null,watchdog,voiceStatus=''
+function reportVoice(s){
+ voiceStatus=s
+ const el=document.getElementById('voiceStatus')
+ if(el)el.textContent=s
+}
+function silence(){
+ clearTimeout(watchdog)
+ if(spoken){spoken=null;window.speechSynthesis?.cancel()}
+ reportVoice('')
+}
+function readExample(){
+ silence()
+ try{
+ const engine=window.speechSynthesis
+ const u=new window.SpeechSynthesisUtterance(example(D[reading-1]).replace(/<[^>]+>/g,''))
+ u.lang='ja-JP';u.rate=.92
+ const voices=engine.getVoices(),ja=voices.find(v=>/^ja([-_]|$)/i.test(v.lang))
+ if(ja)u.voice=ja
+ else if(voices.length)return reportVoice('请在系统语音设置中添加日语语音，再点朗读。')
+ spoken=u
+ u.onstart=()=>{if(spoken===u){clearTimeout(watchdog);reportVoice('正在朗读…')}}
+ u.onend=()=>{if(spoken===u){spoken=null;clearTimeout(watchdog);reportVoice('')}}
+ u.onerror=()=>{if(spoken===u){spoken=null;clearTimeout(watchdog);reportVoice('请点朗读重试，或检查设备的日语语音。')}}
+ watchdog=setTimeout(()=>{if(spoken===u)reportVoice('若没有声音，请点朗读例句。')},3200)
+ engine.speak(u)
+ }catch{reportVoice('当前浏览器无法朗读，请用支持日语语音的浏览器。')}
+}
+function autoVoice(){
+ state.muted=!state.muted;save()
+ const btn=document.getElementById('autoVoice')
+ btn.textContent=state.muted?'自动朗读 · 关':'自动朗读 · 开'
+ btn.setAttribute('aria-pressed',String(!state.muted))
+ if(state.muted)silence();else readExample()
+}
+function soundBar(i){
+ return '<div class="sound" data-lesson="'+i+'"><button onclick="readExample()"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 9h4l6-5v16l-6-5H3zM16 9q3 3 0 6M19 5q6 7 0 14"/></svg>朗读例句</button><button id="autoVoice" aria-pressed="'+!state.muted+'" onclick="autoVoice()">自动朗读 · '+(state.muted?'关':'开')+'</button><span role="status" id="voiceStatus"></span></div>'
+}
+window.addEventListener?.('pagehide',()=>{silence();reading=0})
+window.speechSynthesis?.getVoices()
+const wand='<svg class="wand" aria-hidden="true" width="29" height="29" viewBox="0 0 32 32"><path d="M5 27L20 12" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M5 27L20 12" stroke="#ffd793" stroke-width="2" stroke-linecap="round"/><path fill="#ffe09c" stroke="currentColor" stroke-linejoin="round" d="M23 2l1 6 6 3-6 2-3 6-2-6-6-3 7-2Z"/><g fill="currentColor"><path d="M7 4l1 4 4 1-4 1-1 4-1-4-4-1 4-1Z"/><path d="M25 20l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></g></svg>'
+const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+String(t).replaceAll('›',wand)+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
 function draw(s,back='目录',fn='directory()',stay=false){
  const y=window.scrollY
- app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html#levels">‹　文法</a>')+'<a href="index.html#book">魔法书　↗</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html#levels">‹　文法</a>')+'<a href="index.html#book">魔法书 '+wand+'</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ const id=Number(s.match(/data-lesson="(\d+)"/)?.[1]||0)
+ if(id!==reading){
+   silence();reading=id
+   if(id&&!state.muted)readExample()
+ }else if(id)reportVoice(voiceStatus)
  window.scrollTo(0,stay?y:0)
 }
 function icon(i){return '<span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+['M12 20V11C12 6 18 4 21 4 21 10 17 13 12 13M12 16C12 10 6 9 3 9 3 14 7 17 12 17M7 21H17','M4 11a8 8 0 1 1 2 7M4 5v6h6M12 8v5l3 2','M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3'][i]+'"/></svg></span>'}
@@ -121,7 +198,7 @@ function hint(){
  app.querySelectorAll('[data-n]').forEach(b=>{if(+b.dataset.n===hide){b.disabled=true;b.style.opacity='.3'}})
  document.getElementById('cue').textContent='已排除一项。'+hint
 }
-function rows(x){return '<div class="rows">'+x.rules.map(([a,b])=>'<section><strong>'+a+'</strong><div lang="ja">'+b+'</div></section>').join('')+'</div>'}
+function rows(x){return '<div class="rows">'+x.rules.map(([a,b])=>'<section><strong>'+a+'</strong><div lang="ja">'+b+'</div></section>').join('')+'</div>'+(x.extraRule?'<div class="helper">'+x.extraRule+(x.id===43?'<div lang="ja">会いたい → 会いたくてしかたがない</div>':'')+'</div>':'')}
 function cards(list){return list.map(([a,b])=>'<div class="exampleCard"><div lang="ja" class="jp">'+a+'</div><p>'+b+'</p></div>').join('')}
 function spirit(ok,assisted){return '<div class="cheer"><span class="cub '+(ok?'':'sad')+'" aria-hidden="true"></span><strong class="'+(ok?'':'oops')+'">'+(ok?(assisted?'想起来啦！下次自己试试':'ぽん！答对啦'):'残念… 一起再看一遍吧')+'</strong></div>'}
 let helped=false
@@ -160,7 +237,7 @@ function example(x){
 }
 function guess(i){
  thought='';const x=D[i-1];state.k=x.k;save()
- draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div><p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'),tour>=0?'回到本组':'目录',tour>=0?'stopAt(tour)':'directory()')
+ draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div>'+soundBar(i)+'<p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'),tour>=0?'回到本组':'目录',tour>=0?'stopAt(tour)':'directory()')
 }
 let thought=''
 function reveal(i){thought=document.getElementById('thought').value;lesson(i)}
@@ -177,11 +254,8 @@ function syntax(x){if(x.rules)return rows(x);
  if(x.id>2)return head+'<p>'+x.f+'</p>'
  return head+'<p class="quiet">先看前面是什么词，再决定要不要加「の」或「な」。</p>'+['名词','な形容词','い形容词','动词'].map((t,j)=>'<div class="ruleline"><small>'+t+'</small><span lang="ja">'+(x.id===1?['雨<b>の</b>','不便<b>な</b>','寒い','寝坊した']:['雨<b>の</b>','丈夫<b>な</b>','暖かい','手伝ってくれた'])[j]+'<mark>'+x.g+'</mark></span></div>').join('')+'<p class="quiet">放在句末时用「'+x.name+'だ」。</p>'
 }
-D[33].rules.unshift(['名词＋くらい','米粒くらいの大きさ'])
-D[34].rules.unshift(['名词＋ほど','米粒ほどの大きさ'])
 D[45].m='实际情况远超预想，或恰好相反'
 D[45].tip='先看后半句是在降低门槛、超出标准，还是推翻预期。'
-D[38].rules[1]=['一段动词的ない形去ない＋ずにはいられない','食べない → 食べずにはいられない']
 const lessonNotes={"34": {"core": [["用一个具体情景说明程度", "想说“非常……”时，可以先说一件能让人想象出程度的事，再说真正想形容的状态。听的人就知道“到底有多……”。", "声が出ないくらい驚いた。", "惊讶得说不出话来。", "也可以先说状态，再把程度放在句尾。比如「とても驚いた。声が出ないくらいだ」。说的是程度，不一定真的发生了前面的事。"]], "more": [["和某物差不多", "用一个熟悉的东西作参照，让人想象大小、高度等。修饰名词时常接の。", "米粒くらいの大きさだ。", "差不多有一粒米那么大。"], ["大约有多少", "放在数量后，表示大概的数目、距离或时长。くらい也说ぐらい。", "駅まで十分くらいかかる。", "到车站大约要十分钟。"], ["觉得某件事很小", "说话人把一件事看得很轻，常带有“这点事算什么”的语气。", "このくらいの傷なら平気だ。", "这点小伤不要紧。"], ["提出最低要求", "其他事情先不要求，只希望对方至少做到这一点。对别人说时，有时听起来像在埋怨。", "遅れるなら、連絡くらいしてよ。", "要迟到的话，至少说一声吧。"], ["强调最突出的一个", "用「Aくらい～はない」表示找不到能比得上 A 的人或事。第 40 项单独练习。", "母くらい私を知っている人はいない。", "没人比妈妈更了解我。"], ["与其……不如……", "「动词原形＋くらいなら」把不愿接受的选项放在前面，后面说更愿意怎么做。", "一時間待つくらいなら、歩いて帰る。", "与其等一小时，我宁愿走回去。"]], "diff": ["くらい ／ ほど", "本章用情景说明程度时，两者通常都行。要表达“至少这点事”，用くらい。", "涙が出るくらい笑った。", "笑到流泪。这里可以换成ほど。", "挨拶くらいしよう。", "至少打个招呼吧。这里不能换成ほど。"]}, "35": {"core": [["用一个具体情景说明程度", "把能看见、听见或感受到的情景放在ほど前面，用它说明后面的状态有多强。先找到想描述的状态，再问“到什么程度”。", "隣の声も聞こえないほど騒がしい。", "吵得连旁边的人说话都听不见。", "这里想说的是“吵”。前面的“听不见”用来说明有多吵。也可以说「騒がしくて、隣の声も聞こえないほどだ」。"]], "more": [["和某物相当", "以熟悉的事物说明具体大小或程度。修饰名词时用「名词＋ほどの」。", "米粒ほどの虫がいた。", "有一只米粒大小的虫子。"], ["大约有多少", "接在数量后，给出大致的数目或时长。这里的ほど语气比くらい稍正式。", "十分ほどお待ちください。", "请稍等十分钟左右。"], ["没有……那么……", "「AはBほど～ない」拿 B 作标准，说明 A 达不到 B 的程度。否定落在形容词或动词上。", "今日は昨日ほど寒くない。", "今天没有昨天那么冷。"], ["没有比……更……的", "「Aほど～はない」把 A 放在最高的位置。第 42 项单独练习。", "昨日ほど寒い日はない。", "没有比昨天更冷的日子了。"], ["越……越……", "一件事的程度加深，另一件事也随之变化时，用「～ば～ほど」。", "読めば読むほど面白くなる。", "越读越有意思。", "动词先用ば形，再重复原形接ほど。「読む」变成「読めば読むほど」。"], ["越具备某种特征，越有某种倾向", "把某一类人或事物放在ほど前，说明越符合这个特征，后面的倾向就越明显。", "忙しい人ほど時間を大切にする。", "越忙的人越珍惜时间。"]], "diff": ["ほど ／ くらい", "形容程度时通常都行。拿一个标准说“还没那么……”时用ほど。", "眠れないほど暑い。", "热得睡不着。换成くらい也自然。", "今日は昨日ほど暑くない。", "今天没昨天热。这里用ほど。"]}, "36": {"core": [["表面沾满了某种东西", "把沾在表面的东西放在だらけ前。它会让人想到许多地方都有，通常带有脏、乱或不理想的感觉。", "雨の中を走って、靴が泥だらけになった。", "在雨里跑了一阵，鞋上全是泥。"], ["问题多得到处都是", "也能说抽象的问题很多。先说哪里出了问题，再用名词点出反复出现的缺点。", "この作文は間違いだらけだ。", "这篇作文错误百出。", "修饰名词时加の，如「間違いだらけの作文」。如果只想夸花园里开满了花，通常说「花でいっぱい」。"]], "more": [], "diff": ["だらけ ／ まみれ", "泥、汗等沾在表面时，两者可能都成立。强调抽象的问题多，通常用だらけ。", "服が泥まみれだ。", "衣服沾满了泥。也可以说泥だらけ。", "この計画は問題だらけだ。", "计划里到处是问题。这里不用まみれ。"]}, "37": {"core": [["做起来容易", "评价工具、材料或环境让某个动作做起来省力。先找动作，把ます去掉，再接やすい。", "このペンは書きやすい。", "这支笔写起来很顺手。"], ["某种情况容易发生", "说人或事物本身有某种倾向，不需要有人主动去做。好事、坏事都可以。", "この道は雨の日に滑りやすい。", "这条路下雨天容易打滑。", "整体按い形容词变化。「読みやすくなった」表示变得好读了。要说做起来费劲，用「読みにくい」。"]], "more": [], "diff": ["～やすい ／ 可能形", "やすい看费不费力，可能形看能不能做到。能做到也可能很费劲。", "この字は読める。", "这个字我认得。", "この字は読みやすい。", "这个字很容易辨认。"]}, "38": {"core": [["根据已知信息推断", "先有约定、时间表或自己知道的事实，再推出按理会有的结果。中文常说“按说应该……”。实际结果可能和推断不同。", "もう駅に着いているはずだ。", "按理说，现在应该已经到站了。", "如果接「のに」，常表示预期落空。「着いているはずなのに、連絡がない」表示应该到了，却一直没有消息。"]], "more": [["原本的安排没有实现", "用「～はずだった」回看当时的计划或预期，后面常补充实际发生的变化。", "昨日届くはずだったが、まだ来ない。", "原定昨天送到，现在还没来。"], ["明白原因后恍然大悟", "知道了原因，原来觉得奇怪的现象就说得通了。常和「道理で」一起用。", "雪が降っている。道理で寒いはずだ。", "下雪了，难怪这么冷。"], ["判断不会，或认为不可能", "「来ないはずだ」是按已知情况推断他不来。「来るはずがない」是认为他根本不可能来，语气更强。", "今日は海外にいる。ここに来るはずがない。", "他今天人在国外，不可能来这里。"]], "diff": ["はずだ ／ べきだ", "中文都可能译成“应该”。预测会发生什么用はずだ，劝别人应该怎么做用べきだ。", "彼は謝るはずだ。", "我预计他会道歉。", "彼は謝るべきだ。", "我认为他有责任道歉。"]}, "39": {"core": [["忍不住要做某事", "外界刺激引起很强的反应，想克制也克制不住。先说触发的情景，再把最终忍不住做的动作放进句型。", "この写真を見ると、笑わずにはいられない。", "一看到这张照片就忍不住笑。", "这里的「笑わずに」表示忍着不笑，「いられない」表示没法保持这种状态。两个否定合起来就是忍不住笑。也能说心理反应，如「心配せずにはいられない」。"]], "more": [["口语说法", "换成「～ないではいられない」意思基本不变。する在两种说法中分别变成せず和しないで。", "結末が気になって、読まないではいられない。", "太想知道结局了，忍不住要读下去。"]], "diff": ["ずにはいられない ／ なければならない", "前者是内心克制不住，后者是有义务或有必要做。", "面白くて笑わずにはいられない。", "太好笑，忍不住笑。", "撮影中は笑わなければならない。", "拍摄时按要求必须笑。"]}, "40": {"core": [["没有比……更……的", "先说你心里排第一的人或事，再说在哪方面排第一，最后用「はない」表示找不到同样的对象。常用来强调个人感受。", "私には、旅くらい楽しいものはない。", "对我来说，没有比旅行更快乐的事了。", "这里把旅行放在所有有趣的事里看，相当于「旅が一番楽しい」。结尾虽然有ない，整句是在肯定旅行的乐趣。"], ["说人或动物时", "事物用「はない」，人或动物用「はいない」。看句末的名词就能决定用哪一个。", "姉くらい優しい人はいない。", "没人比姐姐更温柔。"]], "more": [], "diff": ["くらい～はない ／ ほど～はない", "强调最高评价时，两者通常可以互换。无需给它们分出高低。", "家くらい落ち着く場所はない。", "最让人安心的地方是家。", "家ほど落ち着く場所はない。", "同样是说家最让人安心。"]}, "41": {"core": [["甚至连……都", "先想想通常谁会做这件事，再把最出乎意料的那个人放在まで前。说话人借这个例子强调事情影响的范围。", "いつも厳しい先生まで笑った。", "连平时很严厉的老师都笑了。", "也可以强调地点或场合。比如「夢の中でまで働いた」，连做梦都在工作。这里保留了表示场合的で。"]], "more": [["时间或空间的终点", "放在时间、地点或范围的终点后，说明动作一直持续到哪里或什么时候。", "駅まで歩いて、九時まで待った。", "走到车站，一直等到九点。", "说“最晚到某时完成”要加に。「九時まで待つ」是一直等到九点，「九時までに着く」是最迟九点到。"], ["一直到某件事发生", "接动词原形，表示在前面这件事发生之前，后面的状态或动作一直持续。", "雨がやむまで、ここで待とう。", "在这里等到雨停吧。"], ["甚至不惜做到这种地步", "「～てまで」把为达到目的而付出的代价说出来，常带有“值得吗”的语气。", "借金してまで買いたくない。", "我不想为了买它甚至去借钱。"], ["没必要做到这一步", "「动词原形＋までもない」表示事情很明显或很简单，用不着特意去做。", "そんなことは言うまでもない。", "这种事不用说也知道。"]], "diff": ["まで ／ も", "本章看的是有没有“没想到”的语气。も只表示也，まで把最让人意外的一项挑出来。", "先生も笑った。", "老师也笑了。", "先生まで笑った。", "连老师都笑了，出乎意料。"]}, "42": {"core": [["没有比……更……的", "先选出最突出的一个，再说找不到能和它相比的同类。可以用「一番」改述。", "健康ほど大切なものはない。", "没有比健康更重要的东西了。", "「健康」是排在第一位的事物，「大切なもの」是比较的范围。整句相当于「健康が一番大切だ」。"], ["评价人或一件事", "说人时常以「人はいない」结尾。说一件事时，可用「动词＋こと」把动作当作比较对象。", "人に喜んでもらうことほどうれしいことはない。", "没有什么比让别人开心更让我高兴了。"]], "more": [], "diff": ["Aほど～はない ／ AはBほど～ない", "看句尾否定了什么。否定“还有这样的日子”是最高评价，否定“有那么冷”只比较两天。", "昨日ほど寒い日はない。", "昨天最冷。", "今日は昨日ほど寒くない。", "今天没昨天冷。其他日子多冷，句中没说。"]}, "43": {"core": [["感受强烈到难以忽略", "说话人直接说出自己压不下去的情绪或身体感觉。先说是什么感觉，再接しかたがない，中文常译成“……得不得了”。", "昨夜は眠れなかった。眠くてしかたがない。", "昨晚没睡着，现在困得不得了。", "常用「不安で」「寂しくて」「気になって」等自然产生的感受。单纯形容桌子很大、楼很高，一般不用这个句型。"], ["特别想做某事", "把「～たい」改为「～たくて」，强调愿望强烈。只说心情，没说有没有行动。", "家族に会いたくてしかたがない。", "特别想见家人。"]], "more": [["表示没有办法", "しかたがない单独使用时，表示无法改变现状。「～てもしかたがない」则表示做了也无济于事。", "今さら後悔してもしかたがない。", "事到如今，后悔也没用。", "口语里也常说「しょうがない」。"]], "diff": ["てしかたがない ／ ずにはいられない", "前者说感受有多强，后者说自己没法克制某种反应。", "結果が気になってしかたがない。", "特别在意结果，还不知道有没有查。", "結果を確かめずにはいられない。", "忍不住要去查结果。"]}, "44": {"core": [["根据线索确信自己的判断", "看到迹象，结合经验，认定某件事一定如此。先说线索，再说推断。说话人很有把握，但事情可能还没得到证实。", "部屋に明かりがついている。誰かいるに違いない。", "屋里亮着灯，一定有人在。", "判断过去发生的事，把前面的动词变成过去形。比如「忘れたに違いない」就是“一定是忘了”。名词和な形容词直接接，不加だ。"]], "more": [["表示较正式的确信", "书面语中也会用「～に相違ない」。本章会认出这个说法即可。", "これは本人の署名に相違ない。", "这确实是本人的签名。"]], "diff": ["に違いない ／ はずだ", "两个都能有依据。想突出“我确信”用に違いない，想说明“照已知情况推算”用はずだ。有时两者都说得通。", "この声は姉に違いない。", "听声音，我确信是姐姐。", "当番表では、今日は姉のはずだ。", "照值班表看，今天应该轮到姐姐。"]}, "45": {"core": [["把两种情况放在一起对照", "先完整说出 A 怎么样，再说同一方面的 B 怎么样。两边都有自己的描述，让听者看到差异。", "兄は静かなのに対して、弟はよく話す。", "哥哥安静，弟弟却很健谈。", "这里对照兄弟的性格。把前一句「兄は静かだ」接到后面时，だ变成な，再加のに対して。不要把中间的のに单独译成“明明……却”。"]], "more": [["指出行动或态度的对象", "「名词＋に対して」说明向谁做某事，或对什么持某种态度。修饰名词时用「～に対する」。第三章学的是这个用法。", "先生は学生に対して丁寧に説明した。", "老师向学生作了细致的说明。"], ["说明数量比例", "以一个数量为单位，说明另一个数量与它的对应关系。", "子ども五人に対して、大人が一人つく。", "每五个孩子配一名大人。"], ["直接对照两组数字", "前后分别给出数字时，也可直接在前一个数量后接に対して，突出数值差异。", "去年の十人に対して、今年は三十人だ。", "去年十人，今年则有三十人。"]], "diff": ["のに対して ／ に比べて", "前者把两边的情况都说出来。后者只需给出比较基准，再说另一边相对如何。", "朝は静かなのに対して、夜はにぎやかだ。", "明确说了早上安静，晚上热闹。", "朝に比べて、夜はにぎやかだ。", "晚上比早上热闹。早上也可能很热闹。"]}, "46": {"core": [["别说 A，连 B 都做不到", "先提一件比较难的事，再退一步，说连更容易的事也做不到。后半句常用「も／さえ＋否定」。", "走るどころか、歩くこともできない。", "别说跑，连走路都做不到。"], ["非但没 A，反而 B", "前面放原先的预期，后面说实际情况朝相反方向发展。", "雨はやむどころか、強くなった。", "雨非但没停，反倒下得更大了。"], ["岂止 A，甚至 B", "前面给出一个预想的水平，后半句把它远远超过。这里可以是好结果，前一项也可能已经做到了。", "合格どころか、満点を取った。", "岂止是及格，还拿了满分。", "读到どころか时先别急着翻译。等读完后半句，再判断是连更简单的都不行、结果相反，还是远超预期。"]], "more": [], "diff": ["どころか ／ どころではない", "どころか后面还要说实际情况。どころではない本身就能结束句子，表示眼下根本没有条件或心情做这件事。", "旅行どころか、散歩もできない。", "别说旅行，连散步都不行。", "明日は試験だ。旅行どころではない。", "明天考试，哪有心思旅行。"]}, "47": {"core": [["以一方作标准，说明另一方有什么不同", "先找に比べて前面的词，它是比较基准。再找后面真正要描述的对象，最后看比的是人数、价格、速度还是别的方面。", "去年に比べて、今年は雨の日が少ない。", "和去年相比，今年下雨的日子少。", "去年是基准，今年是要说明的对象，比较的是雨天的数量。只知道今年更少，不能据此断定去年雨天很多。"]], "more": [["比较两种做法", "比较动作时，用「の」把前一个动作变成可以拿来比较的事。两边要比较同一个方面。", "歩くのに比べて、自転車で行くと時間がかからない。", "和走路相比，骑车去更省时间。", "「～と比べて」也很常见。「～に比べると」可用来引出比较后得到的判断。"]], "diff": ["に比べて ／ より", "直接说谁比谁怎么样时，两者通常都行。に比べて把比较基准单独提出来，より说起来更简短。", "去年に比べて、今年は暖かい。", "先提出去年作参照，再讲今年。", "今年は去年より暖かい。", "直接说今年比去年暖和。比较结果相同。"]}, "18": {"core": [["从谁的立场作评价", "把人或群体放在にとって前，说明一句评价是站在谁的立场说的。后面常说难不难、重不重要、有没有意义。", "この本は初心者にとって難しすぎる。", "对初学者来说，这本书太难了。", "同一本书，初学者嫌难，老师可能觉得容易。初学者是衡量难易的标准，不一定是说出这句话的人。"]], "more": [["特别强调某一方", "在にとって后加は，常暗示换一个人看，结论可能就不一样。", "私にとっては簡単だ。", "对我来说倒是很简单。"], ["修饰后面的名词", "要把“对某人而言的……”放在名词前，用「にとっての」。", "あなたにとっての幸せは何ですか。", "对你来说，幸福是什么？"]], "diff": ["にとって ／ に対して", "判断难易、价值时，看这是谁的立场。描述行为时，看动作指向谁。", "学生にとって、この説明は難しい。", "站在学生的立场，这段说明很难懂。", "先生は学生に対して説明した。", "老师向学生讲解。学生是动作的对象。"]}}
 const alt7={"34": ["昨日は、ほっぺたが痛くなる＿笑った。|くらい/に対して/に比べて/までに|笑到脸颊都痛，用身体反应说明笑得有多厉害。", "このかばんは、何も入っていないと思う＿軽い。|くらい/にとって/かわりに/に対して|轻到以为包里什么也没装。这里换ほど也可以。"], "35": ["隣の部屋の時計の音が聞こえる＿、辺りは静かだった。|ほど/に比べて/どころか/にとって|连隔壁的钟声都听得到，用这个细节表现安静的程度。", "スープは口の中をやけどする＿熱かった。|ほど/せいで/かわりに/たびに|汤热得能烫伤嘴。前面是形容烫的程度。"], "36": ["初めて書いた日本語の手紙は、間違い＿だった。|だらけ/向き/次第/に対して|错误很多，且带有负面评价。名词直接接だらけ。", "公園から帰ってきた弟は、服も靴も砂＿だった。|だらけ/どころか/のために/に比べて|衣服和鞋子上全是沙子。注意「服も靴も」。"], "37": ["このはさみは軽くて、子どもにも使い＿。|やすい/たがる/かける/始める|又轻又适合孩子，强调使用起来很方便。", "この果物は傷み＿ので、冷蔵庫に入れてください。|やすい/にくい/たい/ながら|放进冰箱是因为水果容易坏。这里表示某种变化容易发生。"], "38": ["今日は月曜日だ。あの店は月曜定休だから、休みの＿だ。|はず/わりに/くせに/おかげで|根据固定休息日推断今天应该不开门。", "十分前に駅を出たと電話があった。駅から歩いて五分だから、もう着いている＿。|はずだ/ことにした/ためだ/最中だ|从来电时间和路程推算，现在按理已经到了。"], "39": ["パンの香りには勝てない。店の前を通ると、つい中に入ら＿。|ずにはいられない/てしかたがない/ようとする/つつある|闻到刚出炉的面包香，忍不住走进店里。入らない去掉ない。", "何度見ても、この場面では涙を流さ＿。|ずにはいられない/てたまらない/ようとする/つつある|每次看到这里都会不由自主地流泪。流す变流さず。"], "40": ["私のことを、姉＿よく分かってくれる人はいない。|くらい/に対して/について/として|没人比姐姐更懂我。结尾是人はいない。", "仕事の後のお風呂＿気持ちのいいものはない。|くらい/のせいで/を通して/に対して|下班后泡澡最舒服。找到句尾「ものはない」。"], "41": ["秘密にしていたのに、隣のクラスの生徒＿知っていた。|まで/にとって/に対して/のために|明明保密了，居然连隔壁班的学生也知道了。", "旅行に財布を忘れたうえに、パスポート＿忘れてしまった。|まで/にとって/について/に比べて|忘了钱包，竟连护照也忘了。后项让程度更进一步。"], "42": ["私には、試合に負けた日＿悔しい日はない。|ほど/を通して/に対して/に向けて|没有哪天比输掉比赛那天更不甘心。ほど和はない呼应。", "一人暮らしを始めて、家族＿ありがたい存在はないと気づいた。|ほど/のうちに/に対して/によって|独自生活后才发现，没有谁比家人更值得感激。"], "43": ["合格発表は明日だ。結果が気になって＿。|しかたがない/はならない/もかまわない/みせる|明天公布结果，现在特别在意。这里表达强烈的心情。", "朝から何も食べていないので、おなかがすいて＿。|しかたがない/みせる/はいけない/おく|饿得不得了。注意空腹是身体感受。"], "44": ["鍵がない。さっき座っていたベンチに忘れた＿。|に違いない/ようにした/ことにする/ところに|根据刚才坐过的地方，确信钥匙一定落在长椅上了。", "店の前に百人も並んでいる。ここのラーメンはおいしい＿。|に違いない/かわりだ/に対して/だらけだ|排队人数是线索。说话人虽然还没吃，却确信一定好吃。"], "45": ["兄は料理が得意な＿、弟は卵も焼けない。|のに対して/に比べて/にとって/ほど|哥哥擅长做饭，弟弟却连鸡蛋都不会煎。两边分别描述。", "駅の東口は店が多い＿、西口には店が一軒もない。|のに対して/に比べて/にとって/おかげで|东口店多，西口一家也没有。い形容词后接のに対して。"], "46": ["少し休めば治ると思ったのに、頭痛は治る＿、ひどくなった。|どころか/ほど/に比べて/うちに|原以为会缓解，结果反而加重。后项推翻预期。", "漢字＿、ひらがなさえ読めなかった。|どころか/にとって/によって/を中心に|别说汉字，连更基础的平假名都读不了。さえ提示更低的门槛。"], "47": ["去年の夏＿、今年の夏は雨の日がずっと少ない。|に比べて/にとって/に向かって/のせいで|以去年夏天为基准，比较下雨的天数。", "以前＿、駅までの道がずいぶん明るくなった。|に比べて/について/に対して/によると|以前是比较基准，明るくなった说明亮度变了。"], "18": ["階段しかない駅は、車いすを使う人＿不便だ。|にとって/に対して/について/として|不方便是站在轮椅使用者的立场作出的评价。", "この一勝は、私たちのチーム＿大きな意味がある。|にとって/に対して/について/として|这场胜利对我们队意义重大。判断意义要看站在谁的立场。"]}
 const structure7={"34": "足が＿くらい歩いた。|痛くなる/痛くなり/痛くなって/痛くなるな|脚都走疼了。くらい前用普通形。", "35": "教室は＿ほど静かだった。|不思議な/不思議だ/不思議に/不思議の|教室静得出奇。な形容词用「不思議な」。", "36": "転んで、ひざが＿だらけになった。|傷/傷の/傷な/傷で|膝盖上全是伤。名词直接接だらけ。", "37": "この薬は小さくて＿やすい。|飲み/飲む/飲ま/飲んで|药片小，容易咽下。飲みます去ます。", "38": "予約は十人だ。席は十人分＿はずだ。|ある/あり/あって/あるの|预约了十个人，按理有十个人的座位。动词用普通形。", "39": "迷子を見ると、声を＿ずにはいられない。|かけ/かける/かけて/かけた|看到迷路的孩子就忍不住搭话。かけない去ない。", "40": "私には、＿くらい楽しいことはない。|歌うこと/歌うことの/歌うことだ/歌うことな|用こと把唱歌这件事名词化，后面直接接くらい。", "41": "音楽が隣の部屋＿まで聞こえてきた。|に/を/が/な|声音甚至传到了隔壁房间。に表示声音传到的地方。", "42": "私には、＿ほど大事なものはない。|家族/家族の/家族を/家族だ|没有什么比家人重要。名词直接接ほど。", "43": "試合の前はいつも＿しかたがない。|不安で/不安な/不安に/不安だ|赛前特别不安。な形容词用で连接。", "44": "こんなに軽いなら、持ち運びに＿に違いない。|便利/便利だ/便利な/便利の|这么轻，携带一定很方便。な形容词词干直接接に違いない。", "45": "父は＿のに対して、母は医者だ。|教師な/教師だ/教師の/教師に|父亲是老师，母亲是医生。名词用「なのに対して」。", "46": "この店は＿どころか、近所で一番高い。|安い/安く/安くて/安いな|这家店非但不便宜，反倒最贵。い形容词用普通形。", "47": "電車で＿のに比べて、バスで行くと時間がかかる。|行く/行き/行って/行こう|动词普通形加の，把坐电车去这件事作为比较基准。", "18": "この坂は＿にとっては急すぎる。|子ども/子どもの/子どもだ/子どもを|对孩子而言，坡太陡了。名词直接接にとって。"}
@@ -225,7 +299,7 @@ function lesson(i,t=0){
    panes[0]=explain8(x)
    panes[3]=difference8(x)
  }
- draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['用法','接续','例句','辨析'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
+ draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1>'+soundBar(i)+'<div class="tabs">'+['用法','接续','例句','辨析'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
  document.getElementById('my').textContent=thought?'我的猜想　'+thought:''
  app.querySelector('nav a').outerHTML=tour>=0?B('本组目录','stopAt(tour)'):B('章节目录','directory()')
 }
