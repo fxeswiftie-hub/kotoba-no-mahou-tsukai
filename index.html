@@ -95,9 +95,9 @@ function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
 function book(section=0){
  let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" href="study.html?v=rain2"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" href="study.html?v=fire5"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((n,i)=>btn(n,'book('+i+')',i===section?'selected':'')).join('')
- const body=[tier,btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html">八词专项练习</a>', '<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=rain2#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
+ const body=[tier,btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html">八词专项练习</a>', '<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=fire5#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="booknav">'+tabs+'</div>'+body[section])
  if(section===3){let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 }

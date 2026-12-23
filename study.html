@@ -9,8 +9,15 @@ main{width:min(1050px,94%);margin:auto;padding:0 0 60px}button,a,input{font:inhe
 .rain{margin:15px auto 0;max-width:510px;width:100%;aspect-ratio:2;background:url(rain.png) center top/100% 200% no-repeat;border-radius:14px}.rain.green{background-position:center bottom}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}.pair .jp{font-size:19px;line-height:1.65;margin:8px 0}.rule{padding:0 0 8px}.rule hr{border:0;border-top:1px dashed #dbcdb7;margin:18px 0}.rule .rain{max-width:380px;margin-bottom:14px}.rule .block{background:#f8f4eb}.rule .block p,.rule p{font-size:16px}.join{padding:14px;text-align:center;background:#f9f6ed;border-radius:14px;font:22px/1.8 serif;margin-bottom:12px}.ruleline{display:grid;grid-template-columns:30% 1fr;padding:10px 4px;border-bottom:1px solid var(--border)}.ruleline span{font:20px/1.6 serif}.theme{font-size:19px;margin:20px 0}.road{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}.road span{padding:3px 12px;border-radius:16px;font-size:15px;color:#496a61;background:#edf2ec;animation:open .55s ease-out}.road span:nth-child(n+4){animation-duration:.85s}.road span:nth-child(n+7){animation-duration:1.1s}textarea{border:1px solid #d6caac;background:#fffcf5;border-radius:12px;padding:10px;margin:9px 0}.wrap .sheet{animation:none}.wrap .intro{animation:arrive .8s ease-out}mark{color:#754086;background:linear-gradient(transparent 62%,#efdef7 62%)}
 @media(max-width:550px){.pair{grid-template-columns:1fr;gap:5px}.rule .rain.mini{max-width:270px}.rain{max-width:345px}.theme{font-size:17px}.road span{font-size:14px}.banner.intro{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.wrap .intro,.road span{animation:none}}
+ 
+.festival{width:min(100%,390px);aspect-ratio:1.5;margin:14px auto;background:url(festival.webp) 0 0/201% 201%;border-radius:18px}
+.tile1{background-position:100% 0}.tile2{background-position:0 100%}.tile3{background-position:100% 100%}
+.stop{display:grid;grid-template-columns:27% 1fr auto;gap:15px;align-items:center;text-align:left;width:100%;padding:13px 0;border-bottom:1px solid var(--border)}
+.stop .festival{margin:0}.stop h3{margin:4px 0}.stop div[lang]{font-size:14px;color:#756c68}.talk{padding:14px;background:#f4f1e8;border-radius:14px;margin:16px 0}.talk summary{color:var(--ink);cursor:pointer}.talk details{margin-top:10px}
+.stop small{letter-spacing:0;font-size:13px}.festival+.jp{padding-top:4px}
+@media(max-width:500px){.stop{gap:9px;grid-template-columns:29% 1fr auto}.stop .festival{aspect-ratio:1.5;border-radius:10px}.stop div[lang]{font-size:12px}}
 </style>
-<main id="app"></main><script src="lessons.js?v=rain2"></script><script>
+<main id="app"></main><script src="lessons.js?v=fire5"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -29,15 +36,15 @@ function draw(s,back='目录',fn='directory()',stay=false){
 function icon(i){return '<span class="badge"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+['M12 20V11C12 6 18 4 21 4 21 10 17 13 12 13M12 16C12 10 6 9 3 9 3 14 7 17 12 17M7 21H17','M4 11a8 8 0 1 1 2 7M4 5v6h6M12 8v5l3 2','M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-3-3 3 3-3 3'][i]+'"/></svg></span>'}
 let showMeanings=false
 function directory(k=state.k,stay=false){
- state.k=+k;save();let n=Object.keys(state.read).length
- draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header><div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div><div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="n3.html">云间小课 · 旧知寻宝</a><a href="grammar.html">原文法图鉴</a></footer>','',null,stay)
+ tour=-1;state.k=+k;save();let n=Object.keys(state.read).length
+ draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header><div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="n3.html">云间小课 · 旧知寻宝</a><a href="grammar.html">原文法图鉴</a></footer>','',null,stay)
 }
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
 }
 function intro(k,fromStart=false){
- state.k=k;save();let first=fromStart?items(k)[0]:items(k).find(x=>!state.read[x.id])||items(k)[0]
- draw('<div class="banner intro"><small>新修 · 第 '+pad(k+1)+' 章</small><h1>'+chapters[k]+'</h1></div><p class="theme">'+prompts[k]+'</p><div class="road">'+items(k).map(x=>'<span lang="ja">'+x.name+'</span>').join('')+'</div>'+primary((first===items(k)[0]?'开始本章':'继续上次学习')+'　›','guess('+first.id+')')+(first!==items(k)[0]?B('从头学习','guess('+items(k)[0].id+')','full'):'')+'<center><small>共 '+items(k).length+' 项　·　学完后随机练习语法含义</small></center>','新修','pick(0)')
+ tour=-1;state.k=k;save();let first=fromStart?items(k)[0]:items(k).find(x=>!state.read[x.id])||items(k)[0]
+ draw('<div class="banner intro"><small>新修 · 第 '+pad(k+1)+' 章</small><h1>'+chapters[k]+'</h1></div><p class="theme">'+prompts[k]+'</p>'+(k===4?B('夏夜花火　·　进入分组课堂','hub()','full'):'')+'<div class="road">'+items(k).map(x=>'<span lang="ja">'+x.name+'</span>').join('')+'</div>'+primary((first===items(k)[0]?'开始本章':'继续上次学习')+'　›','guess('+first.id+')')+(first!==items(k)[0]?B('从头学习','guess('+items(k)[0].id+')','full'):'')+'<center><small>共 '+items(k).length+' 项　·　学完后随机练习语法含义</small></center>','新修','pick(0)')
 }
 function example(x){
  let before=x.p+x.forms[0]+x.mid,after=x.post
@@ -48,7 +55,7 @@ function example(x){
  if(x.id===49)return x.p+'出<mark>ようとした</mark>'+after
  if(x.id===59)return x.p+'着い<mark>たところだ</mark>'+after
  if(x.id===96)return '<mark>つい</mark>お菓子を食べ<mark>てしまった</mark>。'
- if(x.id===43)return '結果が気になっ<mark>てしかたがない</mark>。'
+ if(x.id===43)return 'あの猫にまた会いたく<mark>てしかたがない</mark>。'
  if(x.id===69)return '先生に聞い<mark>てからでないと</mark>決められない。'
  if(x.id===97)return '友達にそばにい<mark>てほしい</mark>。'
  if(x.id===107)return '入口で待っ<mark>ております</mark>。'
@@ -61,12 +68,13 @@ function example(x){
  return before+'<mark>'+x.g+'</mark>'+after
 }
 function guess(i){
- const x=D[i-1];state.k=x.k;save()
- draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div><p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'))
+ thought='';const x=D[i-1];state.k=x.k;save()
+ draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div><p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'),tour>=0?'回到本组':'目录',tour>=0?'stopAt(tour)':'directory()')
 }
 let thought=''
 function reveal(i){thought=document.getElementById('thought').value;lesson(i)}
 function scene(i,mini=false){
+ if([34,35,36,37,39,43,45].includes(i))return art(i<=35?0:i<=37?1:i<=43?2:3)
  if(i>2)return ''
  return '<div role="img" aria-label="'+(i===1?'小魔法使坐在野餐篮旁，望向窗外的雨':'雨后小魔法使看着院子里的嫩芽')+'" class="rain '+(i===2?'green ':'')+(mini?'mini':'')+'"></div>'
 }
@@ -81,14 +89,14 @@ function syntax(x){
 function lesson(i,t=0){
  let x=D[i-1],k=x.k
  const sample='<div class="jp" lang="ja">'+example(x)+'</div><p>'+x.t+'</p>'
- const panes=['<h2>'+x.m+'</h2><p>'+x.guide+'</p><div class="block">'+sample+'</div>',syntax(x),scene(i)+sample+'<hr><div lang="ja" class="jp">'+x.jp+'</div><p>'+x.cn+'</p>','<p>'+x.c+'</p>'+(i<=2?pair():'<div class="block">'+sample+'</div>')]
- draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句','相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div><p class="quiet" id="my"></p>'+primary((items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
+ const panes=['<h2>'+x.m+'</h2><p>'+x.guide+'</p><div class="block">'+sample+'</div>',syntax(x),scene(i)+sample+'<hr><div lang="ja" class="jp">'+x.jp+'</div><p>'+x.cn+'</p>'+(x.ask?'<details class="talk"><summary>开口说　·　'+x.ask+'</summary><p lang="ja">'+x.ans+'</p></details>':''),'<p>'+x.c+'</p>'+(i<=2?pair():'<div class="block">'+sample+'</div>')]
+ draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句','相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+(t===3&&k===4?contrast(stops.findIndex(a=>a[2].includes(i))):'')+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
  document.getElementById('my').textContent=thought?'我的猜想　'+thought:''
  app.querySelector('nav a').outerHTML=B('章节目录','directory()')
 }
 function finish(i){
  const k=D[i-1].k;state.read[i]=true;save()
- let list=items(k),next=list.find(x=>x.id>i&&!state.read[x.id])||list.find(x=>!state.read[x.id])
+ if(tour>=0)return tourFinish(i);let list=items(k),next=list.find(x=>x.id>i&&!state.read[x.id])||list.find(x=>!state.read[x.id])
  if(next)guess(next.id);else start(list,0,'章末回顾 · '+chapters[k])
 }
 const texts=[
@@ -110,7 +118,7 @@ const texts=[
 ]
 const names=['选中文意思','例句填空','选择接续','短文填空']
 const instructions=['这个表达是什么意思？','选出最合适的语法。','选择放在标亮语法前的形式。','读完短文，再补全空缺。']
-function types(k,only=false){
+function types(k,only=false){tour=-1;
  state.k=k;save();const n=count(k)
  draw('<small>复修　·　第 '+pad(k+1)+' 章</small><h1>'+chapters[k]+'</h1><div class="row">'+B('整章 '+items(k).length,'types('+k+')',!only?'on':'')+(n?B('仅已学 '+n,'types('+k+',true)',only?'on':''):'<small>可直接复习课堂已学内容</small>')+'</div>'+['看日语语法，选择中文意思','补全例句中缺少的语法','选择正确的词形或助词','混合以上三种题型'].map((s,j)=>B((names[j]&&j<3?names[j]:'混合练习')+'　›<small>'+s+'</small>','practice('+k+','+j+','+only+')','pick')).join(''),'复修','pick(1)')
 }
@@ -118,7 +126,7 @@ function practice(k,j,only){start(items(k).filter(x=>!only||state.read[x.id]),j=
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const variants=[3,4,5,7,9,16,23,27,28,33,45,50,51,58,70,71,75,82,84,89,90,93,94,95,98,100]
 function build(x,type){
- let opts,stem,why=x.t,clue='',blank='<b>（　）</b>'
+ if(type===4)return fresh(x.id);let opts,stem,why=x.t,clue='',blank='<b>（　）</b>'
  if(type===0){
  const groups=[[34,35],[40,42],[23,45],[24,25],[73,74],[85,88],[90,91],[38,44],[9,70,75],[50,51,90],[59,58],[60,61,62],[71,82,100],[28,89],[84,98],[7,38,44],[26,33],[20,19],[3,4,5],[54,55],[101,103,104,105],[43,39],[33,44],[11,12]]
  const choices=[...new Set([...mix(items(x.k)),...mix(D)].filter(d=>d.m!==x.m&&!groups.some(a=>a.includes(x.id)&&a.includes(d.id))).map(d=>d.m))]
@@ -146,12 +154,12 @@ function answer(n){
  const q=deck[pos],x=D[q.id-1]
  if(n){
    miss.push(q);state.errors[x.id]=q.type
-   if(label.startsWith('章末')&&!q.again)deck.splice(Math.min(pos+3,deck.length),0,{...build(x,0),again:true})
+   if((label.startsWith('章末')||q.type===4)&&!q.again)deck.splice(Math.min(pos+3,deck.length),0,{...q,again:true})
  }else if(state.errors[x.id]===q.type)delete state.errors[x.id]
  save()
  app.querySelectorAll('[data-n]').forEach(b=>{b.disabled=true;if(+b.dataset.n===0)b.className='yes';else if(+b.dataset.n===n)b.className='no'})
  const el=document.getElementById('feedback')
- el.innerHTML='<div class="block"><b class="'+(n?'wrong':'')+'">'+(n?'再看一次':'答对了')+'　·　'+x.name+'</b><p lang="ja">'+(q.type===3?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+q.why+'</p></div>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
+ el.innerHTML='<div class="block"><b class="'+(n?'wrong':'')+'">'+(n?'再看一次':'答对了')+'　·　'+x.name+'</b><p lang="ja">'+(q.type>=3?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+q.why+'</p></div>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
  el.scrollIntoView({block:'nearest'})
 }
 function errors(){
@@ -163,7 +171,64 @@ function repeatDeck(){launch(mix(deck.filter(q=>!q.again)),label)}
 function replayMiss(){launch(mix(miss),"错题复习")}
 function summary(){
  miss=miss.filter(q=>!q.again)
- draw('<small>'+label+'</small><h1>首次答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+primary('回到文法目录','directory()')+B('再来一轮',label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
+ draw('<small>'+label+'</small><h1>首次答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+primary('回到文法目录','directory()')+B('再来一轮',label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
 }
-if(location.hash==='#review')pick(1);else if(location.hash==='#errors')errors();else if(location.hash==='#rain')intro(0,true);else if(location.hash==='#pair')lesson(1,3);else directory()
+const stops=[
+ ['烟花有多美？','程度与最高评价',[34,35,40,42],'先看句尾。「眠れないほど暑い」说热到了什么程度。「今日ほど暑い日はない」把今天和其他日子放在一起比较。','同样是ほど，哪一句可以换成「いちばん」来解释？','第二句。今日は一番暑い。'],
+ ['雨后的石阶','状态与意外的程度',[36,37,41,46],'「泥だらけ」说已经沾了很多泥，「滑りやすい」只说容易滑倒。再看「先生まで転んだ」，意外的是摔倒的人。','「歩くどころか、立つこともできない。」还能走吗？','不能。连更简单的站立都做不到。'],
+ ['戴叶子帽的小猫','情绪、动作与推断',[39,43,38,44],'「会いたくてしかたがない」说很想见。「会いに行かずにはいられない」说忍不住要去见。再听推断时，留意说话人是在按信息推算，还是强调确信。','只听到「会いたくてしかたがない」，能确定已经去见了吗？','不能。这里只说想见的心情很强烈。'],
+ ['两家小店','并列对照与比较基准',[45,47],'「朝は静かなのに対して、夜はにぎやかだ」分别描写早晚。「朝に比べて、夜はにぎやかだ」只说夜里比早上热闹。','第二句能证明早上很安静吗？','不能。早上也可能热闹，夜里更热闹。']
+]
+const transfer=[
+ '山頂は、息が白くなる＿寒かった。|くらい/だらけ/までに/に比べて|呼出的气都变白了，用具体画面说明冷的程度。',
+ '昨日は、家に帰ってすぐ寝てしまう＿疲れていた。|ほど/どころか/だらけ/に対して|一到家就睡着，用结果说明有多累。这里也能用くらい。',
+ '子どもが遊んだ後の床は、紙くず＿だった。|だらけ/やすい/ずにはいられない/に比べて|地板上满是碎纸。名词直接接だらけ。',
+ 'この地図は字が大きくて、遠くからでも＿やすい。|読み/読む/読んで/読ま|読みます去掉ます，表示看起来很方便。',
+ 'カレンダーでは、明日は休み＿はずだ。|の/な/だ/を|日历是推断依据。休み是名词，接の。',
+ '子どもが一人で旅行に行くと聞くと、心配＿ずにはいられない。|せ/し/する/さ|心配する的特殊变化是心配せず，意思是忍不住担心。',
+ '私にとって、祖母の料理くらいおいしいもの＿。|はない/をする/でいる/ができている|祖母做的饭最好吃。くらい和はない构成最高评价。',
+ 'ふだん泣かない父＿、映画を見て泣いた。|まで/だらけ/に対して/に比べて|平时从不哭的爸爸居然也哭了。找出最意外的人。',
+ '私にとって、親友＿頼りになる人はいない。|ほど/だらけ/を/だ|没有比挚友更可靠的人。说人时用いない。',
+ '明日の発表が心配＿しかたがない。|で/な/に/を|心配是な形容词，用で连接。担心得不得了。',
+ 'この声は隣の部屋の人＿に違いない。|の声/の声だ/の声な/の声を|说话人确信声音来自隔壁。名词直接接に違いない。',
+ '姉は朝型な＿、妹は夜型だ。|のに対して/に比べて/まで/ほど|朝型是名词，用なのに対して。姐妹的作息形成对照。',
+ '薬を飲んだのに、熱は下がる＿、さらに上がった。|どころか/ほど/まで/に違いない|预想会退烧，结果体温反而升高。后半句推翻了前面的预期。',
+ '十年前＿、この町はずいぶん便利になった。|に比べて/だらけ/ながら/ずにはいられない|十年前是基准，现在变得方便多了。'
+]
+//TEST
+const exitTest={
+34:'久しぶりに友達に会えて、泣きたい＿うれしかった。|くらい/だらけ/に対して/に比べて|高兴到想哭。泣きたい形容高兴的程度。',
+42:'私にとって、家族と過ごす時間ほど大切なもの＿。|はない/に比べて/だらけだ/に対して|没有比和家人在一起的时光更宝贵的东西。ほど与はない呼应。',
+36:'古い箱を開けたら、中の本はほこり＿だった。|だらけ/までに/に比べて/やすい|满是灰尘，ほこり是名词，直接接だらけ。',
+46:'今日は忙しくて、休む＿、座る時間さえなかった。|どころか/までに/に比べて/だらけ|连坐下的时间都没有，更别提休息了。',
+39:'悲しい映画を見ると、泣か＿。|ずにはいられない/てしかたがない/やすい/ほどだ|泣かない去掉ない，接ずにはいられない，忍不住哭。',
+45:'昼間はにぎやかな＿、夜は人通りがほとんどない。|のに対して/に比べて/まで/だらけ|白天热闹，晚上却几乎没人。な形容词用なのに対して。'
+}
+function fresh(id,exit=false){
+ const [s,a,why]=(exit?exitTest[id]:transfer[id-34]).split('|')
+ return {id,exit,type:4,stem:s.replace('＿','<b>（　）</b>'),opts:a.split('/'),why}
+}
+names.push('换句挑战');instructions.push('换个场景，选择最合适的一项。')
+let tour=-1
+function art(j){return '<div role="img" aria-label="'+['夜空中的烟花','沾满泥的小魔法使','小猫逗笑了魔法使','热闹的团子摊与冷清的茶摊'][j]+'" class="festival tile'+j+'"></div>'}
+function hub(){
+ tour=-1;state.k=4;save()
+ draw('<small>N3　 /　 第五章　　 已学 '+count(4)+' / 14</small><h1>夏夜花火</h1><p>程度・强调・比较</p>'+stops.map(([title,tag,ids],j)=>B(art(j)+'<div><small>0'+(j+1)+'　'+tag+'</small><h3>'+title+'</h3><div lang="ja">'+ids.map(i=>D[i-1].name).join(' ・ ')+'</div></div><b>›</b>','stopAt('+j+')','stop')).join('')+primary('随堂测 · 换句挑战  6 题','quick()')+B('按教材顺序学习','intro(4,true)','full')+B('全章复修','types(4)','full'),'第五章','directory(4)')
+}
+function quick(){tour=-1;launch(mix([34,42,36,46,39,45]).map(i=>fresh(i,true)),'花火 · 随堂测')}
+function stopAt(j){
+ tour=j;let [title,tag,ids,note,ask,ans]=stops[j]
+ draw('<small>第五章　 /　 '+tag+'</small><h1>'+title+'</h1>'+art(j)+ids.map(i=>B('<span lang="ja">'+D[i-1].name+'</span><small>'+(state.read[i]?'已学':'')+'　›</small>','guess('+i+')','row full')).join('')+primary('看例句，猜意思　›','guess('+ids[0]+')')+contrast(j)+B('直接练习这组','drill('+j+')','full'),'夏夜花火','hub()')
+}
+function contrast(j){
+ const [,,,note,ask,ans]=stops[j]
+ return '<details class="talk"><summary>课堂辨析</summary><p>'+note+'</p><b>'+ask+'</b><details><summary>核对答案</summary>'+ans+'</details></details>'
+}
+function drill(j){tour=j;launch(mix(stops[j][2]).map(i=>fresh(i)),'花火 · '+stops[j][0])}
+function tourFinish(i){
+ let ids=stops[tour][2],next=ids[ids.indexOf(i)+1]
+ if(next)guess(next);else drill(tour)
+}
+
+if(location.hash==='#five')hub();else if(location.hash==='#quiz5')quick();else if(location.hash==='#review')pick(1);else if(location.hash==='#errors')errors();else if(location.hash==='#rain')intro(0,true);else if(location.hash==='#pair')lesson(1,3);else directory()
 </script></html>
