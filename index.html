@@ -39,6 +39,7 @@ article p{margin:4px 0}article .row{margin-top:14px}article .row button{padding:
 #mobile>button{width:auto;background:#fff8eced;padding:6px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#memo{width:100%;resize:vertical;font:inherit;padding:14px;border:1px solid #d9c2a5;border-radius:14px;color:inherit;background:#fffdf8}.shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.shelf button:not(.hit){margin:0;padding:20px 4px;font-size:19px;border-radius:18px;background:linear-gradient(150deg,#fffdf7,#eef3ed);border-color:#c7ceba}.shelf button:first-child:not(.hit){background:linear-gradient(150deg,#f6f0ff,#e1dcf4);border-color:#b4a7ce;color:#655181}.shelf small{display:block;font:13px/2 system-ui;color:#766a69}.booktop{text-align:left;padding:22px 13px;background:linear-gradient(90deg,#fff9ef 1%,transparent 60%),url(sky.png) 68% 50%/cover;border-radius:16px;margin-top:15px}.booktop h2{margin:0}.level{display:flex;justify-content:space-between;align-items:center;padding:14px;margin:4px 0;border-bottom:1px solid #e9ddcb;color:#938575}.level span{font:14px system-ui}.level.open{display:flex;background:#eae2fa;color:#584779;border-color:#b8a6d0}
 </style>
 <main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
@@ -91,7 +92,17 @@ const btn=(t,f,p='')=>'<button class="'+p+'" onclick="'+f+'">'+t+'</button>'
 const title=t=>'<small>✧　ことばの魔法使い　✧</small><h2>'+t+'</h2>'
 function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'<p>灵力 '+known.length+'　·　知力 76<br>体力 60　·　爱力 85</p><small>每学会一个新词，灵力增加 1 点。<br>知力、体力和爱力暂为示例值。</small>'+btn('我的图鉴','catalog()'))}
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
-function book(){show(title('魔法书')+btn('学习新词','turn(false)','primary')+btn('复习一下','review()')+'<a href="grammar.html">N3 语法练习</a><a href="learn.html">八词专项练习</a>')}
+function book(){
+ show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="shelf">'+btn('文法<small>N5 — N1</small>','levels()')+btn('单词<small>学习与复习</small>','vocab()')+btn('词汇分类<small>按词性查看</small>','sortWords()')+btn('学习记录<small>进度与错题</small>','records()')+'</div>'+btn('我的笔记　✎','notes()'))
+}
+function levels(){show(title('文法')+['入门','初级','中级','中高级','高级'].map((x,i)=>i===2?'<a class="level open" href="study.html">N3　中级 <span>13 章　›</span></a>':'<div class="level">N'+(5-i)+'　'+x+' <span>待开放</span></div>').join('')+btn('‹ 魔法书','book()'))}
+const returnBook=()=>btn('‹ 魔法书','book()')
+function vocab(){show(title('单词')+btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+'<a href="learn.html">八词专项练习</a>'+returnBook())}
+function sortWords(){show(title('词汇分类')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
+function records(){let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}show(title('学习记录')+'<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>'+returnBook())}
+function notes(){show(title('我的笔记')+'<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>'+returnBook());let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
+if(location.hash==='#levels')levels()
+if(location.hash==='#book')book()
 function catalog(){show(title('单词图鉴')+'<p>已经收集 '+known.length+' / '+words.length+' 词</p>'+known.map(i=>btn(words[i].jp+'　'+words[i].kana,'detail('+i+')')).join('')+btn('学习新词','turn(false)','primary')+'<small>精灵图鉴　·　等待相遇</small>')}
 function turn(prev){
  panel.close();const l=$('leaf');l.className='';void l.offsetWidth;l.className=prev?'flip back':'flip'
