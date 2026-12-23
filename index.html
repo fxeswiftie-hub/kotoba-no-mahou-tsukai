@@ -41,7 +41,7 @@ article p{margin:4px 0}article .row{margin-top:14px}article .row button{padding:
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #memo{width:100%;resize:vertical;font:inherit;padding:14px;border:1px solid #d9c2a5;border-radius:14px;color:inherit;background:#fffdf8}.shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.shelf button:not(.hit){margin:0;padding:20px 4px;font-size:19px;border-radius:18px;background:linear-gradient(150deg,#fffdf7,#eef3ed);border-color:#c7ceba}.shelf button:first-child:not(.hit){background:linear-gradient(150deg,#f6f0ff,#e1dcf4);border-color:#b4a7ce;color:#655181}.shelf small{display:block;font:13px/2 system-ui;color:#766a69}.booktop{text-align:left;padding:22px 13px;background:linear-gradient(90deg,#fff9ef 1%,transparent 60%),url(sky.png) 68% 50%/cover;border-radius:16px;margin-top:15px}.booktop h2{margin:0}.level{display:flex;justify-content:space-between;align-items:center;padding:14px;margin:4px 0;border-bottom:1px solid #e9ddcb;color:#938575}.level span{font:14px system-ui}.level.open{display:flex;background:#eae2fa;color:#584779;border-color:#b8a6d0}
 .booknav{display:grid;grid-template-columns:repeat(4,1fr);background:#efe9df;border-radius:13px;padding:4px;margin-bottom:12px}.booknav button:not(.hit){border:0;background:none;box-shadow:none;margin:0;font-size:16px;padding:8px 0;border-radius:10px}.booknav button.selected:not(.hit){background:#fffdf7;color:#5d5387;box-shadow:0 2px 6px #53381f17;font-weight:bold}.level{padding:10px 14px}.level.open{padding:14px;border-radius:14px;background:#eae6f6}.booktop{margin-top:12px;padding:12px 15px}.booktop h2{font-size:24px}
-.cub{display:inline-block;width:72px;height:72px;background:url(lion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
+.cub{display:inline-block;width:72px;height:72px;background:url(sunlion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
 .cub.sad{background-position:100% 50%}
 .cheer{display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.5;margin:6px 0;font-size:17px}
 .cheer strong{color:#346b62}.cheer .oops{color:#975839}
@@ -51,6 +51,9 @@ article p{margin:4px 0}article .row{margin-top:14px}article .row button{padding:
 @keyframes spark{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.6);opacity:0}}
 @keyframes bloom{0%{transform:scale(.74)}45%{transform:scale(1.1) translateY(-4px)}}
 @keyframes bow{50%{transform:translateY(4px) rotate(-7deg)}}
+.sunBurst.sunBurst{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;width:100vw;height:100dvh;background:transparent;border:none;margin:0;padding:0;max-width:none;max-height:none}
+.sunBurst i{position:absolute;line-height:1;font-style:normal;filter:drop-shadow(0 0 4px #fff6b9)}
+.cub{width:88px;height:88px}
 </style>
 <main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
@@ -105,9 +108,9 @@ function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
 function book(section=0){
  let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" href="study.html?v=mugi6"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" href="study.html?v=sun7"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((n,i)=>btn(n,'book('+i+')',i===section?'selected':'')).join('')
- const body=[tier,btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html">八词专项练习</a>', '<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=mugi6#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
+ const body=[tier,btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html">八词专项练习</a>', '<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=sun7#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html">云间小课 · 课堂记录</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="booknav">'+tabs+'</div>'+body[section])
  if(section===3){let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 }
@@ -177,6 +180,28 @@ function answer(ok){wordAnswer(ok)}
 function detail(i,result){
  let w=words[i]
  show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
- if(result)say(w.ex)
+ if(result==='答对了')celebrate();if(result)say(w.ex)
+}
+function celebrate(){
+ if(!document.body||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ const layer=document.createElement('div')
+ layer.className='sunBurst';layer.setAttribute('aria-hidden','true')
+ if(layer.showPopover)layer.setAttribute('popover','manual')
+ const host=layer.showPopover?document.body:document.querySelector('dialog[open]')||document.body
+ host.append(layer)
+ if(layer.showPopover)layer.showPopover()
+ const W=window.innerWidth,H=window.innerHeight
+ for(let k=0;k<5;k++){
+   const [x,y]=[[.5,.49],[.16,.28],[.86,.29],[.24,.8],[.8,.78]][k]
+   for(let j=0;j<(k?21:44);j++){
+     let p=document.createElement('i'),angle=j*2.4,r=(k?.34:.7)*(.32+Math.random()*.76)
+     p.textContent=['✦','✧','✿','◆','✶'][j%5]
+     p.style.cssText='left:'+x*100+'%;top:'+y*100+'%;color:'+['#ec9328','#f3c13e','#f58ca6','#4abda9','#af8bd9'][j%5]+';font-size:'+(12+Math.random()*24)+'px'
+     layer.append(p)
+     const dx=Math.cos(angle)*W*r,dy=Math.sin(angle)*H*r
+     p.animate([{transform:'scale(.15)',opacity:0},{offset:.16,opacity:1},{offset:.68,opacity:.91},{transform:'translate('+dx+'px,'+dy+'px) rotate(165deg) scale(.6)',opacity:0}],{duration:790+Math.random()*330,delay:k*66,easing:'cubic-bezier(.15,.6,.4,1)',fill:'both'})
+   }
+ }
+ setTimeout(()=>layer.remove(),1450)
 }
 </script></html>

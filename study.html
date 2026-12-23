@@ -16,7 +16,7 @@ main{width:min(1050px,94%);margin:auto;padding:0 0 60px}button,a,input{font:inhe
 .stop .festival{margin:0}.stop h3{margin:4px 0}.stop div[lang]{font-size:14px;color:#756c68}.talk{padding:14px;background:#f4f1e8;border-radius:14px;margin:16px 0}.talk summary{color:var(--ink);cursor:pointer}.talk details{margin-top:10px}
 .stop small{letter-spacing:0;font-size:13px}.festival+.jp{padding-top:4px}
 @media(max-width:500px){.stop{gap:9px;grid-template-columns:29% 1fr auto}.stop .festival{aspect-ratio:1.5;border-radius:10px}.stop div[lang]{font-size:12px}}
-.cub{display:inline-block;width:72px;height:72px;background:url(lion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
+.cub{display:inline-block;width:72px;height:72px;background:url(sunlion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
 .cub.sad{background-position:100% 50%}
 .cheer{display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.5;margin:6px 0;font-size:17px}
 .cheer strong{color:#346b62}.cheer .oops{color:#975839}
@@ -32,8 +32,23 @@ main{width:min(1050px,94%);margin:auto;padding:0 0 60px}button,a,input{font:inhe
 .rows section div{font-family:"Hiragino Mincho ProN","Songti SC",serif}.exampleCard p{color:#685952}
 .timer{background:#f0f5ef;color:#346456;margin:12px 0}
 #cue{font-size:16px;color:#715282}.tools{display:flex;justify-content:space-between;margin:14px 0}.tools button{border:1px solid var(--border);padding:9px 16px}
+.sunBurst.sunBurst{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;width:100vw;height:100dvh;background:transparent;border:none;margin:0;padding:0;max-width:none;max-height:none}
+.sunBurst i{position:absolute;line-height:1;font-style:normal;filter:drop-shadow(0 0 4px #fff6b9)}
+.cub{width:88px;height:88px}
+.wrap{max-width:800px}
+.sheet .rule .jp,.sheet .exampleCard .jp,.sheet .jp.example:not(.passage),.sheet .compare [lang=ja]{font:500 clamp(17px,2.5vw,20px)/1.8 "Hiragino Sans","Yu Gothic","Noto Sans CJK JP",sans-serif;letter-spacing:.005em;overflow-wrap:normal;line-break:strict;text-wrap:pretty;margin:0}
+.sheet .rule p,.exampleCard p{font-size:16px;line-height:1.72;margin:5px 0;color:#655e59}
+.exampleCard{border:0;border-top:1px solid #ebe4d8;margin:12px 0 0;padding:13px 0 3px}
+.sheet .rule .festival{max-width:240px}
+.compare{--tone:#296961;--wash:#eaf5ed;padding:14px 18px;border-radius:14px;background:var(--wash);border-left:4px solid var(--tone);margin:11px 0}
+.compare.t1{--tone:#96531c;--wash:#fff1dd}.compare.t2{--tone:#69508e;--wash:#f2edf9}
+.compare b,.compare strong,.compare em{color:var(--tone);font-style:normal}.compare b{font-size:14px}.compare strong{margin-left:14px}.compare em{font-weight:700;border-bottom:2px solid currentColor}
+.sheet .compare p{font-size:15px;margin:0}.sheet .compare [lang=ja]{margin:4px 0}
+.check7{padding:15px 0;border-top:1px solid #e5ded4;margin-top:16px}.check7 button,.link7{font-size:16px;border:1px solid #d5dfce;background:white;margin:6px 6px 0 0}.check7 button:disabled{opacity:1}.check7 button.good{background:#d8efdb}.check7 button.bad{background:#ffe3da}
+.sheet .check7 .cheer{justify-content:flex-start}.compare summary{cursor:pointer}.sheet .rule h2{font-size:21px}.sheet .rule .jp mark{padding:0 1px}
+@media(max-width:570px){.sheet .rule .jp,.sheet .exampleCard .jp,.sheet .compare [lang=ja]{font-size:17px;line-height:1.75}.sheet .rule p{font-size:15px}.compare{padding:12px}.compare strong{display:block;margin:0}.sheet .tabs button{font-size:15px;padding:9px 4px}}
 </style>
-<main id="app"></main><script src="lessons.js?v=mugi6"></script><script>
+<main id="app"></main><script src="lessons.js?v=sun7"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -79,7 +94,7 @@ function agenda(k=-1){
 function hint(){
  if(locked||helped)return
  helped=true
- const q=deck[pos],x=D[q.id-1],hint=x.tip||('想想这一项在「'+chapters[x.k]+'」里的用法。')
+ const q=deck[pos],x=D[q.id-1],hint=(q.custom?x.m:x.tip)||('想想这一项在「'+chapters[x.k]+'」里的用法。')
  const hide=mix([1,2,3])[0]
  app.querySelectorAll('[data-n]').forEach(b=>{if(+b.dataset.n===hide){b.disabled=true;b.style.opacity='.3'}})
  document.getElementById('cue').textContent='已排除一项。'+hint
@@ -140,11 +155,66 @@ function syntax(x){if(x.rules)return rows(x);
  if(x.id>2)return head+'<p>'+x.f+'</p>'
  return head+'<p class="quiet">先看前面是什么词，再决定要不要加「の」或「な」。</p>'+['名词','な形容词','い形容词','动词'].map((t,j)=>'<div class="ruleline"><small>'+t+'</small><span lang="ja">'+(x.id===1?['雨<b>の</b>','不便<b>な</b>','寒い','寝坊した']:['雨<b>の</b>','丈夫<b>な</b>','暖かい','手伝ってくれた'])[j]+'<mark>'+x.g+'</mark></span></div>').join('')+'<p class="quiet">放在句末时用「'+x.name+'だ」。</p>'
 }
+const compare7={"18": ["“对学生”是在评价、行动，还是谈论？", "评价基准•にとって•学生にとって、この本は難しい。•难不难，要从学生的立场看。", "行动对象•に対して•学生に対して、丁寧に説明した。•谁接受讲解？学生。", "谈论话题•について•学生について話し合った。•讨论的是学生的事。", "子ども＿、遊びは大切だ。•にとって/に対して/について•大切だ是价值判断，孩子是评价的基准。"], "34": ["先问一句，这里能换成另一个吗？", "两者都行•くらい ／ ほど•涙が出る〔くらい／ほど〕笑った。•用流泪说明笑到什么程度。", "只用くらい•至少做到这点•返事〔くらい〕してよ。•说话人把回消息看作最低要求。", "只用ほど•越……越……•読めば読む〔ほど〕面白い。•前面有ば，后面重复同一个动词。", "せめて名前＿書いてください。•くらい/ほど/两个都行•せめて提示最低要求，至少写个名字。"], "35": ["是用画面形容程度，还是拿两者比较？", "两者都行•くらい ／ ほど•耳が痛くなる〔くらい／ほど〕寒い。•耳朵都冻疼了，说明冷的程度。", "只用ほど•A は B ほど～ない•今日は昨日〔ほど〕寒くない。•今天没昨天冷，昨天是比较基准。", "只用くらい•与其……不如……•待つ〔くらいなら〕、歩いて帰る。•比起等待，更愿意走回去。", "昨日の試験は思った＿難しくなかった。•ほど/くらい/两个都行•没有想象中难，拿实际难度和预想比较。"], "36": ["说“很多”时，说话人看到了什么？", "到处都是•だらけ•服が泥〔だらけ〕だ。•到处都有，常带嫌脏或嫌多的语气。", "表面沾满•まみれ•服が泥〔まみれ〕だ。•强调泥沾在表面。这里两种都可用。", "单纯很多•いっぱい•庭は花で〔いっぱい〕だ。•可以是令人高兴的景象。", "批改作文，想说“错误百出”。•間違いだらけ/間違いまみれ•错误是抽象的问题，通常用だらけ。"], "37": ["能做到，还是做起来很轻松？", "难度低•～やすい•この字は〔読みやすい〕。•看得清，读起来不费力。", "具备能力•可能形•この字は〔読める〕。•认得这个字，没说费不费力。", "难度高•～にくい•この字は〔読みにくい〕。•费劲，但可能读得出来。", "字太小，费劲但能读。选最贴切的前半句。•読みにくいが、読める/読みやすいが、読める/読めないが、読める•にくい说难度，読める说仍然做得到。"], "38": ["中文的“应该”是哪一种？", "按理推算•はずだ•約束したから、彼は来る〔はずだ〕。•有约在先，所以预计他会来。", "应尽义务•べきだ•責任者だから、彼は来る〔べきだ〕。•即使他不来，责任仍然在。", "确信判断•に違いない•彼ならきっと来る〔に違いない〕。•说话人很有把握。和はずだ有时都能说，侧重点不同。", "想劝朋友“你应该道歉”。•謝るべきだ/謝るはずだ/謝るに違いない•劝告涉及应该怎么做，后两项是在预测。"], "39": ["是谁让你非做不可？", "内心忍不住•ずにはいられない•面白くて〔笑わずにはいられない〕。•想忍住也忍不住。", "同义口语•ないではいられない•面白くて〔笑わないではいられない〕。•同样是忍不住，ず的形式更偏书面。", "外在要求•なければならない•撮影中は〔笑わなければならない〕。•拍摄有要求，就算不觉得好笑也得笑。", "听见这首歌就忍不住唱。哪两种都能用？•歌わずにはいられない／歌わないではいられない/歌わなければならない／歌うべきだ•前一组表示压不住的冲动，后一组强调义务。"], "40": ["句末否定的是“有人”，还是某个特征？", "最高评价•くらい ／ ほど•姉〔くらい〕優しい人〔はいない〕。•找不到像姐姐这么温柔的人。这里也能换ほど。", "两人比较•ほど～ない•私は姉〔ほど〕優しく〔ない〕。•只说我没有姐姐温柔，不能推出姐姐最温柔。", "只说程度•くらい ／ ほど•驚く〔くらい〕優しい。•温柔到令人惊讶，没给任何人排名。", "彼＿速く走れる人はいない。•两个都行/只能用くらい/只能用ほど•要表达没人跑得比他快，两种说法都成立。"], "41": ["“也”里面有没有意外感？", "普通追加•も•先生〔も〕笑った。•老师也笑了。", "意外的一项•まで•先生〔まで〕笑った。•连老师都笑了。さえ在这里也能强调意外。", "时间终点•まで•九時〔まで〕待った。•等待持续到九点。までに则是最晚九点前完成。", "从七点一直学到九点。九時＿勉強した。•まで/までに•勉強した在此强调持续的过程，不是完成期限。"], "42": ["只挪一下「は」，比较范围就变了。", "最高评价•A ほど～はない•昨日〔ほど〕寒い日〔はない〕。•没有比昨天更冷的日子。这里可以换くらい。", "比较基准•A は B ほど～ない•今日〔は〕昨日〔ほど〕寒くない。•今天没昨天冷，限定在两天之间。", "直接表达•一番•昨日が〔一番〕寒かった。•和第一句意思相近，第二句不能这样改写。", "「今年は去年ほど暑くない」能推出什么？•今年没有去年热/去年是有史以来最热的一年•两年比较不能推出历年之最。"], "43": ["特别想做，还是忍不住要做？", "感受强烈•てしかたがない•彼に〔会いたくてしかたがない〕。•特别想见，未必动身。てしょうがない更口语。", "克制不住•ずにはいられない•彼に〔会いに行かずにはいられない〕。•强调压不住去见他的冲动。", "无可奈何•しかたがない•もう終電がない。〔しかたがない〕。•独立使用，表示没有办法。", "只知道“特别想吃”，没提行动。•食べたくてしかたがない/食べずにはいられない•たい描写愿望，第二句强调无法克制吃的冲动。"], "44": ["说话人对推断有多大把握？", "强烈确信•に違いない•この声は姉〔に違いない〕。•听声音就认定是姐姐，仍属于判断。", "留有余地•かもしれない•この声は姉〔かもしれない〕。•可能是姐姐，也可能认错。", "符合预期•はずだ•当番表では今日は姉〔のはずだ〕。•根据值班表推断。注意名词后的の。", "隔着门不太确定，想说“可能是姐姐”。•姉かもしれない/姉に違いない•不确定时用かもしれない，に違いない会让口气过强。"], "45": ["两边各说一件事，还是只给一个参照物？", "并列对照•のに対して•兄は静かな〔のに対して〕、弟はよく話す。•明确说了哥哥安静，弟弟健谈。", "比较基准•に比べて•兄〔に比べて〕、弟はよく話す。•只知道弟弟话更多，哥哥也可能健谈。", "动作对象•に対して•兄〔に対して〕失礼なことを言った。•对哥哥说了失礼的话，这里没有比较。", "兄に比べて弟はよく話す。哥哥一定很安静吗？•无法判断/一定很安静•只知道相对差异。两人都很健谈也说得通。"], "46": ["后半句要翻转预期，还是说眼下没条件？", "反向发展•どころか•雨はやむ〔どころか〕、強くなった。•预想停雨，实际雨更大了。", "超出预期•どころか•合格〔どころか〕、満点だった。•预想及格，实际远超目标。", "无暇顾及•どころではない•明日は試験だ。旅行〔どころではない〕。•眼下没空旅行，到这里可以结束。", "忙得别说吃饭，连水都没喝。食事＿、水も飲めなかった。•どころか/どころではない•后面还有更极端的事实，用どころか连接。"], "47": ["谁是比较基准，谁是描述对象？", "先给基准•に比べて•去年〔に比べて〕、今年は暖かい。•拿去年作参照，重点说今年。と比べて也可以。", "换个顺序•より•今年は去年〔より〕暖かい。•基准仍是去年，表达更简短。", "双方对照•のに対して•去年は寒かった〔のに対して〕、今年は暖かい。•额外说明了去年确实冷。", "去年に比べて今年は人が少ない。哪年人更多？•去年/今年•に比べて前面是去年。人少说的是今年。"]}
+const alt7={"34": ["昨日は、ほっぺたが痛くなる＿笑った。|くらい/に対して/に比べて/までに|笑到脸颊都痛，用身体反应说明笑得有多厉害。", "このかばんは、何も入っていないと思う＿軽い。|くらい/にとって/かわりに/に対して|轻到以为包里什么也没装。这里换ほど也可以。"], "35": ["隣の部屋の時計の音が聞こえる＿、辺りは静かだった。|ほど/に比べて/どころか/にとって|连隔壁的钟声都听得到，用这个细节表现安静的程度。", "スープは口の中をやけどする＿熱かった。|ほど/せいで/かわりに/たびに|汤热得能烫伤嘴。前面是形容烫的程度。"], "36": ["初めて書いた日本語の手紙は、間違い＿だった。|だらけ/向き/次第/に対して|错误很多，且带有负面评价。名词直接接だらけ。", "公園から帰ってきた弟は、服も靴も砂＿だった。|だらけ/どころか/のために/に比べて|衣服和鞋子上全是沙子。注意「服も靴も」。"], "37": ["このはさみは軽くて、子どもにも使い＿。|やすい/たがる/かける/始める|又轻又适合孩子，强调使用起来很方便。", "この果物は傷み＿ので、冷蔵庫に入れてください。|やすい/にくい/たい/ながら|放进冰箱是因为水果容易坏。这里表示某种变化容易发生。"], "38": ["今日は月曜日だ。あの店は月曜定休だから、休みの＿だ。|はず/わりに/くせに/おかげで|根据固定休息日推断今天应该不开门。", "十分前に駅を出たと電話があった。駅から歩いて五分だから、もう着いている＿。|はずだ/ことにした/ためだ/最中だ|从来电时间和路程推算，现在按理已经到了。"], "39": ["パンの香りには勝てない。店の前を通ると、つい中に入ら＿。|ずにはいられない/てしかたがない/ようとする/つつある|闻到刚出炉的面包香，忍不住走进店里。入らない去掉ない。", "何度見ても、この場面では涙を流さ＿。|ずにはいられない/てたまらない/ようとする/つつある|每次看到这里都会不由自主地流泪。流す变流さず。"], "40": ["私のことを、姉＿よく分かってくれる人はいない。|くらい/に対して/について/として|没人比姐姐更懂我。结尾是人はいない。", "仕事の後のお風呂＿気持ちのいいものはない。|くらい/のせいで/を通して/に対して|下班后泡澡最舒服。找到句尾「ものはない」。"], "41": ["秘密にしていたのに、隣のクラスの生徒＿知っていた。|まで/にとって/に対して/のために|明明保密了，居然连隔壁班的学生也知道了。", "旅行に財布を忘れたうえに、パスポート＿忘れてしまった。|まで/にとって/について/に比べて|忘了钱包，竟连护照也忘了。后项让程度更进一步。"], "42": ["私には、試合に負けた日＿悔しい日はない。|ほど/を通して/に対して/に向けて|没有哪天比输掉比赛那天更不甘心。ほど和はない呼应。", "一人暮らしを始めて、家族＿ありがたい存在はないと気づいた。|ほど/のうちに/に対して/によって|独自生活后才发现，没有谁比家人更值得感激。"], "43": ["合格発表は明日だ。結果が気になって＿。|しかたがない/はならない/もかまわない/みせる|明天公布结果，现在特别在意。这里表达强烈的心情。", "朝から何も食べていないので、おなかがすいて＿。|しかたがない/みせる/はいけない/おく|饿得不得了。注意空腹是身体感受。"], "44": ["鍵がない。さっき座っていたベンチに忘れた＿。|に違いない/ようにした/ことにする/ところに|根据刚才坐过的地方，确信钥匙一定落在长椅上了。", "店の前に百人も並んでいる。ここのラーメンはおいしい＿。|に違いない/かわりだ/に対して/だらけだ|排队人数是线索。说话人虽然还没吃，却确信一定好吃。"], "45": ["兄は料理が得意な＿、弟は卵も焼けない。|のに対して/に比べて/にとって/ほど|哥哥擅长做饭，弟弟却连鸡蛋都不会煎。两边分别描述。", "駅の東口は店が多い＿、西口には店が一軒もない。|のに対して/に比べて/にとって/おかげで|东口店多，西口一家也没有。い形容词后接のに対して。"], "46": ["少し休めば治ると思ったのに、頭痛は治る＿、ひどくなった。|どころか/ほど/に比べて/うちに|原以为会缓解，结果反而加重。后项推翻预期。", "漢字＿、ひらがなさえ読めなかった。|どころか/にとって/によって/を中心に|别说汉字，连更基础的平假名都读不了。さえ提示更低的门槛。"], "47": ["去年の夏＿、今年の夏は雨の日がずっと少ない。|に比べて/にとって/に向かって/のせいで|以去年夏天为基准，比较下雨的天数。", "以前＿、駅までの道がずいぶん明るくなった。|に比べて/について/に対して/によると|以前是比较基准，明るくなった说明亮度变了。"], "18": ["階段しかない駅は、車いすを使う人＿不便だ。|にとって/に対して/について/として|不方便是站在轮椅使用者的立场作出的评价。", "この一勝は、私たちのチーム＿大きな意味がある。|にとって/に対して/について/として|这场胜利对我们队意义重大。判断意义要看站在谁的立场。"]}
+const structure7={"34": "足が＿くらい歩いた。|痛くなる/痛くなり/痛くなって/痛くなるな|脚都走疼了。くらい前用普通形。", "35": "教室は＿ほど静かだった。|不思議な/不思議だ/不思議に/不思議の|教室静得出奇。な形容词用「不思議な」。", "36": "転んで、ひざが＿だらけになった。|傷/傷の/傷な/傷で|膝盖上全是伤。名词直接接だらけ。", "37": "この薬は小さくて＿やすい。|飲み/飲む/飲ま/飲んで|药片小，容易咽下。飲みます去ます。", "38": "予約は十人だ。席は十人分＿はずだ。|ある/あり/あって/あるの|预约了十个人，按理有十个人的座位。动词用普通形。", "39": "迷子を見ると、声を＿ずにはいられない。|かけ/かける/かけて/かけた|看到迷路的孩子就忍不住搭话。かけない去ない。", "40": "私には、＿くらい楽しいことはない。|歌うこと/歌うことの/歌うことだ/歌うことな|用こと把唱歌这件事名词化，后面直接接くらい。", "41": "音楽が隣の部屋＿まで聞こえてきた。|に/を/が/な|声音甚至传到了隔壁房间。に表示声音传到的地方。", "42": "私には、＿ほど大事なものはない。|家族/家族の/家族を/家族だ|没有什么比家人重要。名词直接接ほど。", "43": "試合の前はいつも＿しかたがない。|不安で/不安な/不安に/不安だ|赛前特别不安。な形容词用で连接。", "44": "こんなに軽いなら、持ち運びに＿に違いない。|便利/便利だ/便利な/便利の|这么轻，携带一定很方便。な形容词词干直接接に違いない。", "45": "父は＿のに対して、母は医者だ。|教師な/教師だ/教師の/教師に|父亲是老师，母亲是医生。名词用「なのに対して」。", "46": "この店は＿どころか、近所で一番高い。|安い/安く/安くて/安いな|这家店非但不便宜，反倒最贵。い形容词用普通形。", "47": "電車で＿のに比べて、バスで行くと時間がかかる。|行く/行き/行って/行こう|动词普通形加の，把坐电车去这件事作为比较基准。", "18": "この坂は＿にとっては急すぎる。|子ども/子どもの/子どもだ/子どもを|对孩子而言，坡太陡了。名词直接接にとって。"}
+state.rotations ||= {}
+function spin(key,len){
+ const n=state.rotations[key]||0
+ state.rotations[key]=(n+1)%len
+ save()
+ return n%len
+}
+function fromLine(id,type,line,exit=false){
+ const [sentence,options,why]=line.split('|')
+ return {id,type,stem:sentence.replace('＿','<b>（　）</b>'),opts:options.split('/'),why,exit,custom:true}
+}
+function refresh7(q){
+ if(q.type===4)return fresh(q.id,q.exit)
+ if(q.type===3)return build(D[q.id-1],2)
+ if(q.type===0)return build(D[q.id-1],1)
+ if(!alt7[q.id])return changeType(q.id,q.type)
+ return build(D[q.id-1],q.type)
+}
+function ink7(s){return s.replaceAll('〔','<em>').replaceAll('〕','</em>')}
+function tile7(line,j){
+ const [title,form,jp,cn]=line.split('•')
+ return '<div class="compare t'+j+'"><b>'+title+'</b><strong>'+form+'</strong><div lang="ja">'+ink7(jp)+'</div><p>'+cn+'</p></div>'
+}
+function compareView(i){
+ const [ask,a,b,c,test]=compare7[i], [prompt,answers]=test.split('•')
+ const both=[34,35,40,42].includes(i)
+ return '<h2>'+ask+'</h2>'+[a,b,c].map(tile7).join('')+(both?'<details class="talk"><summary>くらい ／ ほど　·　用法速查</summary>'+[
+ '两者都行•大约多少／到什么程度•十分〔くらい／ほど〕待った。•等了约十分钟。说九点左右这个时间点，常用九時ごろ。', 
+ '两者都行•形容程度／最高评价•泣きたい〔くらい／ほど〕うれしい。•高兴得想哭。最高评价也常通用，如「家ほど落ち着く場所はない」。',
+ 'くらい•小事／最低限度•この傷〔くらい〕、平気だ。•这点伤没事。若说“至少做一下”，如「挨拶くらいしよう」。',
+ 'くらい•与其……不如……•並ぶ〔くらいなら〕、別の店に行く。•くらいなら表示宁愿选后者。',
+ 'ほど•比较／同步变化•今日は昨日〔ほど〕暑くない。•“不如”用ほど。越……越……用「～ば～ほど」。',
+ 'ほど•越是某类人，越……•忙しい人〔ほど〕時間を大切にする。•越忙的人越珍惜时间，这里不能换くらい。'
+ ].map((s,j)=>tile7(s,Math.floor(j/2))).join('')+'</details>':'')+
+ '<section class="check7"><small>换你判断</small><h3>'+prompt+'</h3>'+mix(answers.split('/').map((s,n)=>B(s,'choose7(this,'+i+','+n+')'))).join('')+'<div role="status"></div></section>'
+}
+function choose7(btn,i,n){
+ const box=btn.parentElement
+ box.querySelectorAll('button').forEach(b=>b.disabled=true)
+ btn.className=n?'bad':'good'
+ const [,answers,why]=compare7[i][4].split('•')
+ box.querySelector('[role=status]').innerHTML=spirit(!n,false)+'<b>'+answers.split('/')[0]+'</b><p>'+why+'</p>'+B('换句练一题','single7('+i+')','link7')
+ if(!n){celebrate();state.lion=true}else{state.errors[i]=1;plan(i,1,false)}
+ save()
+}
+function single7(i){launch([build(D[i-1],1)],'辨析 · 换句练习')}
+function close7(){tour=-1;state.k=4;save();practice(4,1,false)}
+
 function lesson(i,t=0){
  let x=D[i-1],k=x.k
  const sample='<div class="jp" lang="ja">'+example(x)+'</div><p>'+x.t+'</p>'
  const panes=['<h2>'+x.m+'</h2><p>'+x.guide+'</p><div class="block">'+sample+'</div>',syntax(x),(i===45?art(3):scene(i))+sample+(x.examples?cards(x.examples):cards([[x.jp,x.cn]]))+(x.ask?'<details class="talk"><summary>开口说　·　'+x.ask+'</summary><p lang="ja">'+x.ans+'</p></details>':''),'<p>'+x.c+'</p>'+(x.pairs?cards(x.pairs):i<=2?pair():'<div class="block">'+sample+'</div>')]
- draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句','相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+(t===3&&k===4?contrast(stops.findIndex(a=>a[2].includes(i))):'')+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
+ if(compare7[i]){
+   panes[0]='<small>核心意思</small><h2>'+x.m+'</h2><div class="compare"><b>放进句子</b>'+sample+'</div><div class="compare t1"><b>判断线索</b><p>'+x.guide+'</p></div>'+B('比较一下　›','lesson('+i+',3)','link7')
+   panes[3]=compareView(i)
+ }
+ draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1><div class="tabs">'+['意思','接续','例句',compare7[i]?'辨析':'相似语法'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+('')+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
  document.getElementById('my').textContent=thought?'我的猜想　'+thought:''
  app.querySelector('nav a').outerHTML=B('章节目录','directory()')
 }
@@ -180,6 +250,11 @@ function practice(k,j,only){start(items(k).filter(x=>!only||state.read[x.id]),j=
 function mix(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 const variants=[3,4,5,7,9,16,23,27,28,33,45,50,51,58,70,71,75,82,84,89,90,93,94,95,98,100]
 function build(x,type){
+ if(type===1&&alt7[x.id]){
+   const v=spin('fill'+x.id,3)
+   if(v!==2)return fromLine(x.id,type,alt7[x.id][v])
+ }
+ if(type===2&&structure7[x.id]&&spin('form'+x.id,2)===0)return fromLine(x.id,type,structure7[x.id])
  if(type===4)return fresh(x.id);let opts,stem,why=x.t,clue='',blank='<b>（　）</b>'
  if(type===0){
  const groups=[[34,35],[40,42],[23,45],[24,25],[73,74],[85,88],[90,91],[38,44],[9,70,75],[50,51,90],[59,58],[60,61,62],[71,82,100],[28,89],[84,98],[7,38,44],[26,33],[20,19],[3,4,5],[54,55],[101,103,104,105],[43,39],[33,44],[11,12]]
@@ -213,13 +288,13 @@ function answer(n){
    if(!q.again)deck.splice(Math.min(pos+3,deck.length),0,{...changeType(x.id,q.type),again:true})
  }else if(!q.again)delete state.errors[x.id]
  if(!q.again||difficult)plan(x.id,q.type,!difficult)
- if(!n)state.lion=true
+ if(!n){state.lion=true;celebrate()}
  document.getElementById('tools').innerHTML=''
  document.getElementById('cue').textContent=''
  save()
  app.querySelectorAll('[data-n]').forEach(b=>{b.disabled=true;if(+b.dataset.n===0)b.className='yes';else if(+b.dataset.n===n)b.className='no'})
  const el=document.getElementById('feedback')
- el.innerHTML=spirit(!n,helped)+'<div class="block"><b>'+(n===-1?'先记住这一句':n?'正确答案　'+q.opts[0]:x.name)+(difficult&&!q.again?'　·　稍后换题再练':'')+'</b><p lang="ja">'+(q.type>=3?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+q.why+'</p>'+(q.type===0?'<p>'+x.m+'</p>':'')+'</div>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
+ el.innerHTML=spirit(!n,helped)+'<div class="block"><b>'+(n===-1?'先记住这一句':n?'正确答案　'+q.opts[0]:x.name)+(difficult&&!q.again?'　·　稍后换题再练':'')+'</b><p lang="ja">'+(q.type>=3||q.custom?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+q.why+'</p>'+(q.type===0?'<p>'+x.m+'</p>':'')+'</div>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
  el.scrollIntoView({block:'nearest'})
 }
 function errors(){
@@ -227,8 +302,11 @@ function errors(){
  draw('<small>N3 文法</small><h1>我的错题</h1>'+(a.length?primary('重练 '+a.length+' 项','errorRun()')+a.map(q=>B(D[q.id-1].name+'<small>'+names[q.type]+'</small>','guess('+q.id+')','pick')).join(''):'<p>暂时没有错题。答错的语法会保存在这里。</p>'+primary('试试乱修','randomSet()')))
 }
 function errorRun(){launch(mix(Object.entries(state.errors)).map(([i,t])=>build(D[i-1],t)),'错题复习')}
-function repeatDeck(){launch(mix(deck.filter(q=>!q.again)),label)}
-function replayMiss(){launch(mix(miss),"错题复习")}
+function repeatDeck(){
+ let a=deck.filter(q=>!q.again).map(refresh7)
+ launch(mix(a),label)
+}
+function replayMiss(){launch(mix(miss.map(refresh7)),"错题复习")}
 function summary(){
  miss=miss.filter(q=>!q.again)
  draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B('再来一轮',label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
@@ -265,15 +343,16 @@ const exitTest={
 45:'昼間はにぎやかな＿、夜は人通りがほとんどない。|のに対して/に比べて/まで/だらけ|白天热闹，晚上却几乎没人。な形容词用なのに対して。'
 }
 function fresh(id,exit=false){
- const [s,a,why]=(exit?exitTest[id]:transfer[id-34]).split('|')
- return {id,exit,type:4,stem:s.replace('＿','<b>（　）</b>'),opts:a.split('/'),why}
+ const pool=[exit&&exitTest[id]||transfer[id-34],...alt7[id],structure7[id]]
+ if(!exit&&exitTest[id])pool.push(exitTest[id])
+ return fromLine(id,4,pool[spin('challenge'+id,pool.length)],exit)
 }
 names.push('换句挑战');instructions.push('换个场景，选择最合适的一项。')
 let tour=-1
 function art(j){return '<div role="img" aria-label="'+['夜空中的烟花','沾满泥的小魔法使','小猫逗笑了魔法使','热闹的团子摊与冷清的茶摊'][j]+'" class="festival tile'+j+'"></div>'}
 function hub(){
  tour=-1;state.k=4;save()
- draw('<small>N3　 /　 第五章　　 已学 '+count(4)+' / 14</small><h1>夏夜花火</h1><p>程度・强调・比较</p>'+schedule(4)+stops.map(([title,tag,ids],j)=>B(art(j)+'<div><small>0'+(j+1)+'　'+tag+'</small><h3>'+title+'</h3><div lang="ja">'+ids.map(i=>D[i-1].name).join(' ・ ')+'</div></div><b>›</b>','stopAt('+j+')','stop')).join('')+primary('随堂测 · 换句挑战  6 题','quick()')+B('按教材顺序学习','intro(4,true)','full')+B('全章复修','types(4)','full'),'第五章','directory(4)')
+ draw('<small>N3　 /　 第五章　　 已学 '+count(4)+' / 14</small><h1>夏夜花火</h1><p>程度・强调・比较</p>'+B('辨析　·　くらい 与 ほど','lesson(34,3)','link7')+B('例句挖空　›','close7()','link7')+schedule(4)+stops.map(([title,tag,ids],j)=>B(art(j)+'<div><small>0'+(j+1)+'　'+tag+'</small><h3>'+title+'</h3><div lang="ja">'+ids.map(i=>D[i-1].name).join(' ・ ')+'</div></div><b>›</b>','stopAt('+j+')','stop')).join('')+primary('随堂测 · 换句挑战  6 题','quick()')+B('按教材顺序学习','intro(4,true)','full')+B('全章复修','types(4)','full'),'第五章','directory(4)')
 }
 function quick(){tour=-1;launch(mix([34,42,36,46,39,45]).map(i=>fresh(i,true)),'花火 · 随堂测')}
 function stopAt(j){
@@ -282,7 +361,7 @@ function stopAt(j){
 }
 function contrast(j){
  const [,,,note,ask,ans]=stops[j]
- return '<details class="talk"><summary>课堂辨析</summary><p>'+note+'</p><b>'+ask+'</b><details><summary>核对答案</summary>'+ans+'</details></details>'
+ return '<details class="talk"><summary>课堂辨析</summary><p>'+note+'</p><b>'+ask+'</b><details><summary>核对答案</summary>'+ans+'</details>'+stops[j][2].map(i=>B(D[i-1].name+'　辨析','lesson('+i+',3)','link7')).join('')+'</details>'
 }
 function drill(j){tour=j;launch(mix(stops[j][2]).map(i=>fresh(i)),'花火 · '+stops[j][0])}
 function tourFinish(i){
@@ -290,5 +369,27 @@ function tourFinish(i){
  if(next)guess(next);else drill(tour)
 }
 
-if(location.hash==='#view18')lesson(18,3);else if(location.hash==='#rules')lesson(38,1);else if(location.hash==='#due')agenda();else if(location.hash==='#five')hub();else if(location.hash==='#quiz5')quick();else if(location.hash==='#review')pick(1);else if(location.hash==='#errors')errors();else if(location.hash==='#rain')intro(0,true);else if(location.hash==='#pair')lesson(1,3);else directory()
+if(location.hash==='#compare'){state.k=4;lesson(34,3)}else if(location.hash==='#sentences')lesson(35,2);else if(location.hash==='#fill5')close7();else if(location.hash==='#view18')lesson(18,3);else if(location.hash==='#rules')lesson(38,1);else if(location.hash==='#due')agenda();else if(location.hash==='#five')hub();else if(location.hash==='#quiz5')quick();else if(location.hash==='#review')pick(1);else if(location.hash==='#errors')errors();else if(location.hash==='#rain')intro(0,true);else if(location.hash==='#pair')lesson(1,3);else directory()
+function celebrate(){
+ if(!document.body||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
+ const layer=document.createElement('div')
+ layer.className='sunBurst';layer.setAttribute('aria-hidden','true')
+ if(layer.showPopover)layer.setAttribute('popover','manual')
+ const host=layer.showPopover?document.body:document.querySelector('dialog[open]')||document.body
+ host.append(layer)
+ if(layer.showPopover)layer.showPopover()
+ const W=window.innerWidth,H=window.innerHeight
+ for(let k=0;k<5;k++){
+   const [x,y]=[[.5,.49],[.16,.28],[.86,.29],[.24,.8],[.8,.78]][k]
+   for(let j=0;j<(k?21:44);j++){
+     let p=document.createElement('i'),angle=j*2.4,r=(k?.34:.7)*(.32+Math.random()*.76)
+     p.textContent=['✦','✧','✿','◆','✶'][j%5]
+     p.style.cssText='left:'+x*100+'%;top:'+y*100+'%;color:'+['#ec9328','#f3c13e','#f58ca6','#4abda9','#af8bd9'][j%5]+';font-size:'+(12+Math.random()*24)+'px'
+     layer.append(p)
+     const dx=Math.cos(angle)*W*r,dy=Math.sin(angle)*H*r
+     p.animate([{transform:'scale(.15)',opacity:0},{offset:.16,opacity:1},{offset:.68,opacity:.91},{transform:'translate('+dx+'px,'+dy+'px) rotate(165deg) scale(.6)',opacity:0}],{duration:790+Math.random()*330,delay:k*66,easing:'cubic-bezier(.15,.6,.4,1)',fill:'both'})
+   }
+ }
+ setTimeout(()=>layer.remove(),1450)
+}
 </script></html>
