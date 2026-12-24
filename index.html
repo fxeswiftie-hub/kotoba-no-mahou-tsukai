@@ -59,8 +59,47 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 .wordTile .wordPic{width:100%}.wordTile small{display:block;font-size:13px;letter-spacing:normal;line-height:1.55}
 .wordNote{text-align:left;line-height:1.75;font-size:16px;padding:12px;background:#eee7fa;border-radius:12px}
 </style>
-<link rel="stylesheet" href="lilac.css?v=pet13">
-<main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
+<link rel="stylesheet" href="lilac.css?v=mist14">
+<style>dialog#reader{margin:auto;padding:0;border:none;outline:none;text-align:left;width:min(100vw,640px);height:100dvh;max-width:none;max-height:100dvh;border-radius:0;background:linear-gradient(155deg,#f4edff 0%,#fffcff 34%,#fffaff 86%,#f6efff);color:#463458;overscroll-behavior:contain;box-shadow:0 16px 75px #42226322}
+#reader::backdrop{background:#efe8fcf7}
+#reader button{display:inline-flex;justify-content:center;align-items:center;width:auto;margin:0;padding:0;background:none;box-shadow:none;border:none;border-radius:12px;font-size:16px;color:#715197;min-height:42px;min-width:40px}
+#reader button:active{background:#efe6fb}
+#reader svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+#reader .chosen svg{fill:#ffde8c;stroke:#ae7033}
+#reader .readerTop{padding:calc(10px + env(safe-area-inset-top)) 4% 9px;display:flex;align-items:center;gap:4px;font-size:14px;color:#785c98;border-bottom:1px solid #e8ddf4;background:#ffffff44}
+#reader .readerTop span{flex:1}
+#reader .meter{height:3px;background:#c5a4ec}
+#reader .paper{min-height:100%;display:flex;flex-direction:column}
+#reader .leafText{padding:clamp(16px,4vh,38px) 8% 10px;flex:1}
+#reader h1{font-size:clamp(37px,10vw,52px);line-height:1.32;letter-spacing:.025em;margin:4px 0;color:#493162;font-weight:750}
+#reader .audio{gap:7px;font-size:17px;letter-spacing:.06em}
+#reader .guide{margin:clamp(12px,3.4vh,35px) 0 14px;font-size:15px;color:#826c95}
+#reader .art{background:radial-gradient(ellipse,#fff 35%,#faf5ff);border-radius:22px;border:1px solid #eadff6;margin-bottom:20px}
+#reader .wordPic{width:min(100%,31dvh,300px)}
+#reader .jpLine{font-size:clamp(18px,4.6vw,21px);line-height:1.85;overflow-wrap:anywhere}
+#reader mark{background:none;color:#ad4376;font-weight:600}
+#reader .translate{min-width:30px;min-height:26px;margin-left:8px;background:#efe6fb;font-size:13px;border-radius:8px;vertical-align:2px}
+#reader .zh{color:#85728e;font-size:15px;line-height:1.7;margin-top:4px}
+#reader footer{position:sticky;bottom:0;text-align:center;background:linear-gradient(transparent,#fbf7ff 21%);padding:24px 0 calc(22px + env(safe-area-inset-bottom))}
+#reader .go{font-size:18px;letter-spacing:.06em;color:white;background:var(--iris);border-radius:30px;width:56%;height:52px;box-shadow:0 5px 14px #9674bc33}
+#reader .backWord{font-size:13px;min-height:30px;margin-bottom:7px}
+#reader .meaning{margin:12px 0 20px;font-size:20px}
+#reader .tag{font-size:13px;color:#79599b;padding:4px 8px;background:#eee4fb;border-radius:8px;margin-right:10px;vertical-align:2px}
+#reader .tip{border-block:1px dashed #ddcfe9;padding:16px 0;font-size:16px;line-height:1.8}
+#reader .tip b{color:#79569e;margin-right:12px}
+#reader .tabs{display:flex;gap:24px;margin:14px 0}
+#reader .tabs button{color:#897794;border-radius:0}
+#reader .tabs .current{color:#634289;box-shadow:inset 0 -3px #bd9bec;font-weight:bold}
+#reader .sample{display:flex;align-items:start;gap:8px;margin-bottom:18px}
+#reader .sample button{min-width:26px;min-height:34px}
+#reader .sample svg{width:20px}
+#reader a{background:none;border:none;box-shadow:none;padding:0;margin:12px 0;color:#745098}
+#reader input{width:100%;background:white;border:1px solid #d8c9eb}
+#reader .result{display:flex;width:100%;justify-content:space-between;text-align:left;padding:9px 0;border-bottom:1px solid #ece2f6;border-radius:0}
+#reader #readMsg{text-align:center;font-size:13px;color:#815273}
+@media(min-width:680px) and (min-height:760px){dialog#reader{height:min(94dvh,940px);border-radius:30px}}
+@media(max-height:660px){#reader .leafText{padding-top:10px}#reader .wordPic{width:min(100%,26dvh)}#reader footer{padding:12px 0}#reader .guide{margin:6px 0}#reader .readerTop{padding-block:4px}}
+</style><dialog id="reader" aria-label="N3 单词学习"></dialog><main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
 <section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
 <article><small>❀　今日一词　❀</small><div class="piece fish"></div><h1 lang="ja">とぶ <button class="sound" aria-label="播放读音" onclick="say('とぶ')"></button></h1><p>飛ぶ　·　飞，飞翔</p><div onclick="say(words[0].ex)"><p lang="ja">鳥が空をとぶ。</p><small>鸟在空中飞翔。</small></div><div class="row"><button onclick="turn(true)">‹　复习一下</button><button class="primary" onclick="turn(false)">学习新词　›</button></div></article>
@@ -97,16 +136,88 @@ const n3Cards=[
 n3Cards.forEach(([jp,kana,cn,coll,ex,tr,note,link])=>words.push({jp,kana,cn,coll,ex,tr,note,link}))
 function n3Ids(group=-1){return n3Cards.map((_,i)=>i+n3Base).filter(i=>group<0||Math.floor((i-n3Base)/3)===group)}
 function n3Art(i){const j=i-n3Base;return '<div class="wordPic" aria-hidden="true" style="background-position:'+50*(j%3)+'% '+100*Math.floor(j/3)/3+'%"></div>'}
+const reader=$('reader')
+const extras=[
+ ['自动词・一段','濡れた','雨で靴まで濡れた。','雨把鞋子都淋湿了。','濡れた','濡れた服','湿衣服'],
+ ['自动词・五段','乾き','まだ髪が乾いていない。','头发还没干。','乾いていない','髪が乾く','头发干了'],
+ ['自动词・五段','転んだ','階段で転んで、膝を打った。','在楼梯上摔了一跤，磕到了膝盖。','転んで','滑って転ぶ','滑倒'],
+ ['自动词・五段','迷わない','どちらを買うか迷っている。','我正犹豫买哪个好。','迷っている','進路に迷う','对未来的方向感到迷茫'],
+ ['自动词・五段','間に合った','今ならまだ間に合うよ。','现在还来得及哦。','間に合う','締め切りに間に合う','赶在截止日期前完成'],
+ ['自动词・サ变','遅刻しない','寝坊して、会議に遅刻した。','睡过头，开会迟到了。','遅刻した','十分遅刻する','迟到十分钟'],
+ ['他动词・一段','比べる','二つの店の値段を比べた。','比较了两家店的价格。','比べた','去年と比べる','和去年比较'],
+ ['他动词・五段','選ぶ','母に似合う帽子を選んだ。','我选了一顶适合妈妈的帽子。','選んだ','言葉を選ぶ','斟酌措辞'],
+ ['サ变动词','相談した','家族と相談して決めます。','我跟家人商量后再决定。','相談して','友達に相談する','向朋友征求意见'],
+ ['他动词・一段','届けます','拾った財布を交番に届けた。','把捡到的钱包交到了派出所。','届けた','忘れ物を届ける','送还遗失物'],
+ ['他动词・五段','受け取った','受付で鍵を受け取ってください。','请在前台领取钥匙。','受け取って','手紙を受け取る','收到信'],
+ ['他动词・五段','書き直した','作文の最後をもう一度書き直した。','我把作文的结尾又重写了一遍。','書き直した','原稿を書き直す','修改稿件']
+]
+const icons14={back:'M15 5l-7 7 7 7',star:'M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14'}
+const icon14=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons14[k]}"/></svg>`
+let wi=n3Base,shown=false,stars=[],prevWord=null
+try{stars=JSON.parse(localStorage.n3stars||'[]')}catch{}
 function n3Shelf(){
- window.speechSynthesis?.cancel()
- const done=n3Ids().filter(i=>known.includes(i)),due=wordDue().filter(i=>i>=n3Base)
- show('<div class="booktop"><small>场景词汇　·　已收集 '+done.length+' / 12</small><h2>N3 单词</h2></div>'+
- (due.length?btn('到期复习　'+due.length+' 词','start(6,wordDue().filter(i=>i>=n3Base))','primary'):'')+
- n3Groups.map((name,g)=>btn('<span class="wordTile">'+n3Art(n3Base+3*g)+'<span><b>'+name+'</b><small>'+n3Ids(g).map(i=>words[i].jp).join(' · ')+'</small></span><span>'+n3Ids(g).filter(i=>known.includes(i)).length+'/3 ›</span></span>','start(0,n3Ids('+g+'))')).join('')+
- btn('混合练习　'+(done.length||12)+' 词','n3Mix()','primary')+btn('自选题型','n3Types()')+returnBook())
+ panel.close()
+ const ids=n3Ids()
+ let i=ids.find(j=>!known.includes(j))
+ try{const last=+localStorage.n3position;if(ids.includes(last)&&!known.includes(last))i=last}catch{}
+ prevWord=null
+ read14(i??n3Base,false,true)
 }
-function n3Types(){show(title('N3 单词复习')+'<p>练习全部 12 词</p>'+['看日语选中文','看中文选日语','听读音选日语','写出假名'].map((t,j)=>btn(t,'start('+(j+1)+',shuffle(n3Ids()))')).join('')+btn('返回 N3 单词','n3Shelf()'))}
-function n3Mix(){let a=n3Ids().filter(i=>known.includes(i));start(5,shuffle(a.length?a:n3Ids()))}
+function leave14(){
+ window.speechSynthesis?.cancel()
+ reader.close()
+ if(location.hash==='#n3words')history.replaceState(null,'',location.pathname+location.search+'#words')
+ book(1)
+}
+if(reader)reader.onclose=()=>window.speechSynthesis?.cancel()
+if(reader)reader.oncancel=e=>{e.preventDefault();leave14()}
+function star14(){
+ stars=stars.includes(wi)?stars.filter(j=>j!==wi):stars.concat(wi)
+ try{localStorage.n3stars=JSON.stringify(stars)}catch{}
+ const b=$('fav14');b.classList.toggle('chosen',stars.includes(wi));b.setAttribute('aria-pressed',stars.includes(wi))
+}
+function read14(i,detail=false,play=false){
+ wi=i;shown=detail
+ try{localStorage.n3position=i}catch{}
+ const w=words[i],j=i-n3Base,e=extras[j],n=n3Ids().filter(v=>known.includes(v)).length
+ const line=(s,a)=>s.replace(a,'<mark>'+a+'</mark>')
+ const sample=(s,tr,a,k)=>`<div class="sample"><button aria-label="朗读例句" onclick="say(${['words[wi].ex','extras[wi-n3Base][2]','words[wi].coll','extras[wi-n3Base][5]'][k]})">${icon14('sound')}</button><div><div class="jpLine" lang="ja">${line(s,a)}</div><div class="zh">${tr}</div></div></div>`
+ const guess=`<p class="guide">看图读例句，猜猜这个词的意思</p><div class="art">${n3Art(i)}</div><div class="jpLine" lang="ja">${line(w.ex,e[1])}<button class="translate" onclick="$('trans14').hidden=!$('trans14').hidden">译</button></div><div class="zh" hidden id="trans14">${w.tr}</div>`
+ const explain=`<div class="meaning"><span class="tag">${e[0]}</span>${w.cn}</div><div class="tip"><b>助记</b>${w.note}</div>
+ <div class="tabs">${['例句','搭配','相关文法'].map((v,k)=>`<button class="${k?'':'current'}" onclick="tab14(${k})">${v}</button>`).join('')}</div>
+ <section class="tab14">${sample(w.ex,w.tr,e[1],0)}${sample(e[2],e[3],e[4],1)}</section>
+ <section class="tab14" hidden>${sample(w.coll,['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][j],w.jp,2)}${sample(e[5],e[6],w.jp,3)}</section>
+ <section class="tab14" hidden><a href="study.html?v=mist14#lesson-${w.link}" target="_blank" rel="noopener">${['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][j]}　查看讲解 ↗</a><div class="jpLine" lang="ja">${w.ex}</div><div class="zh">${w.tr}</div></section>`
+ reader.innerHTML=`<div class="paper"><div class="readerTop"><button aria-label="返回魔法书" onclick="leave14()">${icon14('back')}</button><span>N3 单词　${n} / ${n3Cards.length}</span><button aria-label="搜索单词" onclick="find14()">${icon14('search')}</button><button id="fav14" aria-label="收藏" aria-pressed="${stars.includes(i)}" class="${stars.includes(i)?'chosen':''}" onclick="star14()">${icon14('star')}</button></div>
+ <div class="meter" style="width:${100*n/n3Cards.length}%"></div><div class="leafText">${prevWord!=null&&prevWord!==i?`<button class="backWord" onclick="read14(prevWord,true)">‹ 上一词　${words[prevWord].jp}</button>`:''}<h1 lang="ja">${w.jp}</h1><button class="audio" onclick="say(words[wi].kana)">${icon14('sound')} ${w.kana}</button>${detail?explain:guess}</div><footer><div id="readMsg" role="status"></div><button class="go" onclick="${detail?'remember14()':'read14(wi,true,true)'}">${detail?'记住了':'继续'}</button></footer></div>`
+ if(!reader.open)reader.showModal()
+ reader.scrollTop=0
+ if(play)say(detail?w.ex:w.kana)
+}
+function tab14(k){
+ reader.querySelectorAll('.tab14').forEach((s,i)=>s.hidden=i!==k)
+ reader.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('current',i===k))
+}
+function find14(){
+ window.speechSynthesis?.cancel()
+ reader.innerHTML=`<div class="leafText"><button onclick="read14(wi,shown)">‹　返回学习</button><input type="search" id="lookup" placeholder="日语、假名或中文" oninput="results14()"><label><input style="display:inline;width:auto" id="onlyStars" type="checkbox" onchange="results14()"> 只看收藏</label><div id="matches"></div></div>`
+ results14();$('lookup').focus()
+}
+function results14(){
+ $('matches').innerHTML=n3Ids().filter(i=>(!$('onlyStars').checked||stars.includes(i))&&[words[i].jp,words[i].kana,words[i].cn].some(t=>t.includes($('lookup').value.trim()))).map(i=>`<button class="result" onclick="read14(${i},false,true)">${words[i].jp}<span>${words[i].kana}</span></button>`).join('')||'<p>没有找到单词</p>'
+}
+function remember14(){
+ window.speechSynthesis?.cancel()
+ if(!known.includes(wi)){
+  known.push(wi);sync()
+  try{localStorage.kotobaGarden=JSON.stringify(known)}catch{}
+  if(!memory[wi]){activeMode=0;wordPlan(wi,true)}
+ }
+ const ids=n3Ids(),next=ids.find(i=>i>wi&&!known.includes(i))??ids.find(i=>!known.includes(i))
+ prevWord=wi
+ if(next!=null)return read14(next,false,true)
+ reader.innerHTML='<div class="leafText"><h2>这一页学完了</h2><p>N3 单词　'+ids.length+' / '+ids.length+'</p><button onclick="find14()">查看全部单词</button><br><button onclick="leave14()">返回魔法书</button></div>'
+}
 let known=[],timer,queue,mode,pos,score,missed
 try{known=JSON.parse(localStorage.kotobaGarden||'[]').filter(i=>words[i])}catch{}
 function sync(){ $('mp').textContent=$('power').textContent=known.length }
@@ -128,10 +239,10 @@ for(let [x,y] of [[27,30],[44,28],[69,12],[38,59],[11,48],[90,32],[84,75],[13,17
  $('spark').innerHTML+='<i style="--x:'+x+'%;--y:'+y+'%;--d:-'+Math.random()*5+'s">✦</i>'
 }
 function show(html){page.innerHTML=html;$('notice').textContent='';if(!panel.open)panel.showModal();panel.scrollTop=0}
-panel.onclose=()=>window.speechSynthesis?.cancel()
+panel.onclose=()=>!reader?.open&&window.speechSynthesis?.cancel()
 panel.onclick=e=>{if(e.target===panel&& !panel.getBoundingClientRect().containsPoint){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
 function say(t){
- const el=$(panel.open?'notice':'toast')
+ const el=$('readMsg')||$(panel.open?'notice':'toast')
  const fail=()=>{el.textContent='未能播放，请检查设备的日语语音。';setTimeout(()=>el.textContent='',3200)}
  if(!window.speechSynthesis)return fail()
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.84;u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)
@@ -142,15 +253,16 @@ function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
 function book(section=0){
  let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=pet13"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=mist14"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((n,i)=>btn(n,'book('+i+')',i===section?'selected':'')).join('')
- const body=[tier,btn('N3 单词　·　四组情景词','n3Shelf()','primary')+btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html?v=pet13">八词专项练习</a>', '<p>已收集单词　'+known.length+' / '+words.length+'</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=pet13#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=pet13">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
+ const body=[tier,btn('N3 单词　·　'+n3Ids().filter(i=>known.includes(i)).length+' / '+n3Cards.length+'　›','n3Shelf()','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html?v=mist14">八词专项练习</a>', '<p>已收集单词　'+known.length+' / '+words.length+'</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=mist14#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=mist14">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="booknav">'+tabs+'</div>'+body[section])
  if(section===3){let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 }
 const returnBook=()=>btn('‹ 单词','book(1)')
-function sortWords(){show(title('词汇分类')+btn('N3 场景词汇','n3Shelf()')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
+function sortWords(){show(title('词汇分类')+btn('N3 单词','n3Shelf()')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
 function openShelf(){
+ if(reader?.open&&location.hash!=='#n3words')reader.close()
  if(location.hash==='#n3words')return n3Shelf()
  const tab={'#levels':0,'#book':0,'#words':1,'#records':2,'#notes':3}[location.hash]
  if(tab!==undefined)book(tab)
@@ -160,7 +272,7 @@ function lionKnown(){try{return known.length||JSON.parse(localStorage.studyN3||'
 function catalog(){show(title('单词图鉴')+'<p>已经收集 '+known.length+' / '+words.length+' 词</p>'+known.map(i=>btn(words[i].jp+'　'+words[i].kana,'detail('+i+')')).join('')+btn('学习新词','turn(false)','primary')+(lionKnown()?'<div class="cheer"><span class="cub"></span><strong>单词精灵 01　·　小麦狮<br>ライオン　狮子</strong></div>':'<small>精灵图鉴　·　等待相遇</small>'))}
 function turn(prev){
  panel.close();const l=$('leaf');l.className='';void l.offsetWidth;l.className=prev?'flip back':'flip'
- clearTimeout(timer);timer=setTimeout(()=>prev?review():start(0),matchMedia('(max-aspect-ratio:11/10)').matches?0:340)
+ clearTimeout(timer);timer=setTimeout(()=>prev?review():n3Shelf(),matchMedia('(max-aspect-ratio:11/10)').matches?0:340)
 }
 let memory={},retry={},aided=false,originalCount,activeMode
 try{memory=JSON.parse(localStorage.wordDue||'{}')}catch{}
@@ -223,7 +335,7 @@ function fallbackKana(){aided=true;$('wordCue').textContent='读音　'+words[qu
 function answer(ok){wordAnswer(ok)}
 function detail(i,result){
  let w=words[i]
- show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+(w.coll?'<p lang="ja"><b>'+w.coll+'</b></p><p class="wordNote">'+w.note+'</p>':'')+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(w.link?'<a target="_blank" rel="noopener" href="study.html?v=pet13#lesson-'+w.link+'">关联文法　'+['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][i-n3Base]+' ↗</a>':'')+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
+ show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+(w.coll?'<p lang="ja"><b>'+w.coll+'</b></p><p class="wordNote">'+w.note+'</p>':'')+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(w.link?'<a target="_blank" rel="noopener" href="study.html?v=mist14#lesson-'+w.link+'">关联文法　'+['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][i-n3Base]+' ↗</a>':'')+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
  if(result==='答对了')celebrate();if(result)say(w.ex)
 }
 openShelf()

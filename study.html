@@ -99,9 +99,10 @@ button.primary:hover{filter:brightness(1.07)}
 .helper div{color:#674892;line-height:1.8;margin-top:6px}
 @media(max-width:600px){.sheet:before{width:19%;height:74px;right:-5px}.sheet h1{font-size:25px;overflow-wrap:anywhere}.sound{gap:2px}.sound button{min-height:41px}}
 @media(prefers-reduced-motion:reduce){}
+#feedback .block .translation{font:14px/1.65 var(--font);color:#82758e;margin:10px 0 2px}#feedback .translation+p{margin-top:0}.sheet .tools{gap:4px;flex-wrap:wrap}.sheet .tools button{padding:9px 8px;font-size:14px;flex:1 0 auto}
 </style>
-<link rel="stylesheet" href="lilac.css?v=pet13">
-<main id="app"></main><script src="lessons.js?v=pet13"></script><script>
+<link rel="stylesheet" href="lilac.css?v=mist14">
+<main id="app"></main><script src="lessons.js?v=mist14"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -154,7 +155,7 @@ window.speechSynthesis?.getVoices()
 const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+String(t)+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
 function draw(s,back='目录',fn='directory()',stay=false){
  const y=window.scrollY
- app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=pet13#levels">‹　文法分级</a>')+'<a href="index.html?v=pet13">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=mist14#levels">‹　文法分级</a>')+'<a href="index.html?v=mist14">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
  const id=Number(s.match(/data-lesson="(\d+)"/)?.[1]||0)
  if(id!==reading){
    silence();reading=id
@@ -204,7 +205,7 @@ let helped=false
 
 function directory(k=state.k,stay=false){
  tour=-1;state.k=+k;save();let n=Object.keys(state.read).length
- draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+items(k).filter(x=>plus13[x.id]).map(x=>B('选学　'+plus13[x.id][0],'openExtra('+x.id+')','link7')).join('')+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="index.html?v=pet13#n3words">N3 单词</a><a href="n3.html?v=pet13">云间小课 · 旧知寻宝</a><a href="grammar.html?v=pet13">文法图鉴</a></footer>','',null,stay)
+ draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+items(k).filter(x=>plus13[x.id]).map(x=>B('选学　'+plus13[x.id][0],'openExtra('+x.id+')','link7')).join('')+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="index.html?v=mist14#n3words">N3 单词</a><a href="n3.html?v=mist14">云间小课 · 旧知寻宝</a><a href="grammar.html?v=mist14">文法图鉴</a></footer>','',null,stay)
 }
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
@@ -379,36 +380,71 @@ function build(x,type){
  else{let t=texts.find(v=>v[0]===x.id);opts=t.slice(2,6);stem=t[1].replace('＿',blank);why=t[6]}
  return {id:x.id,type,opts,stem,why,clue}
 }
+const translations={"朝から大雪だった。いつもは十分で着く駅まで、一時間もかかった。雪の＿、試験に遅れてしまった。": "从早上起就下着大雪。平时十分钟就能到的车站，今天竟花了一个小时才到。都怪这场雪，我考试迟到了。", "駅で財布を落とした。もう戻らないと思っていたが、拾った人が交番に届けてくれた。その人の＿、財布が戻ってきた。": "我在车站丢了钱包，本以为找不回来了，捡到的人却把它送到了派出所。多亏那个人，钱包失而复得。", "妹は三年前に東京へ引っ越した。引っ越して＿、毎週日曜日に電話をくれる。今もそれが楽しみだ。": "妹妹三年前搬去了东京。自从搬过去，她每周日都给我打电话。直到现在，我还盼着这通电话。", "昨夜はとても疲れていた。今朝、目を開けると、部屋が明るかった。電気をつけた＿寝てしまったようだ。": "昨晚我累极了。今天早上一睁眼，发现屋里亮着。看来我开着灯就睡着了。", "私は毎朝六時に起きる。朝の一時間だけは誰にも邪魔されない。私＿、一日で一番大切な時間だ。": "我每天早上六点起床。只有清晨这一小时没人打扰。对我来说，这是一整天最宝贵的时间。", "兄はあまり話さない。でも、人と話すのが嫌いな＿。慣れると、何時間でも話す。": "哥哥话不多，但并不讨厌和人聊天。熟了以后，他能一聊就是好几个小时。", "道で鍵を拾った。名前も電話番号も書いてない。これでは持ち主に連絡のし＿。": "我在路上捡到一把钥匙。上面既没写名字，也没写电话号码。这样就没法联系失主了。", "公園で転んだ弟が帰ってきた。白かった服が泥＿だ。母はすぐ洗濯を始めた。": "弟弟在公园摔了一跤，回到家时，原本白白的衣服上全是泥。妈妈马上开始洗衣服。", "空が急に暗くなった。今にも雨が降り＿。洗濯物を急いで家の中に入れた。": "天突然暗了下来，眼看就要下雨了。我赶紧把晾着的衣服收进屋。", "もうすぐ冬になる。雪が降ると山道は危ない。まだ暖かい＿、もう一度山に登りたい。": "冬天快到了。一下雪，山路就很危险。我想趁天还暖和再爬一次山。", "今、出発の準備をしています。準備ができ＿、すぐにお知らせします。もう少しお待ちください。": "我们正在做出发前的准备。一准备好就马上通知您。请再稍等一下。", "駅に着いた時には最後の電車が出た後だった。バスもタクシーもない。家まで歩く＿。": "我到车站时，末班车已经开走了。公交车和出租车都没有，只好走回家了。", "母は風邪で寝ている。いつもは母が夕飯を作るが、今日は母の＿、私が作ることにした。": "妈妈感冒了，正躺着休息。平时都是妈妈做晚饭，今天我决定替她做。", "私はまだ外を見ていない。今、母から電話があった。母の話では、駅の前は大雪だ＿。": "我还没往外看。刚才妈妈打来电话，听她说车站前正下着大雪。", "初めまして。今日からこちらで働くことになりました。山田＿。どうぞよろしくお願いします。": "初次见面。我从今天起在这里工作。我姓山田，请多关照。", "階段しかない駅は、車いすを使う人＿不便だ。": "只有楼梯的车站对坐轮椅的人来说很不方便。", "この一勝は、私たちのチーム＿大きな意味がある。": "这场胜利对我们队意义重大。", "昨日は、ほっぺたが痛くなる＿笑った。": "昨天我笑得脸颊都疼了。", "このかばんは、何も入っていないと思う＿軽い。": "这个包轻得让我以为里面什么也没装。", "隣の部屋の時計の音が聞こえる＿、辺りは静かだった。": "周围静得连隔壁房间的钟声都能听见。", "スープは口の中をやけどする＿熱かった。": "汤烫得能把嘴烫伤。", "初めて書いた日本語の手紙は、間違い＿だった。": "我第一次用日语写的信满是错误。", "公園から帰ってきた弟は、服も靴も砂＿だった。": "弟弟从公园回来，衣服和鞋上全是沙子。", "このはさみは軽くて、子どもにも使い＿。": "这把剪刀很轻，小孩子用起来也很顺手。", "この果物は傷み＿ので、冷蔵庫に入れてください。": "这种水果容易坏，请放进冰箱。", "今日は月曜日だ。あの店は月曜定休だから、休みの＿だ。": "今天是周一。那家店每周一休息，所以今天应该没开门。", "十分前に駅を出たと電話があった。駅から歩いて五分だから、もう着いている＿。": "对方打电话说十分钟前就出车站了。从车站走来只要五分钟，按理说已经到了。", "パンの香りには勝てない。店の前を通ると、つい中に入ら＿。": "我抵挡不住面包的香味。每次经过店门口，总忍不住走进去。", "何度見ても、この場面では涙を流さ＿。": "不管看多少遍，看到这一幕我总忍不住流泪。", "私のことを、姉＿よく分かってくれる人はいない。": "没人比姐姐更懂我。", "仕事の後のお風呂＿気持ちのいいものはない。": "没有什么比下班后泡个澡更舒服的了。", "秘密にしていたのに、隣のクラスの生徒＿知っていた。": "明明保密了，竟然连隔壁班的学生都知道。", "旅行に財布を忘れたうえに、パスポート＿忘れてしまった。": "出去旅行，我忘了带钱包，竟然连护照也忘了带。", "私には、試合に負けた日＿悔しい日はない。": "对我来说，没有哪天比输掉比赛那天更不甘心。", "一人暮らしを始めて、家族＿ありがたい存在はないと気づいた。": "开始独自生活后，我才发现没有谁比家人更值得感激。", "合格発表は明日だ。結果が気になって＿。": "明天公布录取结果。我满脑子都是这件事。", "朝から何も食べていないので、おなかがすいて＿。": "从早上起就什么都没吃，我饿得不得了。", "鍵がない。さっき座っていたベンチに忘れた＿。": "钥匙不见了。一定是落在刚才坐过的长椅上了。", "店の前に百人も並んでいる。ここのラーメンはおいしい＿。": "店门口竟然排了一百个人。这里的拉面一定很好吃。", "兄は料理が得意な＿、弟は卵も焼けない。": "哥哥很会做饭，弟弟却连鸡蛋都不会煎。", "駅の東口は店が多い＿、西口には店が一軒もない。": "车站东口店铺很多，西口却一家店也没有。", "少し休めば治ると思ったのに、頭痛は治る＿、ひどくなった。": "本以为稍微休息一下就会好，谁知头痛非但没好，反而更严重了。", "漢字＿、ひらがなさえ読めなかった。": "别说汉字了，我当时连平假名都读不出来。", "去年の夏＿、今年の夏は雨の日がずっと少ない。": "和去年夏天相比，今年夏天下雨的日子少多了。", "以前＿、駅までの道がずいぶん明るくなった。": "和以前相比，去车站的路亮堂多了。", "この坂は＿にとっては急すぎる。": "这段坡对小孩子来说太陡了。", "足が＿くらい歩いた。": "我走得脚都疼了。", "教室は＿ほど静かだった。": "教室里安静得出奇。", "転んで、ひざが＿だらけになった。": "我摔了一跤，膝盖上全是伤。", "この薬は小さくて＿やすい。": "这药很小，容易吞服。", "予約は十人だ。席は十人分＿はずだ。": "预约的是十个人，应该有十个人的座位。", "迷子を見ると、声を＿ずにはいられない。": "一看到迷路的孩子，我就忍不住上前搭话。", "私には、＿くらい楽しいことはない。": "对我来说，没有什么比唱歌更开心的了。", "音楽が隣の部屋＿まで聞こえてきた。": "音乐声甚至传到了隔壁房间。", "私には、＿ほど大事なものはない。": "对我来说，没什么比家人更重要。", "試合の前はいつも＿しかたがない。": "每次比赛前我都紧张得不得了。", "こんなに軽いなら、持ち運びに＿に違いない。": "既然这么轻，带着走一定很方便。", "父は＿のに対して、母は医者だ。": "爸爸是老师，妈妈则是医生。", "この店は＿どころか、近所で一番高い。": "这家店非但不便宜，还是附近最贵的。", "電車で＿のに比べて、バスで行くと時間がかかる。": "和坐电车去相比，坐公交车去更费时间。", "山頂は、息が白くなる＿寒かった。": "山顶冷得连呼出的气都变成了白雾。", "昨日は、家に帰ってすぐ寝てしまう＿疲れていた。": "昨天我累得一到家就睡着了。", "子どもが遊んだ後の床は、紙くず＿だった。": "孩子玩过之后，地板上全是碎纸。", "この地図は字が大きくて、遠くからでも＿やすい。": "这张地图上的字很大，离得远也容易看清。", "カレンダーでは、明日は休み＿はずだ。": "照日历来看，明天应该休息。", "子どもが一人で旅行に行くと聞くと、心配＿ずにはいられない。": "一听说孩子要独自去旅行，我就忍不住担心。", "私にとって、祖母の料理くらいおいしいもの＿。": "对我来说，什么都比不上奶奶做的饭好吃。", "ふだん泣かない父＿、映画を見て泣いた。": "连平时不哭的爸爸都看电影看哭了。", "私にとって、親友＿頼りになる人はいない。": "对我来说，没人比挚友更可靠。", "明日の発表が心配＿しかたがない。": "我对明天的汇报担心得不得了。", "この声は隣の部屋の人＿に違いない。": "这声音一定是隔壁那个人的。", "姉は朝型な＿、妹は夜型だ。": "姐姐习惯早起，妹妹却是个夜猫子。", "薬を飲んだのに、熱は下がる＿、さらに上がった。": "明明吃了药，非但没退烧，体温反而更高了。", "十年前＿、この町はずいぶん便利になった。": "和十年前相比，这座小城方便多了。", "久しぶりに友達に会えて、泣きたい＿うれしかった。": "见到久别的朋友，我高兴得想哭。", "古い箱を開けたら、中の本はほこり＿だった。": "打开旧箱子一看，里面的书上全是灰。", "悲しい映画を見ると、泣か＿。": "一看悲伤的电影，我就忍不住哭。", "私にとって、家族と過ごす時間ほど大切なもの＿。": "对我来说，没有什么比和家人一起度过的时光更宝贵。", "昼間はにぎやかな＿、夜は人通りがほとんどない。": "白天很热闹，夜里却几乎没人经过。", "今日は忙しくて、休む＿、座る時間さえなかった。": "今天忙得别说休息了，就连坐一下的时间都没有。"}
+function feedbackText(q,x){
+ let cn=x.t,reason=q.type===0?x.m:q.type===1?x.c:q.why
+ if(q.custom||q.type===3){
+   const key=q.stem.replace('<b>（　）</b>','＿')
+   cn=translations[key]||q.why.split('　')[0]
+   reason=q.why.startsWith(cn)?q.why.slice(cn.length).trim():q.why
+ }
+ return '<p class="translation">'+cn+'</p><p lang="ja">'+(q.type>=3||q.custom?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+(reason||x.m)+'</p>'
+}
 let deck,label,pos,miss,locked
+const resting=id=>state.memory[id]?.familiar&&state.memory[id].due>Date.now()
+function toggleMastery14(){
+ if(!locked)return
+ const q=deck[pos],old=state.memory[q.id]
+ if(!q.familiar)q.before=old
+ q.familiar=!q.familiar
+ if(q.familiar)state.memory[q.id]={type:q.type,level:3,due:Math.max(Date.now()+gaps[3],old?.due||0),familiar:true}
+ else if(q.before)state.memory[q.id]=q.before
+ else delete state.memory[q.id]
+ save()
+ document.getElementById('familiar').textContent=q.familiar?'已会 · 至少 7 天后复习 · 撤销':'我已经会了'
+}
+
 function start(list,t,l){launch(mix(list).map((x,i)=>build(x,t<0?i%3:t)),l)}
 function randomSet(){
- let a=mix(texts).slice(0,3).map(v=>build(D[v[0]-1],3))
- let b=mix(D.filter(x=>!a.some(q=>q.id===x.id))).slice(0,7).map((x,i)=>build(x,[1,2,0][i%3]))
+ if(D.every(x=>resting(x.id)))return launch(mix(D).slice(0,10).map(x=>build(x,1)),'乱修 · 全册')
+ let a=mix(texts.filter(v=>!resting(v[0]))).slice(0,3).map(v=>build(D[v[0]-1],3))
+ let b=mix(D.filter(x=>!resting(x.id)&&!a.some(q=>q.id===x.id))).slice(0,10-a.length).map((x,i)=>build(x,[1,2,0][i%3]))
  launch(mix(a.concat(b)),'乱修 · 全册')
 }
-function launch(a,l){deck=a;label=l;pos=0;miss=[];question()}
+let forceReview
+function launch(a,l,all=false){
+ const list=all||l.startsWith('花火')?a:a.filter(q=>!resting(q.id))
+ if(!list.length)return draw('<h1>这轮没有待练题目</h1><p>已会的文法会至少间隔七天再出现。</p>'+(a.length?primary('仍然练习全部','forceReview()'):'')+B('回到目录','directory()')),forceReview=()=>launch(a,l,true)
+ deck=list;label=l;pos=0;miss=[];question()}
 function question(){
+ while(deck[pos]?.again&&resting(deck[pos].id))pos++
  if(pos>=deck.length)return summary()
  locked=false;helped=false;const q=deck[pos]
- draw('<div class="row quizHead"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>')
+ draw('<div class="row quizHead"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+B('我已经会了','skipKnown()')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>')
+}
+function skipKnown(){
+ if(locked)return
+ deck[pos].skipped=true
+ answer(0)
 }
 function answer(n){
  if(locked)return;locked=true
  const q=deck[pos],x=D[q.id-1]
- const difficult=n!==0||helped
+ const difficult=!q.skipped&&(n!==0||helped)
  if(difficult){
    if(!q.again)miss.push(q)
    state.errors[x.id]=q.type
    if(!q.again)deck.splice(Math.min(pos+3,deck.length),0,{...changeType(x.id,q.type),again:true})
- }else if(!q.again)delete state.errors[x.id]
- if(!q.again||difficult)plan(x.id,q.type,!difficult)
- if(!n){state.lion=true;celebrate()}
+ }else if(!q.again&&!q.skipped)delete state.errors[x.id]
+ if(!q.skipped&&(!q.again||difficult))plan(x.id,q.type,!difficult)
+ if(!n&&!q.skipped){state.lion=true;celebrate()}
  document.getElementById('tools').innerHTML=''
  document.getElementById('cue').textContent=''
  save()
  app.querySelectorAll('[data-n]').forEach(b=>{b.disabled=true;if(+b.dataset.n===0)b.className='yes';else if(+b.dataset.n===n)b.className='no'})
  const el=document.getElementById('feedback')
- el.innerHTML=spirit(!n,helped)+'<div class="block"><b>'+(n===-1?'先记住这一句':n?'正确答案　'+q.opts[0]:x.name)+(difficult&&!q.again?'　·　稍后换题再练':'')+'</b><p lang="ja">'+(q.type>=3||q.custom?q.stem.replace('<b>（　）</b>','<mark>'+q.opts[0]+'</mark>'):example(x))+'</p><p>'+q.why+'</p>'+(q.type===0?'<p>'+x.m+'</p>':'')+'</div>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
+ el.innerHTML=(q.skipped?'':spirit(!n,helped))+'<div class="block"><b>'+(n===-1?'先记住这一句':n?'正确答案　'+q.opts[0]:x.name)+(difficult&&!q.again?'　·　稍后换题再练':'')+'</b>'+feedbackText(q,x)+'</div><button id="familiar" onclick="toggleMastery14()">我已经会了</button>'+primary(pos+1===deck.length?'查看结果':'下一题　›','pos++;question()')
+ if(q.skipped)toggleMastery14()
  el.scrollIntoView({block:'nearest'})
 }
 function errors(){
@@ -423,7 +459,7 @@ function repeatDeck(){
 function replayMiss(){launch(mix(miss.map(refresh7)),"错题复习")}
 function summary(){
  miss=miss.filter(q=>!q.again)
- draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):'<p>这一轮全部答对了。</p>')+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B((label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
+ draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again&&!q.skipped).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again&&!q.skipped).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):(deck.some(q=>q.skipped)?'<p>跳过的题目不计入正确率。</p>':'<p>这一轮全部答对了。</p>'))+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B((label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
 }
 const stops=[
  ['烟花有多美？','程度与最高评价',[34,35,40,42]],
