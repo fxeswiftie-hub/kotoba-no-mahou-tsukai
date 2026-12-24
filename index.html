@@ -59,7 +59,7 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 .wordTile .wordPic{width:100%}.wordTile small{display:block;font-size:13px;letter-spacing:normal;line-height:1.55}
 .wordNote{text-align:left;line-height:1.75;font-size:16px;padding:12px;background:#eee7fa;border-radius:12px}
 </style>
-<link rel="stylesheet" href="lilac.css?v=mist14">
+<link rel="stylesheet" href="lilac.css?v=iris15">
 <style>dialog#reader{margin:auto;padding:0;border:none;outline:none;text-align:left;width:min(100vw,640px);height:100dvh;max-width:none;max-height:100dvh;border-radius:0;background:linear-gradient(155deg,#f4edff 0%,#fffcff 34%,#fffaff 86%,#f6efff);color:#463458;overscroll-behavior:contain;box-shadow:0 16px 75px #42226322}
 #reader::backdrop{background:#efe8fcf7}
 #reader button{display:inline-flex;justify-content:center;align-items:center;width:auto;margin:0;padding:0;background:none;box-shadow:none;border:none;border-radius:12px;font-size:16px;color:#715197;min-height:42px;min-width:40px}
@@ -99,6 +99,10 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 #reader #readMsg{text-align:center;font-size:13px;color:#815273}
 @media(min-width:680px) and (min-height:760px){dialog#reader{height:min(94dvh,940px);border-radius:30px}}
 @media(max-height:660px){#reader .leafText{padding-top:10px}#reader .wordPic{width:min(100%,26dvh)}#reader footer{padding:12px 0}#reader .guide{margin:6px 0}#reader .readerTop{padding-block:4px}}
+.shelf15{text-align:left}.book15,.foil15{background:var(--blossom),linear-gradient(135deg,#ebe1ff,#fffafa);border:1px solid #dec9f4;border-radius:22px;padding:18px}.shelf15 h4{margin:22px 0 4px}.half15,.filters15{display:flex;gap:8px}.filters15 select{max-width:38%;padding:8px;font:inherit;color:inherit;background:white;border:1px solid #ddcfef;border-radius:14px;margin:10px 0}.filters15 input{min-width:0;font-size:15px}#list15{height:36dvh;overflow:auto;overscroll-behavior:contain}#panel #page .row15{display:flex;align-items:center;justify-content:space-between;background:transparent;border:none;border-bottom:1px solid #dfd3ee;border-radius:0;margin:0;padding:12px 6px;box-shadow:none}
+#reader .net15{margin-top:12px}#reader .twig{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;width:100%;background:#f5effb;margin:6px 0;text-align:left;gap:6px;border-radius:12px;flex-wrap:wrap}#reader button.twig b:after{content:' ›'}#reader .twig small,.net15 small{color:#78648a;font-size:14px;letter-spacing:0}.net15 summary{padding:12px 4px;cursor:pointer;color:#65448c}.net15 strong{font-size:21px}.vine{border-left:2px solid #ddc8f3;padding-left:16px;margin-left:9px}#reader .context15{padding:25px 6%;background:var(--blossom),linear-gradient(100deg,#f4edff,#fff);border-radius:20px;min-height:140px;display:flex;align-items:center;flex-wrap:wrap}
+#reader .context15 .jpLine{width:100%;font-size:21px}#reader .tip{font-size:16px}#reader .tabs{gap:20px}#reader #branch15{scroll-margin-top:12px}
+.archive15{max-width:350px;margin:16px auto}.foil15{background:var(--blossom),radial-gradient(ellipse at 40% 40%,#fffdfa 12%,#ffefdb 47%,#edddfb);outline:1px solid #d2a87299;outline-offset:-8px;padding:22px 12px;color:#6c466d;box-shadow:0 8px 20px #64468414}.foil15 h2{margin:4px}.foil15 p{font-size:14px;margin:7px 0}.halo15,.spell15{width:min(178px,42vw,23vh);aspect-ratio:1;border-radius:50%;border:1px solid #e6bf82;box-shadow:0 0 0 7px #fff9,0 0 0 8px #ebc796;background:radial-gradient(circle,#fff,#fff6e5);display:grid;place-items:center;margin:20px auto;position:relative}.halo15:before,.spell15:before{content:'✦';position:absolute;left:-13px;color:#cf974e;font-size:30px}.halo15:after,.spell15:after{content:'✧';position:absolute;right:-14px;color:#cf974e;font-size:30px}.halo15 .cub{width:97%;height:97%;mix-blend-mode:multiply}.spell15{font:64px serif;background:radial-gradient(circle,#fff,#f2e2ff);color:#8957ad}.slots15{display:flex;gap:10px;margin-top:15px}.slots15 div{flex:1;border-radius:12px;background:linear-gradient(135deg,#f4edff,#fff);border:1px dashed #d3bdea;color:#af91ce;padding:6px}.slots15 small{display:block;font-size:11px}
 </style><dialog id="reader" aria-label="N3 单词学习"></dialog><main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
 <section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
@@ -117,13 +121,12 @@ const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ
 {jp:"静か",kana:"しずか",romaji:"shizuka",cn:"安静；宁静",emoji:"🌙",ex:"ここは静かな町です。",tr:"这里是一座宁静的小镇。"},
 {jp:"見つける",kana:"みつける",romaji:"mitsukeru",cn:"找到；发现",emoji:"🔍",ex:"森で小さな花を見つけました。",tr:"我在森林里发现了一朵小花。"}
 ]
-const n3Groups=['雨后的小路','上学的早晨','做个决定','寄一份礼物']
 const n3Base=words.length
 const n3Cards=[
  ['濡れる','ぬれる','淋湿、沾湿','雨に濡れる','雨が降り始めて、服が濡れた。','下起了雨，衣服湿了。','说东西自己湿了，用「服が濡れる」。弄湿衣服则用「服を濡らす」。',77],
  ['乾く','かわく','变干','洗濯物が乾く','風が強いので、洗濯物が乾きやすい。','风很大，洗好的衣服容易干。','衣服干了用「乾く」。用吹风机把头发吹干用「髪を乾かす」。',37],
  ['転ぶ','ころぶ','摔倒','道で転ぶ','雨のせいで、道が滑りやすくなり、転んだ。','因为下雨，路面变滑，我摔倒了。','「滑る」只说脚下打滑，「転ぶ」说明人已经摔倒了。',1],
- ['迷う','まよう','迷路、拿不定主意','道に迷う','道に迷わないように、地図を持っていこう。','带上地图吧，免得迷路。','地点用「道に迷う」。犹豫选哪个，可以说「どちらにするか迷う」。',71],
+ ['迷う','まよう','迷路、拿不定主意','道に迷う','道に迷わないように、地図を持っていこう。','带上地图吧，免得迷路。','迷路用「道に迷う」。犹豫选哪个，可以说「どちらにするか迷う」。',71],
  ['間に合う','まにあう','赶得上、来得及','電車に間に合う','走ったおかげで、電車に間に合った。','多亏跑了几步，赶上了电车。','用「に」指出赶上的车、约定时间或截止日期。',2],
  ['遅刻する','ちこくする','迟到','授業に遅刻する','明日は授業に遅刻しないように。','明天上课别迟到。','用于人没有按时到场。电车晚点说「電車が遅れる」。',82],
  ['比べる','くらべる','比较','二つの物を比べる','二つのりんごを比べると、右のほうが大きい。','两个苹果比起来，右边的更大。','把两样东西放在一起比，用「AとBを比べる」。以B为标准，用「Bに比べて」。',47],
@@ -135,7 +138,7 @@ const n3Cards=[
 ]
 n3Cards.forEach(([jp,kana,cn,coll,ex,tr,note,link])=>words.push({jp,kana,cn,coll,ex,tr,note,link}))
 function n3Ids(group=-1){return n3Cards.map((_,i)=>i+n3Base).filter(i=>group<0||Math.floor((i-n3Base)/3)===group)}
-function n3Art(i){const j=i-n3Base;return '<div class="wordPic" aria-hidden="true" style="background-position:'+50*(j%3)+'% '+100*Math.floor(j/3)/3+'%"></div>'}
+function n3Art(i){if(i>=n3Base+12)return "";const j=i-n3Base;return '<div class="wordPic" aria-hidden="true" style="background-position:'+50*(j%3)+'% '+100*Math.floor(j/3)/3+'%"></div>'}
 const reader=$('reader')
 const extras=[
  ['自动词・一段','濡れた','雨で靴まで濡れた。','雨把鞋子都淋湿了。','濡れた','濡れた服','湿衣服'],
@@ -151,11 +154,386 @@ const extras=[
  ['他动词・五段','受け取った','受付で鍵を受け取ってください。','请在前台领取钥匙。','受け取って','手紙を受け取る','收到信'],
  ['他动词・五段','書き直した','作文の最後をもう一度書き直した。','我把作文的结尾又重写了一遍。','書き直した','原稿を書き直す','修改稿件']
 ]
+const coll15=['休息一下', '夏季假期', '过休息日', '停课', '预订座位', '制订计划', '天气预报', '预测成真', '确认时间', '调查原因', '联系家人', '等待回复', '托人捎话', '表达心意', '时间方便', '身体状况', '心情好', '状态好', '气温下降', '潮气重', '走一整天', '半夜起床', '松一口气', '不安的心情', '感兴趣', '钦佩付出的努力', '被景色打动', '发表感想', '感谢配合', '道谢', '提出意见', '赞同提案', '明白意思', '留意发音', '注意脚下', '准备饭菜', '必需品', '不需要的东西', '使用工具', '使用设施', '办完事情', '报名表', '报考大学', '通过考试', '实验成功', '做菜失败', '发挥实力', '成绩提高', '进行实验', '执行计划', '阅读讲解', '解决问题', '选择正确答案', '正确的方法', '留下记录', '拍照留念', '报纸报道', '写日记', '公布结果', '代表班级', '书的封面', '水面', '在车站前集合', '到达会场', '下午六点开放入场', '等待开门营业', '参加会议', '缴纳会费', '出席典礼', '缺课', '坐电车上班', '骑自行车上学', '定期去医院', '过桥', '请人做口译', '翻译小说', '去公司上班', '去国外出差', '出口产品', '进口原料', '收入增加', '减少开支', '游客增加', '增加班次', '人口减少', '减少垃圾', '使用人数增加', '销售额下降', '变色', '改变计划', '日程定下来', '决定日程', '持续下雨', '坚持练习', '表修好了', '改正错误', '换个说法', '重新打电话', '取出钱包', '取消预约', '一不留神忘了', '出神地望着', '忘得一干二净', '牢牢记住', '错失机会', '把握时机', '安排日程', '旅行方案'];const pairData=`辨析 休憩是中途歇一会儿，休暇是从工作中请假或休假。
+休憩 きゅうけい 动名 休息 休憩を取る 一時間ごとに休憩を取ります。 每隔一小时休息一次。
+休暇 きゅうか 名 假期 夏の休暇 休暇を取って海に行った。 我休了假去海边玩了。
+辨析 休日指不用上班或上课的日子，休講只说某节课停上。
+休日 きゅうじつ 名 休息日 休日を過ごす 休日は庭で本を読む。 休息日我在院子里看书。
+休講 きゅうこう 名 停课 休講になる 午後の授業は休講になった。 下午的课取消了。
+关联 予約要预先留出名额，予定只表示有安排。
+予約 よやく 动名 预约 席を予約する この店は予約が必要です。 这家店需要预约。
+予定 よてい 名 预定、安排 予定を立てる 明日は何か予定がありますか。 明天有什么安排吗？
+辨析 予報常用于气象等公开预报，予想也可以是个人的猜测。
+予報 よほう 名 预报 天気予報 予報では午後から雪だ。 据预报下午开始下雪。
+予想 よそう 动名 预料、预测 予想が当たる 結果は予想と違った。 结果跟预想不同。
+辨析 確認是查明是否无误，調査是搜集资料弄清情况。
+確認 かくにん 动名 确认 時間を確認する 出発前にもう一度確認しよう。 出发前再确认一下吧。
+調査 ちょうさ 动名 调查 原因を調査する 事故の原因を調査している。 正在调查事故原因。
+关联 連絡是取得联系，返事是回应对方。
+連絡 れんらく 动名 联系、通知 家族に連絡する 着いたら連絡してね。 到了联系我哦。
+返事 へんじ 动名 回复、应答 返事を待つ 手紙の返事が来ない。 信一直没等到回复。
+关联 伝言是托人转达的话，伝える是把信息告诉别人的动作。
+伝言 でんごん 名 口信 伝言を頼む 母から伝言があります。 妈妈让我捎句话。
+伝える つたえる 他一 传达 気持ちを伝える この喜びを家族に伝える。 把这份喜悦告诉家人。
+辨析 都合常问时间是否方便，具合常说身体或机器状态。
+都合 つごう 名 方便与否、情况 都合がいい 金曜日は都合が悪いです。 周五我不方便。
+具合 ぐあい 名 状况 体の具合 エアコンの具合がおかしい。 空调好像有点不对劲。
+辨析 気分说当下的心情或身体感受，調子侧重运转或发挥的状态。
+気分 きぶん 名 心情、身体感受 気分がいい 船の中で気分が悪くなった。 在船上我开始觉得不舒服。
+調子 ちょうし 名 状态、势头 調子がいい 今日は声の調子がいい。 今天嗓子状态很好。
+关联 気温是空气的温度，湿気是空气中的水汽。湿度的数值用湿度。
+気温 きおん 名 气温 気温が下がる 昼と夜で気温が十度も違う。 昼夜气温竟然相差十度。
+湿気 しっけ 名 潮气 湿気が多い この部屋は湿気が多い。 这个房间很潮。
+辨析 一日中说整天，夜中说深夜。注意「中」的读音不同。
+一日中 いちにちじゅう 混副 一整天 一日中歩く 昨日は一日中雨だった。 昨天下了一整天雨。
+夜中 よなか 和名 半夜 夜中に起きる 夜中に猫の声で目が覚めた。 半夜我被猫叫声吵醒了。
+反义 安心是悬着的心放下了，不安是对尚未发生的事没底。
+安心 あんしん 动名 放心、安心 ほっと安心する 無事だと聞いて安心した。 听说人没事，我就放心了。
+不安 ふあん 形动 不安、担心 不安な気持ち 一人で行くのは少し不安だ。 一个人去有点不安。
+辨析 関心是对某事有兴趣，感心是觉得别人做得好。两词同音。
+関心 かんしん 名 关注、兴趣 関心を持つ 弟は宇宙に関心がある。 弟弟对宇宙感兴趣。
+感心 かんしん 动名 钦佩、佩服 努力に感心する 彼の集中力には感心した。 他的专注力让我佩服。
+辨析 感動是心被打动，感想是看完或体验后的想法。
+感動 かんどう 动名 感动 景色に感動する 最後の場面に感動した。 最后一幕让我很感动。
+感想 かんそう 名 感想 感想を述べる 映画の感想を聞かせて。 说说你看完电影的感想吧。
+关联 感謝是感激的心情，お礼还可以指表示感谢的言辞或礼物。
+感謝 かんしゃ 动名 感谢 協力に感謝する 支えてくれた皆さんに感謝しています。 感谢一直支持我的大家。
+お礼 おれい 混名 道谢、谢礼 お礼を言う 昨日のお礼に花を贈った。 为了感谢昨天的帮助，我送了花。
+辨析 意見是自己的看法，同意是认同对方的看法，用「に」引出赞同的内容。
+意見 いけん 名 意见、看法 意見を出す 二人の意見は違う。 两人的意见不同。
+同意 どうい 动名 同意、赞成 提案に同意する その意見には同意できない。 那个意见我无法赞同。
+辨析 意味问表达的内容，意識说心里注意到什么，也可指神志。
+意味 いみ 名 含义 意味が分かる この印はどんな意味ですか。 这个标记是什么意思？
+意識 いしき 动名 意识、留意 発音を意識する 読むときはリズムを意識しよう。 朗读时要注意节奏。
+关联 注意常用「に」指出要留心的事，用意用「を」指出备好的东西。
+注意 ちゅうい 动名 注意、提醒 足元に注意する 車に注意して渡ってね。 过马路时注意车哦。
+用意 ようい 动名 准备 食事を用意する 人数分の椅子を用意した。 按人数备好了椅子。
+反义 必要表示少不了，不要表示用不着。日语的「不要」不表示命令别人别做某事。
+必要 ひつよう 形动 必要、需要 必要な物 入場には予約が必要です。 入场需要预约。
+不要 ふよう 形动 不需要、多余 不要な物 この講座は予約不要です。 这门课无需预约。
+近义 使用侧重操作或使用物品，利用侧重借助资源、设施或机会。
+使用 しよう 动名 使用 道具を使用する 館内では携帯電話の使用をお控えください。 馆内请尽量不要使用手机。
+利用 りよう 动名 利用、使用 施設を利用する 昼休みを利用して銀行へ行った。 我利用午休时间去了银行。
+辨析 用事指要办的事，用紙指用于填写或书写的纸。注意末尾清浊音。
+用事 ようじ 名 要办的事 用事を済ませる 午後は用事があるんです。 下午我有事。
+用紙 ようし 名 表格、专用纸 申込用紙 この用紙に名前を書いてください。 请在这张表上写名字。
+关联 受験是参加考试，合格是达到要求。考试名称后分别常接「を」「に」。
+受験 じゅけん 动名 应试 大学を受験する 来年は妹が受験する。 明年妹妹要参加升学考试。
+合格 ごうかく 动名 合格、通过 試験に合格する 三回目でやっと合格した。 第三次终于考过了。
+反义 成功和失敗前面常用「に」标明在哪件事上成功或失败。
+成功 せいこう 动名 成功 実験に成功する 初めて手術に成功した。 手术第一次取得成功。
+失敗 しっぱい 动名 失败、失误 料理に失敗する 失敗してもやり直せばいい。 就算失败了，重新来就好。
+辨析 実力指本身的能力，成績指表现出来的成绩。
+実力 じつりょく 名 实际水平 実力を出す 本番では実力を出せなかった。 正式上场时没发挥出实力。
+成績 せいせき 名 成绩 成績が上がる 数学の成績が上がった。 数学成绩提高了。
+辨析 実験用来验证想法，実行是把计划付诸行动。
+実験 じっけん 动名 实验 実験を行う 理科の時間に実験をした。 理科课上做了实验。
+実行 じっこう 动名 实行 計画を実行する 明日から計画を実行に移す。 从明天起把计划付诸行动。
+辨析 解説是把内容讲明白，解決是把问题处理好。
+解説 かいせつ 动名 讲解 解説を読む 答えよりも解説が役に立った。 讲解比答案更有帮助。
+解決 かいけつ 动名 解决 問題を解決する 話し合いで問題が解決した。 问题通过协商解决了。
+辨析 正解是正确答案，正しい可以修饰答案、方法或行为。
+正解 せいかい 名 正确答案 正解を選ぶ 正解は一つだけです。 正确答案只有一个。
+正しい ただしい 形 正确的 正しい方法 正しい住所を教えてください。 请告诉我正确的地址。
+辨析 記録着眼于留下数据或事实，記念着眼于留住特别的意义。
+記録 きろく 动名 记录 記録を残す 毎朝の気温を記録している。 我每天早上都记录气温。
+記念 きねん 名 纪念 記念に撮る 卒業の記念に木を植えた。 为纪念毕业，我们种了一棵树。
+辨析 記事是供人阅读的报道或文章，日記是个人逐日记录的内容。
+記事 きじ 名 报道、文章 新聞記事 この記事は父が書いた。 这篇报道是爸爸写的。
+日記 にっき 名 日记 日記をつける 毎晩、日本語で日記を書く。 每晚我都用日语写日记。
+关联 発表是把内容公开说出来，代表是替一个群体出面。
+発表 はっぴょう 动名 发表、公布 結果を発表する 合格者の発表は明日です。 明天公布合格者名单。
+代表 だいひょう 动名 代表 クラスを代表する 代表として意見を述べた。 我作为代表发表了意见。
+辨析 表紙是书的封面，表面泛指物体外层。这里的「表」都读ひょう。
+表紙 ひょうし 名 封面 本の表紙 表紙の絵にひかれて本を買った。 我被封面画吸引，买了这本书。
+表面 ひょうめん 名 表面 水の表面 湖の表面が凍った。 湖面结冰了。
+关联 集合强调人集中到一起，会場指举办活动的地点。
+集合 しゅうごう 动名 集合 駅前に集合する 集合は朝八時です。 早上八点集合。
+会場 かいじょう 名 会场 会場に着く 会場は駅のすぐ隣だ。 会场就在车站旁边。
+辨析 開場是开始让观众入场，会場是场所，開演才是演出开始。
+開場 かいじょう 动名 开放入场 午後六時に開場する 開場は開演の三十分前です。 演出开始前三十分钟开放入场。
+開店 かいてん 动名 开店、开始营业 開店を待つ 開店前から人が並んでいた。 还没开门就有人在排队了。
+关联 会議是会议本身，会費是会员或参加活动的人缴纳的钱。
+会議 かいぎ 名 会议 会議に出る 会議は一時間で終わった。 会议开了一个小时就结束了。
+会費 かいひ 名 会费、活动费 会費を払う 今月の会費は千円です。 这个月的会费是一千日元。
+反义 出席和欠席都能表达出勤情况。常说「会議に出席する」「会議を欠席する」。
+出席 しゅっせき 动名 出席 式に出席する 両親も卒業式に出席した。 父母也出席了毕业典礼。
+欠席 けっせき 动名 缺席 授業を欠席する 熱が出て授業を欠席した。 我发烧了，没去上课。
+辨析 通勤指上下班的往返，通学指上下学的往返。
+通勤 つうきん 动名 通勤 電車で通勤する 通勤に一時間かかる。 上下班单程要一个小时。
+通学 つうがく 动名 上下学 自転車で通学する 妹は毎日歩いて通学している。 妹妹每天走路上学。
+辨析 通う表示反复去同一地点，通る表示经过某处。
+通う かよう 自五 定期往返 病院に通う 週に二回、教室に通う。 我每周去上两次课。
+通る とおる 自五 经过、通过 橋を通る 学校へ行くとき、この道を通る。 我上学时经过这条路。
+辨析 通訳重在现场口头转换语言，翻訳常指书面翻译。
+通訳 つうやく 动名 口译 通訳を頼む 会議で中国語の通訳をした。 我在会议上做了中文口译。
+翻訳 ほんやく 动名 笔译、翻译 小説を翻訳する この本は十か国語に翻訳された。 这本书被译成了十种语言。
+辨析 出勤指去上班，出張指因工作去外地。
+出勤 しゅっきん 动名 到岗、上班 会社に出勤する 明日は七時に出勤する。 我明天七点上班。
+出張 しゅっちょう 动名 出差 海外に出張する 来週は出張で大阪へ行く。 我下周去大阪出差。
+反义 从本国往外卖用輸出，从国外买进用輸入。
+輸出 ゆしゅつ 动名 出口 製品を輸出する この国は果物を輸出している。 这个国家出口水果。
+輸入 ゆにゅう 动名 进口 原料を輸入する 海外から小麦を輸入している。 从国外进口小麦。
+关联 収入是进账的钱，支出是花出去的钱。两者都可以用「が増える」。
+収入 しゅうにゅう 名 收入 収入が増える 今月は収入が少ない。 这个月收入少。
+支出 ししゅつ 名 支出 支出を減らす 引っ越してから支出が増えた。 搬家后支出增加了。
+自他 数量自己发生变化用「が増える」，主动增加某物用「を増やす」。
+増える ふえる 自一 增加 観光客が増える 春になると観光客が増える。 一到春天游客就会增加。
+増やす ふやす 他五 增加、使增多 本数を増やす 来月からバスの本数を増やす。 从下月起增加公交班次。
+自他 数量变少用「が減る」，主动削减用「を減らす」。
+減る へる 自五 减少 人口が減る この町では毎年人口が減る。 这个镇的人口每年都在减少。
+減らす へらす 他五 减少、削减 ごみを減らす まずは無駄な出費を減らす。 先减少不必要的开支。
+反义 増加和減少常用于报道、图表。日常口语中也常用増える和減る。
+増加 ぞうか 动名 增加 利用者が増加する 利用者は去年より二割増加した。 使用人数同比增长了两成。
+減少 げんしょう 动名 减少 売り上げが減少する 雨の日は客の数が減少する。 下雨天顾客人数减少。
+自他 情况变了用「が変わる」，人为改变用「を変える」。
+変わる かわる 自五 发生变化 色が変わる 秋になると葉の色が変わる。 一到秋天树叶就变色。
+変える かえる 他一 改变 予定を変える 雨なら場所を変える。 如果下雨就换地点。
+自他 决定已经有了结果用「が決まる」，谁作出决定用「を決める」。
+決まる きまる 自五 定下来 日程が決まる 明日には日程が決まる。 明天日程就能定下来。
+決める きめる 他一 决定 日程を決める みんなで旅行の日を決める。 大家一起定旅行日期。
+自他 事情持续用「が続く」，主动坚持做某事用「を続ける」。
+続く つづく 自五 持续 雨が続く 今週は寒い日が続く。 这周会持续寒冷。
+続ける つづける 他一 坚持、继续 練習を続ける 毎日五分でも練習を続ける。 哪怕每天只有五分钟也坚持练习。
+自他 坏掉的东西恢复正常用「が直る」，人动手修正用「を直す」。治病另写「治」。
+直る なおる 自五 修好、恢复正常 時計が直る この時計はすぐに直るよ。 这块表很快就能修好。
+直す なおす 他五 修理、改正 間違いを直す 赤いペンで間違いを直す。 用红笔改错。
+辨析 言い直す是改口重说，かけ直す在电话场景中是重新拨打。
+言い直す いいなおす 他五 重新说 別の言葉で言い直す もっと簡単な言葉で言い直すね。 我换更简单的话再说一遍吧。
+かけ直す かけなおす 他五 重新拨打 電話をかけ直す 電波が悪いから、後でかけ直すね。 信号不好，我一会儿再打给你。
+辨析 取り出す是从里面拿出来，取り消す是撤回已经做出的安排。
+取り出す とりだす 他五 取出 財布を取り出す かばんから鍵を取り出す。 从包里掏出钥匙。
+取り消す とりけす 他五 取消、撤销 予約を取り消す 旅行に行けなくなり、予約を取り消した。 旅行去不成了，我取消了预约。
+辨析 うっかり强调一时疏忽，ぼんやり可以形容发呆或轮廓模糊。
+うっかり うっかり 和副 一不留神 うっかり忘れる うっかり電車に傘を忘れた。 一不留神把伞落在电车上了。
+ぼんやり ぼんやり 和副 发呆、模糊 ぼんやり眺める 窓の外をぼんやり見ていた。 我望着窗外发呆。
+辨析 すっかり说变化很彻底，うっかり强调无意；しっかり则强调扎实、稳妥。
+すっかり すっかり 和副 完全、彻底 すっかり忘れる 雨はすっかりやんだ。 雨彻底停了。
+しっかり しっかり 和副 牢牢地、好好地 しっかり覚える 手すりをしっかり握ってね。 要牢牢抓住扶手哦。
+辨析 チャンス是时机，タイミング强调选择行动的具体时间点。
+チャンス ちゃんす 外名 机会 チャンスを逃す 今が最後のチャンスだ。 现在是最后的机会。
+タイミング たいみんぐ 外名 时机、时间点 タイミングを計る 話しかけるタイミングが難しい。 很难把握什么时候开口搭话。
+关联 スケジュール关注具体日程，プラン侧重打算采用的方案。
+スケジュール すけじゅーる 外名 日程 スケジュールを組む 来週のスケジュールを確認しよう。 确认一下下周的日程吧。
+プラン ぷらん 外名 方案、计划 旅行のプラン 二つのプランから選べます。 可以从两个方案中选择。
+`,kanData=`濡 ぬ 濡らす ぬらす 弄湿
+乾 かわ 乾燥 かんそう 干燥
+転 ころ 自転車 じてんしゃ 自行车
+迷 まよ 迷子 まいご 迷路的孩子
+間 ま 時間 じかん 时间
+遅 ち 遅れる おくれる 迟到、延迟
+刻 こく 時刻 じこく 时刻
+比 くら 比較 ひかく 比较
+選 えら 選手 せんしゅ 选手
+相 そう 相手 あいて 对方
+談 だん 冗談 じょうだん 玩笑
+届 とど 届く とどく 送达
+書 か 図書館 としょかん 图书馆
+一 いち 一つ ひとつ 一个
+不 ふ 不便 ふべん 不方便
+中 じゅう 中心 ちゅうしん 中心
+予 よ 予習 よしゅう 预习
+事 じ 仕事 しごと 工作
+代 だい 代わり かわり 替代
+休 きゅう 休む やすむ 休息
+会 かい 会う あう 见面
+伝 でん 伝説 でんせつ 传说
+使 し 使う つかう 使用
+入 にゅう 入る はいる 进入
+具 ぐ 道具 どうぐ 工具
+出 しゅっ 出口 でぐち 出口
+分 ぶん 分かる わかる 明白
+利 り 便利 べんり 便利
+力 りょく 力 ちから 力量
+功 こう 功績 こうせき 功绩
+加 か 加える くわえる 加入
+動 どう 動く うごく 动
+勤 きん 勤める つとめる 任职
+収 しゅう 収める おさめる 收纳
+取 と 取得 しゅとく 取得
+受 じゅ 受付 うけつけ 接待处
+合 ごう 合う あう 合适
+同 どう 同じ おなじ 相同
+味 み 味 あじ 味道
+報 ほう 情報 じょうほう 信息
+場 じょう 場所 ばしょ 地点
+増 ぞう 増す ます 增多
+変 へん 変化 へんか 变化
+夜 よ 夜 よる 夜晚
+失 しっ 失う うしなう 失去
+子 し 子供 こども 孩子
+学 がく 学ぶ まなぶ 学习
+安 あん 安い やすい 便宜
+定 てい 定める さだめる 规定
+実 じつ 実 み 果实
+少 しょう 少ない すくない 少
+席 せき 座席 ざせき 座位
+店 てん 店 みせ 店铺
+張 ちょう 張る はる 张贴
+心 しん 心 こころ 心
+必 ひつ 必ず かならず 一定
+念 ねん 残念 ざんねん 遗憾
+想 そう 想像 そうぞう 想象
+意 い 意外 いがい 出乎意料
+感 かん 感覚 かんかく 感觉
+憩 けい 憩い いこい 歇息
+成 せい 成長 せいちょう 成长
+支 し 支える ささえる 支撑
+敗 ぱい 敗れる やぶれる 落败
+日 じつ 日曜日 にちようび 星期天
+暇 か 暇 ひま 空闲
+査 さ 検査 けんさ 检查
+格 かく 性格 せいかく 性格
+欠 けっ 欠ける かける 缺少
+正 せい 正月 しょうがつ 新年
+気 き 気持ち きもち 心情
+決 けつ 決定 けってい 决定
+注 ちゅう 注ぐ そそぐ 注入
+消 け 消費 しょうひ 消费
+減 げん 減点 げんてん 扣分
+温 おん 温かい あたたかい 温暖
+湿 しっ 湿る しめる 受潮
+用 よう 用いる もちいる 采用
+発 はっ 出発 しゅっぱつ 出发
+直 なお 直接 ちょくせつ 直接
+確 かく 確かめる たしかめる 核实
+礼 れい 失礼 しつれい 失礼
+約 やく 約束 やくそく 约定
+紙 し 紙 かみ 纸
+絡 らく 絡む からむ 缠绕
+続 つづ 継続 けいぞく 持续
+績 せき 実績 じっせき 实绩
+翻 ほん 翻る ひるがえる 飘动
+行 こう 行く いく 去
+表 ひょう 表す あらわす 表达
+要 よう 要る いる 需要
+見 けん 見る みる 看
+解 かい 解く とく 解开
+言 げん 言葉 ことば 话语
+記 き 記す しるす 记下
+訳 やく 訳 わけ 缘由
+認 にん 認める みとめる 承认
+説 せつ 説明 せつめい 说明
+調 ちょう 調べる しらべる 调查
+講 こう 講座 こうざ 课程
+謝 しゃ 謝る あやまる 道歉
+識 しき 知識 ちしき 知识
+議 ぎ 議員 ぎいん 议员
+費 ひ 費用 ひよう 费用
+輸 ゆ 輸送 ゆそう 运输
+返 へん 返す かえす 归还
+通 つう 通信 つうしん 通信
+連 れん 連れる つれる 带领
+都 つ 都市 とし 城市
+録 ろく 録音 ろくおん 录音
+開 かい 開く ひらく 打开
+関 かん 関わる かかわる 涉及
+集 しゅう 集まる あつまる 聚集
+面 めん 面接 めんせつ 面试
+験 けん 経験 けいけん 经验
+`
+const originalLinks=[
+ '反义 乾く','反义 濡れる','关联 滑る すべる 滑倒前脚下打滑','关联 決める','对照 遅刻する','对照 間に合う','关联 選ぶ','关联 比べる','关联 意見','动作方向 受け取る','动作方向 届ける','关联 言い直す'
+]
+const key15=Object.fromEntries(kanData.trim().split('\n').map(l=>{let [k,...r]=l.split(' ');return [k,r]}))
+const sounds15={
+ 間に合う:'ま あ',受け取る:'う と',書き直す:'か なお',一日中:'いち にち じゅう',夜中:'よ なか',日記:'にっ き',
+ 実験:'じっ けん',実行:'じっ こう',発表:'はっ ぴょう',会費:'かい ひ',支出:'し しゅつ',輸出:'ゆ しゅつ',
+ 増える:'ふ',増やす:'ふ',減る:'へ',減らす:'へ',変える:'か',変わる:'か',決める:'き',決まる:'き',通う:'かよ',通る:'とお',言い直す:'い なお',取り出す:'と だ',伝える:'つた',正しい:'ただ',湿気:'しっ け',具合:'ぐ あい',都合:'つ ごう',合格:'ごう かく',用事:'よう じ',調子:'ちょう し',気分:'き ぶん',出張:'しゅっ ちょう',出席:'しゅっ せき',出勤:'しゅっ きん',収入:'しゅう にゅう',休憩:'きゅう けい',関心:'かん しん',伝言:'でん ごん',返事:'へん じ'
+}
+const pos15={自一:'自动词・一段',他一:'他动词・一段',自五:'自动词・五段',他五:'他动词・五段',动名:'名词・サ变',名:'名词',形:'い形容词',形动:'な形容词',副:'副词'}
+words.slice(n3Base).forEach((w,j)=>{
+ w.kind=extras[j][0];w.origin=[5,8].includes(j)?'汉语词':'和语';w.rel=originalLinks[j]
+})
+const lines15=pairData.trim().split('\n')
+for(let r=0;r<lines15.length;r+=3){
+ const [tag,tip]=lines15[r].split(' ')
+ for(let k of [1,2]){
+  const [jp,kana,p,cn,coll,ex,tr]=lines15[r+k].split(' ')
+  const kind=pos15[p.replace(/^[和混外]/,'')],origin=({和:'和语',外:'外来语',混:'混合语'})[p[0]]||(/^[自他]|^形$/.test(p)?'和语':'汉语词')
+  const target=ex.includes(jp)?jp:jp.slice(0,-1)
+  const rel=tag+' '+lines15[r+3-k].split(' ')[0]
+  words.push({jp,kana,kind,cn,coll,ex,tr,note:tip,origin,rel})
+  extras.push([kind,target]);n3Cards.push([jp,kana,cn,coll,ex,tr,tip])
+ }
+}
+const han=w=>w.jp.match(/[一-龥]/g)||[]
+const reading15=(w,k)=>sounds15[w.jp]?.split(' ')[han(w).indexOf(k)]||key15[k][0]
+function node15(jp,kana,meaning){
+ const id=words.findIndex((w,i)=>i>=n3Base&&w.jp===jp)
+ const w=words[id]
+ const txt=`<b lang="ja">${jp}</b><small>${w?.kana||kana}　·　${w?.cn||meaning}</small>`
+ return id<0?'<div class="twig">'+txt+'</div>':btn(txt,'peek15('+id+')','twig')
+}
+function network15(i){
+ const w=words[i],[tag,other,y,m]=w.rel.split(' ')
+ return `<div class="net15"><small>${tag}</small>${node15(other,y,m)}
+ ${han(w).map(k=>{const [,jp,kana,meaning]=key15[k]
+ const ids=n3Ids().filter(v=>v!==i&&words[v].jp!==other&&words[v].jp.includes(k))
+ return `<details><summary><strong>${k}</strong>　${reading15(w,k)} <small>在本词中</small></summary><div class="vine">${node15(jp,kana,meaning)}${ids.map(v=>node15(words[v].jp)).join('')}</div></details>`}).join('')}</div>`
+}
+let trail15=[]
+function peek15(i){
+ const host=$('branch15')
+ trail15.push([host.innerHTML,reader.scrollTop]);if(!lookup15)reader.querySelector('.go').textContent='返回 '+words[wi].jp
+ const w=words[i]
+ host.innerHTML=`<button onclick="back15()">‹ 返回上一个词</button><h2 lang="ja">${w.jp}</h2><button onclick="say(words[${i}].kana)">${icon14('sound')} ${w.kana}</button>　${w.cn}<div class="jpLine" lang="ja">${w.ex}</div><div class="zh">${w.tr}</div>${network15(i)}`
+ host.scrollIntoView({block:'start'})
+}
+function back15(){const [html,y]=trail15.pop();$('branch15').innerHTML=html;reader.scrollTop=y;if(!lookup15&&!trail15.length)reader.querySelector('.go').textContent='记住了'}
+function shelves15(){
+ const n=n3Ids().filter(i=>known.includes(i)).length
+ return `<div class="shelf15"><div class="book15"><small>当前词库　 /　 已学 ${n} · ${n3Cards.length}</small><h2>N3 单词</h2>${btn(n?'继续学习　›':'开始学习　›','n3Shelf()','primary')}</div>
+ ${btn('复习已学词　›','review()')}<h4>查找单词</h4>
+ ${btn('浏览词库　·　词性 / 语种 / 汉字','browse15()')}
+ <div class="half15">${btn('我的收藏　'+stars.length,'browse15(3)')}${btn('已学单词　'+known.length,'browse15(4)')}</div></div>`
+}
+let view15=0
+function browse15(v=0){
+ view15=v
+ const choices=[['全部','名词','动词','い形容词','な形容词','副词'],['全部','和语','汉语词','外来语','混合语'],['全部',...new Set(n3Ids().flatMap(i=>han(words[i])))],[],[]][v]
+ show('<div class="booktop"><small>魔法书　 /　 单词</small><h2>'+(['N3 词库','N3 词库','N3 词库','我的收藏','已学单词'][v])+'</h2></div>'+
+ (v<3?'<div class="booknav">'+['词性','语种','汉字'].map((t,j)=>btn(t,'browse15('+j+')',j===v?'selected':'')).join('')+'</div>':'')+
+ '<div class="filters15">'+(choices.length?'<select id="filter15" aria-label="分类" onchange="list15()">'+choices.map(x=>'<option>'+x+'</option>').join('')+'</select>':'')+'<input id="query15" type="search" placeholder="汉字、假名或中文" oninput="list15()"></div><div id="list15"></div>'+returnBook())
+ list15()
+}
+function list15(){
+ const v=view15,f=$('filter15')?.value||'全部',q=$('query15').value.trim()
+ const ids=(v===4?known:v===3?stars:n3Ids()).filter(i=>{
+  const w=words[i];if(!w||![w.jp,w.cn,w.kana].some(a=>a.includes(q)))return false
+  return f==='全部'||(v===0?(w.kind.includes(f)||f==='动词'&&w.kind.includes('サ变')):v===1?w.origin===f:w.jp.includes(f))
+ })
+ $('list15').innerHTML='<small>'+ids.length+' 词</small>'+ids.map(i=>btn('<b>'+words[i].jp+'</b><small>'+words[i].kana+'</small>','inspect15('+i+')','row15')).join('')+(ids.length?'':'<p>'+(q?'换个关键词试试':v===3?'点单词右上角的星星，就能收藏。':'学完的单词会留在这里。')+'</p>')
+}
+let lookup15=null
+function inspectDemo15(){
+ lookup15=[2,'予','',0];panel.close();read14(words.findIndex(w=>w.jp==='予約'),true);tab14(2);$('branch15').querySelector('details').open=true
+}
+function inspect15(i){
+ lookup15=[view15,$('filter15')?.value,$('query15').value,$('list15').scrollTop]
+ if(i<n3Base){detail(i);return}
+ panel.close();read14(i,true)
+}
+function return15(){
+ const [v,f,q,y]=lookup15;lookup15=null;reader.close();browse15(v)
+ if(f)$('filter15').value=f
+ $('query15').value=q;list15();$('list15').scrollTop=y
+}
+function catalog(v=0){lookup15=null;
+ v=v===1?1:0
+ const met=!!lionKnown()
+ show(`<div class="booktop"><small>ことばの魔法使い</small><h2>图鉴</h2></div><div class="booknav">${['单词精灵','我的魔法'].map((s,i)=>btn(s,'catalog('+i+')',v===i?'selected':'')).join('')}</div>
+ <div class="archive15"><div class="foil15"><small>${v?'言の葉　 /　 魔法原型':'精霊　 /　 No. 001'}</small>
+ ${v?'<div class="spell15">愛</div><h2>あい</h2><p>爱 · 概念预览</p><small>重要的词会在这里凝成魔法。<br>获得条件还在设计中。</small>':'<div class="halo15"><span class="cub"></span></div><h2>小麦狮</h2><small>ライオン　·　'+(met?'已相遇':'精灵预览')+'</small><p>'+(met?'翻开词书时，我就在你身边。':'记住第一个单词，与它相遇。')+'</p>'}
+ </div><div class="slots15">${['02','03','04'].map(n=>'<div>✧<small>'+n+'</small></div>').join('')}</div></div>${btn('翻开词书　›','n3Shelf()')}`)
+}
+
 const icons14={back:'M15 5l-7 7 7 7',star:'M12 2l3 6.4 7 1-5 5 1.2 7L12 18l-6.2 3.4 1.2-7-5-5 7-1z',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',sound:'M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14'}
 const icon14=k=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons14[k]}"/></svg>`
 let wi=n3Base,shown=false,stars=[],prevWord=null
 try{stars=JSON.parse(localStorage.n3stars||'[]')}catch{}
 function n3Shelf(){
+ lookup15=null
  panel.close()
  const ids=n3Ids()
  let i=ids.find(j=>!known.includes(j))
@@ -164,6 +542,7 @@ function n3Shelf(){
  read14(i??n3Base,false,true)
 }
 function leave14(){
+ if(lookup15)return return15()
  window.speechSynthesis?.cancel()
  reader.close()
  if(location.hash==='#n3words')history.replaceState(null,'',location.pathname+location.search+'#words')
@@ -177,24 +556,25 @@ function star14(){
  const b=$('fav14');b.classList.toggle('chosen',stars.includes(wi));b.setAttribute('aria-pressed',stars.includes(wi))
 }
 function read14(i,detail=false,play=false){
- wi=i;shown=detail
- try{localStorage.n3position=i}catch{}
+ trail15=[];wi=i;shown=detail
+ try{if(!lookup15)localStorage.n3position=i}catch{}
  const w=words[i],j=i-n3Base,e=extras[j],n=n3Ids().filter(v=>known.includes(v)).length
  const line=(s,a)=>s.replace(a,'<mark>'+a+'</mark>')
  const sample=(s,tr,a,k)=>`<div class="sample"><button aria-label="朗读例句" onclick="say(${['words[wi].ex','extras[wi-n3Base][2]','words[wi].coll','extras[wi-n3Base][5]'][k]})">${icon14('sound')}</button><div><div class="jpLine" lang="ja">${line(s,a)}</div><div class="zh">${tr}</div></div></div>`
- const guess=`<p class="guide">看图读例句，猜猜这个词的意思</p><div class="art">${n3Art(i)}</div><div class="jpLine" lang="ja">${line(w.ex,e[1])}<button class="translate" onclick="$('trans14').hidden=!$('trans14').hidden">译</button></div><div class="zh" hidden id="trans14">${w.tr}</div>`
+ const guess=j>=12?`<p class="guide">读例句，猜猜这个词的意思</p><div class="context15"><div class="jpLine" lang="ja">${line(w.ex,e[1])}<button class="translate" onclick="$('trans14').hidden=!$('trans14').hidden">译</button></div><div class="zh" hidden id="trans14">${w.tr}</div></div>`:`<p class="guide">看图读例句，猜猜这个词的意思</p><div class="art">${n3Art(i)}</div><div class="jpLine" lang="ja">${line(w.ex,e[1])}<button class="translate" onclick="$('trans14').hidden=!$('trans14').hidden">译</button></div><div class="zh" hidden id="trans14">${w.tr}</div>`
  const explain=`<div class="meaning"><span class="tag">${e[0]}</span>${w.cn}</div><div class="tip"><b>助记</b>${w.note}</div>
- <div class="tabs">${['例句','搭配','相关文法'].map((v,k)=>`<button class="${k?'':'current'}" onclick="tab14(${k})">${v}</button>`).join('')}</div>
- <section class="tab14">${sample(w.ex,w.tr,e[1],0)}${sample(e[2],e[3],e[4],1)}</section>
- <section class="tab14" hidden>${sample(w.coll,['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][j],w.jp,2)}${sample(e[5],e[6],w.jp,3)}</section>
- <section class="tab14" hidden><a href="study.html?v=mist14#lesson-${w.link}" target="_blank" rel="noopener">${['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][j]}　查看讲解 ↗</a><div class="jpLine" lang="ja">${w.ex}</div><div class="zh">${w.tr}</div></section>`
+ <div class="tabs">${['例句','搭配','相关单词'].map((v,k)=>`<button class="${k?'':'current'}" onclick="tab14(${k})">${v}</button>`).join('')}</div>
+ <section class="tab14">${sample(w.ex,w.tr,e[1],0)}${e[2]?sample(e[2],e[3],e[4],1):''}</section>
+ <section class="tab14" hidden>${sample(w.coll,['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][j]||coll15[j-12],w.jp,2)}${e[5]?sample(e[5],e[6],w.jp,3):''}</section>
+ <section class="tab14" hidden id="branch15">${network15(i)}</section>`
  reader.innerHTML=`<div class="paper"><div class="readerTop"><button aria-label="返回魔法书" onclick="leave14()">${icon14('back')}</button><span>N3 单词　${n} / ${n3Cards.length}</span><button aria-label="搜索单词" onclick="find14()">${icon14('search')}</button><button id="fav14" aria-label="收藏" aria-pressed="${stars.includes(i)}" class="${stars.includes(i)?'chosen':''}" onclick="star14()">${icon14('star')}</button></div>
- <div class="meter" style="width:${100*n/n3Cards.length}%"></div><div class="leafText">${prevWord!=null&&prevWord!==i?`<button class="backWord" onclick="read14(prevWord,true)">‹ 上一词　${words[prevWord].jp}</button>`:''}<h1 lang="ja">${w.jp}</h1><button class="audio" onclick="say(words[wi].kana)">${icon14('sound')} ${w.kana}</button>${detail?explain:guess}</div><footer><div id="readMsg" role="status"></div><button class="go" onclick="${detail?'remember14()':'read14(wi,true,true)'}">${detail?'记住了':'继续'}</button></footer></div>`
+ <div class="meter" style="width:${100*n/n3Cards.length}%"></div><div class="leafText">${prevWord!=null&&prevWord!==i?`<button class="backWord" onclick="read14(prevWord,true)">‹ 上一词　${words[prevWord].jp}</button>`:''}<h1 lang="ja">${w.jp}</h1><button class="audio" onclick="say(words[wi].kana)">${icon14('sound')} ${w.kana}</button>${detail?explain:guess}</div><footer><div id="readMsg" role="status"></div><button class="go" onclick="${lookup15?'return15()':detail?'remember14()':'read14(wi,true,true)'}">${lookup15?'返回词库':detail?'记住了':'继续'}</button></footer></div>`
  if(!reader.open)reader.showModal()
  reader.scrollTop=0
  if(play)say(detail?w.ex:w.kana)
 }
 function tab14(k){
+ if(trail15.length){if(!lookup15)reader.querySelector('.go').textContent='记住了';trail15=[];$('branch15').innerHTML=network15(wi)}
  reader.querySelectorAll('.tab14').forEach((s,i)=>s.hidden=i!==k)
  reader.querySelectorAll('.tabs button').forEach((b,i)=>b.classList.toggle('current',i===k))
 }
@@ -204,9 +584,10 @@ function find14(){
  results14();$('lookup').focus()
 }
 function results14(){
- $('matches').innerHTML=n3Ids().filter(i=>(!$('onlyStars').checked||stars.includes(i))&&[words[i].jp,words[i].kana,words[i].cn].some(t=>t.includes($('lookup').value.trim()))).map(i=>`<button class="result" onclick="read14(${i},false,true)">${words[i].jp}<span>${words[i].kana}</span></button>`).join('')||'<p>没有找到单词</p>'
+ $('matches').innerHTML=n3Ids().filter(i=>(!$('onlyStars').checked||stars.includes(i))&&[words[i].jp,words[i].kana,words[i].cn].some(t=>t.includes($('lookup').value.trim()))).map(i=>`<button class="result" onclick="read14(${i},!!lookup15,true)">${words[i].jp}<span>${words[i].kana}</span></button>`).join('')||'<p>没有找到单词</p>'
 }
 function remember14(){
+ if(trail15.length){read14(wi,true);tab14(2);return}
  window.speechSynthesis?.cancel()
  if(!known.includes(wi)){
   known.push(wi);sync()
@@ -251,25 +632,26 @@ const btn=(t,f,p='')=>'<button class="'+p+'" onclick="'+f+'">'+t+'</button>'
 const title=t=>'<small>✧　ことばの魔法使い　✧</small><h2>'+t+'</h2>'
 function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'<p>灵力 '+known.length+'　·　知力 76<br>体力 60　·　爱力 85</p><small>每学会一个新词，灵力增加 1 点。<br>知力、体力和爱力暂为示例值。</small>'+btn('我的图鉴','catalog()'))}
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
-function book(section=0){
+function book(section=0){lookup15=null;
  let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=mist14"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=iris15"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((n,i)=>btn(n,'book('+i+')',i===section?'selected':'')).join('')
- const body=[tier,btn('N3 单词　·　'+n3Ids().filter(i=>known.includes(i)).length+' / '+n3Cards.length+'　›','n3Shelf()','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html?v=mist14">八词专项练习</a>', '<p>已收集单词　'+known.length+' / '+words.length+'</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=mist14#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=mist14">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
+ const body=[tier,shelves15(), '<p>已收集单词　'+known.length+' / '+words.length+'</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('已学单词','browse15(4)')+'<a href="study.html?v=iris15#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=iris15">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="booknav">'+tabs+'</div>'+body[section])
  if(section===3){let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 }
 const returnBook=()=>btn('‹ 单词','book(1)')
-function sortWords(){show(title('词汇分类')+btn('N3 单词','n3Shelf()')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
 function openShelf(){
  if(reader?.open&&location.hash!=='#n3words')reader.close()
+ if(location.hash==='#spirits')return catalog()
+ if(location.hash==='#lexicon')return browse15()
+ if(location.hash==='#network')return inspectDemo15()
  if(location.hash==='#n3words')return n3Shelf()
  const tab={'#levels':0,'#book':0,'#words':1,'#records':2,'#notes':3}[location.hash]
  if(tab!==undefined)book(tab)
 }
 window.addEventListener?.('hashchange',openShelf)
 function lionKnown(){try{return known.length||JSON.parse(localStorage.studyN3||'{}').lion}catch{return known.length}}
-function catalog(){show(title('单词图鉴')+'<p>已经收集 '+known.length+' / '+words.length+' 词</p>'+known.map(i=>btn(words[i].jp+'　'+words[i].kana,'detail('+i+')')).join('')+btn('学习新词','turn(false)','primary')+(lionKnown()?'<div class="cheer"><span class="cub"></span><strong>单词精灵 01　·　小麦狮<br>ライオン　狮子</strong></div>':'<small>精灵图鉴　·　等待相遇</small>'))}
 function turn(prev){
  panel.close();const l=$('leaf');l.className='';void l.offsetWidth;l.className=prev?'flip back':'flip'
  clearTimeout(timer);timer=setTimeout(()=>prev?review():n3Shelf(),matchMedia('(max-aspect-ratio:11/10)').matches?0:340)
@@ -335,7 +717,7 @@ function fallbackKana(){aided=true;$('wordCue').textContent='读音　'+words[qu
 function answer(ok){wordAnswer(ok)}
 function detail(i,result){
  let w=words[i]
- show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+(w.coll?'<p lang="ja"><b>'+w.coll+'</b></p><p class="wordNote">'+w.note+'</p>':'')+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(w.link?'<a target="_blank" rel="noopener" href="study.html?v=mist14#lesson-'+w.link+'">关联文法　'+['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][i-n3Base]+' ↗</a>':'')+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
+ show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>已学单词</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+(w.coll?'<p lang="ja"><b>'+w.coll+'</b></p><p class="wordNote">'+w.note+'</p>':'')+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回已学单词','return15()')))
  if(result==='答对了')celebrate();if(result)say(w.ex)
 }
 openShelf()
