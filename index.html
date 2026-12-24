@@ -41,21 +41,25 @@ article p{margin:4px 0}article .row{margin-top:14px}article .row button{padding:
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 #memo{width:100%;resize:vertical;font:inherit;padding:14px;border:1px solid #d9c2a5;border-radius:14px;color:inherit;background:#fffdf8}.shelf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}.shelf button:not(.hit){margin:0;padding:20px 4px;font-size:19px;border-radius:18px;background:linear-gradient(150deg,#fffdf7,#eef3ed);border-color:#c7ceba}.shelf button:first-child:not(.hit){background:linear-gradient(150deg,#f6f0ff,#e1dcf4);border-color:#b4a7ce;color:#655181}.shelf small{display:block;font:13px/2 system-ui;color:#766a69}.booktop{text-align:left;padding:22px 13px;background:linear-gradient(90deg,#fff9ef 1%,transparent 60%),url(clouds.webp) 68% 50%/cover;border-radius:16px;margin-top:15px}.booktop h2{margin:0}.level{display:flex;justify-content:space-between;align-items:center;padding:14px;margin:4px 0;border-bottom:1px solid #e9ddcb;color:#938575}.level span{font:14px system-ui}.level.open{display:flex;background:#eae2fa;color:#584779;border-color:#b8a6d0}
 .booknav{display:grid;grid-template-columns:repeat(4,1fr);background:#efe9df;border-radius:13px;padding:4px;margin-bottom:12px}.booknav button:not(.hit){border:0;background:none;box-shadow:none;margin:0;font-size:16px;padding:8px 0;border-radius:10px}.booknav button.selected:not(.hit){background:#fffdf7;color:#5d5387;box-shadow:0 2px 6px #53381f17;font-weight:bold}.level{padding:10px 14px}.level.open{padding:14px;border-radius:14px;background:#eae6f6}.booktop{margin-top:12px;padding:12px 15px}.booktop h2{font-size:24px}
-.cub{display:inline-block;width:72px;height:72px;background:url(sunlion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
+.cub{display:inline-block;width:72px;height:72px;background:url(cub.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
 .cub.sad{background-position:100% 50%}
 .cheer{display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.5;margin:6px 0;font-size:17px}
 .cheer strong{color:#346b62}.cheer .oops{color:#975839}
 @media(prefers-reduced-motion:no-preference){
 .cheer .cub{animation:bloom .48s ease-out}.cheer .sad{animation:bow .5s ease-in-out}
-.cheer .cub:not(.sad):after{content:'✦';position:absolute;left:28px;top:21px;color:#df961d;text-shadow:30px 0 #f5bf51,-33px 3px #71b699,13px -26px #e79eac,-12px 27px #efae51;animation:spark .6s ease-out forwards}}
+}
 @keyframes spark{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.6);opacity:0}}
 @keyframes bloom{0%{transform:scale(.74)}45%{transform:scale(1.1) translateY(-4px)}}
 @keyframes bow{50%{transform:translateY(4px) rotate(-7deg)}}
 .sunBurst.sunBurst{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;width:100vw;height:100dvh;background:transparent;border:none;margin:0;padding:0;max-width:none;max-height:none}
 .sunBurst i{position:absolute;line-height:1;font-style:normal;filter:drop-shadow(0 0 4px #fff6b9)}
 .cub{width:88px;height:88px}
-dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;outline-color:#dacbf5;color:#514265}dialog::backdrop{background:#55407755}.level.open{background:#e7dcfa;color:#5d408c}</style>
-<link rel="stylesheet" href="lilac.css?v=sky12">
+dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;outline-color:#dacbf5;color:#514265}dialog::backdrop{background:#55407755}.level.open{background:#e7dcfa;color:#5d408c}.wordPic{width:min(160px,34vw,21vh);aspect-ratio:1;background:url(n3words.webp) 0 0/300% 400% no-repeat;margin:auto;mix-blend-mode:multiply}
+.wordTile{display:grid;grid-template-columns:19% 1fr auto;gap:9px;align-items:center;text-align:left;font-size:16px}
+.wordTile .wordPic{width:100%}.wordTile small{display:block;font-size:13px;letter-spacing:normal;line-height:1.55}
+.wordNote{text-align:left;line-height:1.75;font-size:16px;padding:12px;background:#eee7fa;border-radius:12px}
+</style>
+<link rel="stylesheet" href="lilac.css?v=pet13">
 <main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div></main>
 <section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
@@ -74,6 +78,35 @@ const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ
 {jp:"静か",kana:"しずか",romaji:"shizuka",cn:"安静；宁静",emoji:"🌙",ex:"ここは静かな町です。",tr:"这里是一座宁静的小镇。"},
 {jp:"見つける",kana:"みつける",romaji:"mitsukeru",cn:"找到；发现",emoji:"🔍",ex:"森で小さな花を見つけました。",tr:"我在森林里发现了一朵小花。"}
 ]
+const n3Groups=['雨后的小路','上学的早晨','做个决定','寄一份礼物']
+const n3Base=words.length
+const n3Cards=[
+ ['濡れる','ぬれる','淋湿、沾湿','雨に濡れる','雨が降り始めて、服が濡れた。','下起了雨，衣服湿了。','说东西自己湿了，用「服が濡れる」。弄湿衣服则用「服を濡らす」。',77],
+ ['乾く','かわく','变干','洗濯物が乾く','風が強いので、洗濯物が乾きやすい。','风很大，洗好的衣服容易干。','衣服干了用「乾く」。用吹风机把头发吹干用「髪を乾かす」。',37],
+ ['転ぶ','ころぶ','摔倒','道で転ぶ','雨のせいで、道が滑りやすくなり、転んだ。','因为下雨，路面变滑，我摔倒了。','「滑る」只说脚下打滑，「転ぶ」说明人已经摔倒了。',1],
+ ['迷う','まよう','迷路、拿不定主意','道に迷う','道に迷わないように、地図を持っていこう。','带上地图吧，免得迷路。','地点用「道に迷う」。犹豫选哪个，可以说「どちらにするか迷う」。',71],
+ ['間に合う','まにあう','赶得上、来得及','電車に間に合う','走ったおかげで、電車に間に合った。','多亏跑了几步，赶上了电车。','用「に」指出赶上的车、约定时间或截止日期。',2],
+ ['遅刻する','ちこくする','迟到','授業に遅刻する','明日は授業に遅刻しないように。','明天上课别迟到。','用于人没有按时到场。电车晚点说「電車が遅れる」。',82],
+ ['比べる','くらべる','比较','二つの物を比べる','二つのりんごを比べると、右のほうが大きい。','两个苹果比起来，右边的更大。','把两样东西放在一起比，用「AとBを比べる」。以B为标准，用「Bに比べて」。',47],
+ ['選ぶ','えらぶ','挑选','中から選ぶ','いろいろな果物の中から、りんごを選ぶことにした。','在各种水果中，我决定选苹果。','「から」标出选择范围，「を」标出选中的东西。',66],
+ ['相談する','そうだんする','商量、咨询','先生に相談する','進路について先生に相談した。','我就升学方向请教了老师。','商量的事用「について」，请教的人用「に」，一起商量的伙伴用「と」。',24],
+ ['届ける','とどける','送到、送交','荷物を届ける','荷物が届き次第、お客様の家に届けます。','包裹一到，我就给客户送到家。','「荷物が届く」说包裹到了。「荷物を届ける」说有人把包裹送去。',67],
+ ['受け取る','うけとる','接过、收到','荷物を受け取る','母のかわりに、私が荷物を受け取った。','我替妈妈收了包裹。','送件人做「届ける」这个动作，收件人做「受け取る」这个动作。',89],
+ ['書き直す','かきなおす','重写、改写','住所を書き直す','住所を間違えたので、書き直した。','我写错了地址，所以重新写了一遍。','「書きます」去掉「ます」加「直す」。这里重写是为了纠正错误。',76]
+]
+n3Cards.forEach(([jp,kana,cn,coll,ex,tr,note,link])=>words.push({jp,kana,cn,coll,ex,tr,note,link}))
+function n3Ids(group=-1){return n3Cards.map((_,i)=>i+n3Base).filter(i=>group<0||Math.floor((i-n3Base)/3)===group)}
+function n3Art(i){const j=i-n3Base;return '<div class="wordPic" aria-hidden="true" style="background-position:'+50*(j%3)+'% '+100*Math.floor(j/3)/3+'%"></div>'}
+function n3Shelf(){
+ window.speechSynthesis?.cancel()
+ const done=n3Ids().filter(i=>known.includes(i)),due=wordDue().filter(i=>i>=n3Base)
+ show('<div class="booktop"><small>场景词汇　·　已收集 '+done.length+' / 12</small><h2>N3 单词</h2></div>'+
+ (due.length?btn('到期复习　'+due.length+' 词','start(6,wordDue().filter(i=>i>=n3Base))','primary'):'')+
+ n3Groups.map((name,g)=>btn('<span class="wordTile">'+n3Art(n3Base+3*g)+'<span><b>'+name+'</b><small>'+n3Ids(g).map(i=>words[i].jp).join(' · ')+'</small></span><span>'+n3Ids(g).filter(i=>known.includes(i)).length+'/3 ›</span></span>','start(0,n3Ids('+g+'))')).join('')+
+ btn('混合练习　'+(done.length||12)+' 词','n3Mix()','primary')+btn('自选题型','n3Types()')+returnBook())
+}
+function n3Types(){show(title('N3 单词复习')+'<p>练习全部 12 词</p>'+['看日语选中文','看中文选日语','听读音选日语','写出假名'].map((t,j)=>btn(t,'start('+(j+1)+',shuffle(n3Ids()))')).join('')+btn('返回 N3 单词','n3Shelf()'))}
+function n3Mix(){let a=n3Ids().filter(i=>known.includes(i));start(5,shuffle(a.length?a:n3Ids()))}
 let known=[],timer,queue,mode,pos,score,missed
 try{known=JSON.parse(localStorage.kotobaGarden||'[]').filter(i=>words[i])}catch{}
 function sync(){ $('mp').textContent=$('power').textContent=known.length }
@@ -109,19 +142,19 @@ function profile(){show('<div class="piece mage"></div>'+title('个人主页')+'
 function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
 function book(section=0){
  let d={};try{d=JSON.parse(localStorage.studyN3||'{}')}catch{}
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=sky12"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=pet13"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / 110　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((n,i)=>btn(n,'book('+i+')',i===section?'selected':'')).join('')
- const body=[tier,btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html?v=sky12">八词专项练习</a>', '<p>已收集单词　'+known.length+' / 9</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=sky12#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=sky12">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
+ const body=[tier,btn('N3 单词　·　四组情景词','n3Shelf()','primary')+btn('学习新词','turn(false)','primary')+btn('复习已学词','review()')+btn('词汇分类','sortWords()')+'<a href="learn.html?v=pet13">八词专项练习</a>', '<p>已收集单词　'+known.length+' / '+words.length+'</p><p>N3 已学　'+Object.keys(d.read||{}).length+' / 110</p>'+btn('单词图鉴','catalog()')+'<a href="study.html?v=pet13#errors">文法错题　'+Object.keys(d.errors||{}).length+'</a><a href="n3.html?v=pet13">云间小课 · 课堂练习</a>','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的日语、记忆联想……"></textarea><small id="saved">仅保存在当前浏览器</small>']
  show('<div class="booktop"><small>ことばの魔法使い</small><h2>魔法书</h2></div><div class="booknav">'+tabs+'</div>'+body[section])
  if(section===3){let el=$('memo');try{el.value=localStorage.magicMemo||''}catch{}el.oninput=()=>{try{localStorage.magicMemo=el.value;$('saved').textContent='已存到当前浏览器'}catch{$('saved').textContent='无法保存，请复制笔记'}}}
 }
 const returnBook=()=>btn('‹ 单词','book(1)')
-function sortWords(){show(title('词汇分类')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
+function sortWords(){show(title('词汇分类')+btn('N3 场景词汇','n3Shelf()')+['动词','名词','い形容词','な形容词'].map((x,j)=>'<h3>'+x+'</h3>'+[[0,6,8],[1,2,3,4],[5],[7]][j].map(i=>btn(words[i].jp+'　'+words[i].kana+(known.includes(i)?'　✓':''),'detail('+i+')')).join('')).join('')+returnBook())}
 function openShelf(){
+ if(location.hash==='#n3words')return n3Shelf()
  const tab={'#levels':0,'#book':0,'#words':1,'#records':2,'#notes':3}[location.hash]
  if(tab!==undefined)book(tab)
 }
-openShelf()
 window.addEventListener?.('hashchange',openShelf)
 function lionKnown(){try{return known.length||JSON.parse(localStorage.studyN3||'{}').lion}catch{return known.length}}
 function catalog(){show(title('单词图鉴')+'<p>已经收集 '+known.length+' / '+words.length+' 词</p>'+known.map(i=>btn(words[i].jp+'　'+words[i].kana,'detail('+i+')')).join('')+btn('学习新词','turn(false)','primary')+(lionKnown()?'<div class="cheer"><span class="cub"></span><strong>单词精灵 01　·　小麦狮<br>ライオン　狮子</strong></div>':'<small>精灵图鉴　·　等待相遇</small>'))}
@@ -144,6 +177,7 @@ function wordPlan(i,ok){
 function wordHint(){
  aided=true
  const w=words[queue[pos]]
+ if(w.note&&activeMode!==4){$('wordCue').textContent=activeMode===2||activeMode===3?'首个假名　'+w.kana[0]:'例句　'+w.ex;return}
  $('wordCue').textContent=activeMode===4?'首个假名是「'+w.kana[0]+'」，共 '+w.kana.length+' 个假名。':activeMode===3?'例句译文　'+w.tr:'例句　'+w.ex.replaceAll(w.jp,'（　）').replaceAll(w.kana,'（　）')
 }
 function wordAnswer(ok){
@@ -165,29 +199,34 @@ function wordAnswer(ok){
 function review(){show(title('复习一下')+wordClock()+'<small>'+(known.length?'复习已收集的 '+known.length+' 个词':'还没有收集单词，先用 9 个示例词试试吧')+'</small>'+['看日语选中文','看中文选日语','听读音选日语','拼写假名','混合练习'].map((l,i)=>btn(l,'start('+(i+1)+')')).join(''))}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function start(m,ids){
- mode=m;let all=words.map((_,i)=>i)
+ mode=m;let all=words.slice(0,n3Base).map((_,i)=>i)
  queue=ids||(m?shuffle(known.length?known:all):all.filter(i=>!known.includes(i)))
  if(!queue.length)queue=all
  pos=score=0;originalCount=queue.length;retry={};missed=[];ask()
 }
 function ask(){
- if(pos===queue.length)return show(title('本轮完成')+'<p>答对 '+score+' / '+queue.length+'　·　灵力 '+known.length+'</p>'+wordClock()+(missed.length?btn('再练错词','start(mode,missed)','primary'):'')+btn('选择复习方式','review()')+btn('回到词书','panel.close()'))
+ const inPack=queue.length>0&&queue.every(i=>i>=n3Base)
+ if(pos===queue.length)return show(title('本轮完成')+'<p>首次独立答对 '+score+' / '+originalCount+'　·　灵力 '+known.length+'</p>'+wordClock()+(missed.length?btn('再练错词','start(mode,missed)','primary'):'')+(inPack&&mode===0?btn('换个方向再练本组','start(2,shuffle([...new Set(queue)]))','primary'):'')+(inPack?btn('返回 N3 单词','n3Shelf()'):btn('选择复习方式','review()'))+btn('回到词书','panel.close()'))
  let id=queue[pos],w=words[id],m=mode===5?pos%4+1:mode
  aided=false;m=activeMode=retry[id]?.mode??(mode===6?(memory[id].mode===2?1:2):m)
  let head=['猜一猜词义','选择中文意思','选择日语单词','听读音选日语','写出平假名'][m]
- let html='<small>'+head+'　'+(pos+1)+' / '+queue.length+'</small>'+(m===0&&id===0?'<div class="piece fish"></div>':'')+'<h1>'+(m===3?'听一听':m===2?w.cn:w.jp)+'</h1>'
+ let html='<small>'+head+'　'+(pos+1)+' / '+queue.length+'</small>'+(m===0&&id>=n3Base?n3Art(id):m===0&&id===0?'<div class="piece fish"></div>':'')+'<h1>'+(m===3?'听一听':m===2?w.cn:w.jp)+'</h1>'
  if(m<2||m===3)html+=(m<2?'<span>'+w.kana+'</span>':'')+btn('▷　播放读音','say(words[queue[pos]].kana)')
  if(m===4)html+='<form onsubmit="event.preventDefault();answer($(\'kana\').value.trim()===words[queue[pos]].kana)"><input id="kana" autocomplete="off" placeholder="输入假名" required><button class="primary">确认</button></form>'
- else html+=shuffle([id,...shuffle(words.map((_,i)=>i).filter(i=>i!==id)).slice(0,2)]).map(i=>btn(m<2?words[i].cn:words[i].jp,'answer('+(i===id)+')')).join('')
+ else html+=shuffle([id,...shuffle((id>=n3Base?n3Ids():words.slice(0,n3Base).map((_,i)=>i)).filter(i=>i!==id)).slice(0,id>=n3Base?3:2)]).map(i=>btn(m<2?words[i].cn:words[i].jp,'answer('+(i===id)+')')).join('')
  html+='<div style="display:flex;gap:10px">'+btn('✧ 提示','wordHint()')+btn('我不会','answer(null)')+'</div><p id="wordCue" role="status"></p>'
+ if(m===3)html+=btn('无法播放？改看假名','fallbackKana()')
+ if(inPack)html+=btn('返回 N3 单词','n3Shelf()')
  show(html);if(m===0||m===3)say(w.kana)
 }
+function fallbackKana(){aided=true;$('wordCue').textContent='读音　'+words[queue[pos]].kana}
 function answer(ok){wordAnswer(ok)}
 function detail(i,result){
  let w=words[i]
- show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
+ show((result?'<div class="cheer"><span class="cub '+(result==='答对了'?'':'sad')+'"></span><b>'+(result==='答对了'?(aided?'想起来啦！':'ぽん！答对啦'):'残念… 一起记住它')+'</b></div>':'<small>单词图鉴</small>')+'<h1>'+w.jp+'</h1>'+btn('▷　'+w.kana,'say(words['+i+'].kana)')+'<h2>'+w.cn+'</h2>'+(w.coll?'<p lang="ja"><b>'+w.coll+'</b></p><p class="wordNote">'+w.note+'</p>':'')+btn('▷　'+w.ex,'say(words['+i+'].ex)')+'<p>'+w.tr+'</p>'+(w.link?'<a target="_blank" rel="noopener" href="study.html?v=pet13#lesson-'+w.link+'">关联文法　'+['始める','やすい','せい','ように','おかげ','ように','に比べて','ことにする','について','次第','かわりに','直す'][i-n3Base]+' ↗</a>':'')+(result?btn(pos+1===queue.length?'查看结果':'下一个','pos++;ask()','primary'):btn('返回图鉴','catalog()')))
  if(result==='答对了')celebrate();if(result)say(w.ex)
 }
+openShelf()
 function celebrate(){
  if(!document.body||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
  const layer=document.createElement('div')

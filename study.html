@@ -16,13 +16,13 @@ main{width:min(1050px,94%);margin:auto;padding:0 0 60px}button,a,input{font:inhe
 .stop .festival{margin:0}.stop h3{margin:4px 0}.stop div[lang]{font-size:14px;color:#756c68}.talk{padding:14px;background:#f4f1e8;border-radius:14px;margin:16px 0}.talk summary{color:var(--ink);cursor:pointer}.talk details{margin-top:10px}
 .stop small{letter-spacing:0;font-size:13px}.festival+.jp{padding-top:4px}
 @media(max-width:500px){.stop{gap:9px;grid-template-columns:29% 1fr auto}.stop .festival{aspect-ratio:1.5;border-radius:10px}.stop div[lang]{font-size:12px}}
-.cub{display:inline-block;width:72px;height:72px;background:url(sunlion.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
+.cub{display:inline-block;width:72px;height:72px;background:url(cub.webp) 0 50%/200% 100% no-repeat;flex:none;vertical-align:middle;position:relative}
 .cub.sad{background-position:100% 50%}
 .cheer{display:flex;align-items:center;gap:10px;justify-content:center;line-height:1.5;margin:6px 0;font-size:17px}
 .cheer strong{color:#346b62}.cheer .oops{color:#975839}
 @media(prefers-reduced-motion:no-preference){
 .cheer .cub{animation:bloom .48s ease-out}.cheer .sad{animation:bow .5s ease-in-out}
-.cheer .cub:not(.sad):after{content:'✦';position:absolute;left:28px;top:21px;color:#df961d;text-shadow:30px 0 #f5bf51,-33px 3px #71b699,13px -26px #e79eac,-12px 27px #efae51;animation:spark .6s ease-out forwards}}
+}
 @keyframes spark{from{transform:scale(.4);opacity:0}30%{opacity:1}to{transform:scale(1.6);opacity:0}}
 @keyframes bloom{0%{transform:scale(.74)}45%{transform:scale(1.1) translateY(-4px)}}
 @keyframes bow{50%{transform:translateY(4px) rotate(-7deg)}}
@@ -100,8 +100,8 @@ button.primary:hover{filter:brightness(1.07)}
 @media(max-width:600px){.sheet:before{width:19%;height:74px;right:-5px}.sheet h1{font-size:25px;overflow-wrap:anywhere}.sound{gap:2px}.sound button{min-height:41px}}
 @media(prefers-reduced-motion:reduce){}
 </style>
-<link rel="stylesheet" href="lilac.css?v=sky12">
-<main id="app"></main><script src="lessons.js?v=sky12"></script><script>
+<link rel="stylesheet" href="lilac.css?v=pet13">
+<main id="app"></main><script src="lessons.js?v=pet13"></script><script>
 const chapters=['理由・原因','状况・变化','立场・基准','逆接・否定','程度・强调・比较','想象・预测','时间・期间','假定・条件','目的・方法・动作','规则・建议','并列','其他表达','敬语']
 const prompts=['同一场雨，为什么有人失落，有人却很开心？这一章，先从结果听出说话人的心情。','留意动作是在同时发生，还是状态在逐渐变化。','谁在评价？以什么身份？判断的依据又是什么？','听听后半句，结果与前面的预期一致吗？','用具体的画面说明程度，比较两件事的差别。','把眼前的迹象、自己的推测和听来的消息分开。','找到时间线上的一刻，分辨先后、持续与反复。','如果条件改变，结果还会一样吗？','先找目的，再看用什么办法、做了什么动作。','谁定的规矩？说话人是在劝告、命令还是安慰？','列举、追加、替换，看看两件事怎么连起来。','从叙述视角，听出消息来源、语气和心情。','先找动作是谁做的，再决定抬高对方还是谦称自己。']
 const ends=[9,16,25,33,47,53,64,70,77,83,89,100,110]
@@ -154,7 +154,7 @@ window.speechSynthesis?.getVoices()
 const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+String(t)+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
 function draw(s,back='目录',fn='directory()',stay=false){
  const y=window.scrollY
- app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=sky12#levels">‹　文法分级</a>')+'<a href="index.html?v=sky12">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ app.innerHTML='<nav>'+(back?B('‹　'+back,fn):'<a href="index.html?v=pet13#levels">‹　文法分级</a>')+'<a href="index.html?v=pet13">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
  const id=Number(s.match(/data-lesson="(\d+)"/)?.[1]||0)
  if(id!==reading){
    silence();reading=id
@@ -204,7 +204,7 @@ let helped=false
 
 function directory(k=state.k,stay=false){
  tour=-1;state.k=+k;save();let n=Object.keys(state.read).length
- draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="n3.html?v=sky12">云间小课 · 旧知寻宝</a><a href="grammar.html?v=sky12">文法图鉴</a></footer>','',null,stay)
+ draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+items(k).filter(x=>plus13[x.id]).map(x=>B('选学　'+plus13[x.id][0],'openExtra('+x.id+')','link7')).join('')+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="index.html?v=pet13#n3words">N3 单词</a><a href="n3.html?v=pet13">云间小课 · 旧知寻宝</a><a href="grammar.html?v=pet13">文法图鉴</a></footer>','',null,stay)
 }
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
@@ -242,8 +242,9 @@ let thought=''
 function reveal(i){thought=document.getElementById('thought').value;lesson(i)}
 function scene(i,mini=false){
  const cat=[39,41,43].indexOf(i)
- const slot=cat<0?(i-1)%12:cat
- const file=cat<0?'story'+Math.floor((i-1)/12):'kitten'
+ const pal=[21,23,33,35,56,70,71,75,80,81,89,97].indexOf(i)
+ const slot=pal>=0?pal:cat<0?(i-1)%12:cat
+ const file=pal>=0?'pal':cat<0?'story'+Math.floor((i-1)/12):'kitten'
  const shift=({8:16,9:16,11:28,12:28,68:16,69:16,71:12,72:12})[i]||0
  const width=420+(slot%3===2?shift:-shift)
  const left=420*(slot%3)-(slot%3===2?shift:0)
@@ -296,6 +297,19 @@ function difference8(x){
 }
 function close7(){tour=-1;state.k=4;save();practice(4,1,false)}
 
+const plus13={
+15:['につれて','随着一方逐渐变化，另一方也自然地发生变化。','动词辞书形或表示变化的名词＋につれて','日が暮れるにつれて、寒くなった。','天色渐暗，气温也降了下来。','描述渐变时和「にしたがって」常能互换。表示遵照指示时，只用「指示にしたがって」。'],
+16:['がちだ','容易反复出现某种情况，往往是说话人不希望看到的。','动词去掉「ます」或名词＋がちだ','最近、授業に遅刻しがちだ。','最近上课老是迟到。','「ばかりだ」强调变化一直朝一个方向发展。「がちだ」强调同样的情况常发生。'],
+37:['にくい','做起来费劲，也可以说某种变化不容易发生。','动词去掉「ます」＋にくい','雨の日は洗濯物が乾きにくい。','下雨天衣服不容易干。','「乾きやすい」是容易干，「乾きにくい」是很难干。两个词都在说难易程度。'],
+56:['たとたん（に）','前一个动作刚完成，就突然发生了意料之外的事。','动词た形＋とたん（に）','家を出たとたん、雨が降り出した。','刚一出门就下起了雨。','「ところに」可以把场景定在动作进行中。「たとたん」把时间锁定在刚完成的瞬间。'],
+60:['ついでに','本来要做一件事，利用这个机会顺便做另一件事。','动词辞书形、た形或名词＋の，后接「ついでに」','買い物のついでに、手紙を出した。','买东西时顺便寄了封信。','「たびに」说每次都做。「ついでに」说这次顺手做了，未必每次都做。'],
+66:['ことになる','说明某件事已经定下来，把重点放在决定的结果上。','动词辞书形或ない形＋ことになる','来月、大阪で働くことになった。','已经定下来，我下个月去大阪工作。','「働くことにした」强调是我做的决定。「働くことになった」只告诉你安排定了，可能是协商的结果。']
+}
+function openExtra(id){thought='';tour=-1;lesson(id);let a=app.querySelector('.supplement');a.open=true;a.scrollIntoView({block:'center'})}
+function extra13(id){
+ const [name,meaning,form,jp,cn,tip]=plus13[id]
+ return '<details class="extra supplement"><summary>选学　·　'+name+'</summary><p>'+meaning+'</p><p><b>接续</b>　'+form+'</p>'+bilingual(jp,cn)+'<p>'+tip+'</p></details>'
+}
 function lesson(i,t=0){
  let x=D[i-1],k=x.k;state.k=k
  const sample='<div class="jp" lang="ja">'+example(x)+'</div><p class="trans">'+x.t+'</p>'
@@ -312,6 +326,7 @@ function lesson(i,t=0){
    panes[0]=explain8(x)
    panes[3]=difference8(x)
  }
+ if(plus13[i])panes[0]+=extra13(i)
  draw('<small>第 '+pad(k+1)+' 章　·　'+chapters[k]+'</small><h1 lang="ja">'+x.name+'</h1>'+soundBar(i)+'<div class="tabs">'+['用法','接续','例句','辨析'].map((v,j)=>B(v,'lesson('+i+','+j+')',t===j?'on':'')).join('')+'</div><div class="rule">'+panes[t]+'</div><p class="quiet" id="my"></p>'+primary((tour>=0?(stops[tour][2].at(-1)===i?'本组练习':'本组下一项'):items(k).every(d=>d.id===i||state.read[d.id])?'学完，进入章末练习':'学完，下一项')+'　›','finish('+i+')'),'再猜一次','guess('+i+')')
  document.getElementById('my').textContent=thought?'我的猜想　'+thought:''
  app.querySelector('nav a').outerHTML=tour>=0?B('本组目录','stopAt(tour)'):B('章节目录','directory()')
