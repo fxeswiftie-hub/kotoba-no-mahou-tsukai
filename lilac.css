@@ -39,7 +39,7 @@ body:has(#card):before{background:none}
 #card button:not(.light),#card .tip{border-color:#e5d9f7}
 #card .light{color:#6a4b92;background:#f3ebff}
 @media(max-width:600px){.banner{background-size:34% auto,cover,cover;min-height:134px}.hero,.wrap>header{padding:20px 12px}.sheet .banner.intro h1{font-size:22px}.sheet .banner.intro{padding-right:21%}.list .row{flex-wrap:wrap}.list .row h2{font-size:19px}.sheet .rows section div{overflow-wrap:anywhere}.sheet>h1{padding-right:7%}}
-.wand{vertical-align:middle}.wand g{animation:starLight 2.2s ease-in-out infinite}@keyframes starLight{50%{opacity:.3;filter:drop-shadow(0 0 3px #ffd576)}}@media(prefers-reduced-motion:reduce){.wand g{animation:none}}
+
 .sheet .quizHead{padding-right:16%}
 .sheet .quizHead+.bar{width:84%}
 .sheet .rule .dist h2{overflow-wrap:anywhere}
@@ -47,3 +47,24 @@ body:has(#card):before{background:none}
 .sheet .rule .entry:first-of-type{border-top:none}
 .sheet .rows strong{display:block}
 .sheet .rule .rows section div{margin-top:4px}
+/* Keep the original mountain panorama visible beside the lavender title area. */
+#panel .booktop,header.banner,.sheet .banner.intro{
+ background:linear-gradient(90deg,#efe6ff 0%,#f4eaffef 18%,#f4eaff33 54%,transparent 72%),url(clouds.webp) center 51%/cover;
+ border-color:#e3d7ef
+}
+#panel .booktop{background-position:center,70% 52%}
+.banner small,#panel .booktop small{color:#63517c}
+.illustration{display:block;margin:6px auto;width:min(236px,55vw,30vh);aspect-ratio:1;mix-blend-mode:multiply;pointer-events:none;background-size:300% 400%;background-repeat:no-repeat}
+.illustration.mini,.rule .illustration{width:min(172px,44vw,24vh)}
+.illustration.cat{background-size:300% 100%}
+@media(max-width:600px){
+ header.banner,.sheet .banner.intro{background-position:center,68% 51%;background-image:linear-gradient(90deg,#efe6fff5,#f4eaffe8 32%,#f4eaff30 64%,transparent),url(clouds.webp)}
+ .sheet .banner.intro h1{max-width:10em;text-shadow:0 0 6px white}
+}
+@media (any-pointer:fine){
+ html,body,body *{cursor:url("cursor.svg") 1 1,auto!important}
+ body :is(a,button,summary,select,[onclick],label,input[type=checkbox]),body :is(a,button,summary,select,[onclick],label) *{cursor:url("cursor.svg") 1 1,pointer!important}
+ body textarea,body input:not([type=checkbox]){cursor:text!important}
+ body button:disabled,body button:disabled *{cursor:default!important}
+}
+.stop .illustration{width:100%;max-width:124px;margin:0 auto}
