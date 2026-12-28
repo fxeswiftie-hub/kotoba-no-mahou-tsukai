@@ -71,3 +71,9 @@ dialog#panel{padding:60px clamp(18px,5vw,32px) 26px;width:min(492px,95vw);max-he
  html:has(#print17),body:has(#print17){display:block!important;padding:0;margin:0;width:210mm;height:297mm;min-height:0;background:#fff!important;overflow:hidden}
  #print17{display:block;width:210mm;height:297mm;object-fit:contain}
 }
+
+#reader #help17{font-size:16px;line-height:1.85;padding:8px 0;color:#594176}
+#reader #help17:empty{display:none}
+#reader .study17 .opts17{gap:9px;margin:14px 0 10px}
+#reader .study17 .guide{margin-top:10px}
+#panel .booktop{margin-top:5px}

@@ -1,0 +1,128 @@
+const fs=require('fs'),vm=require('vm'),assert=require('assert')
+// Run with node tests/recall.cjs. This simulates a fresh and a migrated browser with no student data.
+process.chdir(require('node:path').resolve(__dirname,'..'))
+const storage={getItem(k){return this[k]??null},setItem(k,v){this[k]=String(v)}}
+function boot(){
+ const els={}
+ function node(id){
+   return {id,style:{},value:'',setAttribute(k,v){this[k]=v},querySelectorAll(){return []},scrollIntoView(){},append(el){if(el.id)els[el.id]=el},showModal(){this.open=true},close(){this.open=false},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}}},{get(o,k){return o[k]||function(){}}})},toDataURL(){return 'ok'}}
+ }
+ const document={getElementById:id=>els[id]??=node(id),createElement:()=>node('')}
+ const ctx=vm.createContext({assert,console,document,window:{addEventListener(){}},localStorage:storage,location:{hash:''},setTimeout(){},clearTimeout(){},history:{},matchMedia:()=>({matches:false})})
+ const run=src=>vm.runInContext(src,ctx)
+ for (const [,path,inline] of fs.readFileSync('index.html','utf8').matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)) {
+   run(path ? fs.readFileSync(path.split('?')[0],'utf8') : inline)
+ }
+ return run
+}
+let run=boot()
+const auto=`function step(ok=true){
+ const s=session17,c=s.queue[0]
+ if(s.feedback)return advance17()
+ if(!c)throw Error('no current')
+ if(c.stage==='see')return reveal17()
+ if(!ok)return mark17(-1)
+ if(c.type===3){$('spell17').value=map17[c.id].y;return mark17(-2)}
+ assert(c.options.length===4)
+ mark17(c.options.indexOf(c.id))
+}
+function finishAuto(){let guard=0;while(reader.open&&guard++<500)step();assert(guard<500)}
+`
+run(auto+`console.log('words',flat16.length,n3Ids().length,'cloze',cards17.filter(x=>eligible17(x,2)).length)
+assert(cards17.every(x=>x.y&&x.cn&&x.jp));assert(cards17.filter(x=>x.ex&&x.book!=='g').every(x=>eligible17(x,2)))
+for(const i of n3Ids())assert(!n3Body17(i,true).includes('undefined'))
+for(const x of cards17){
+ const s=Rounds.batch([x.id],'exam',1,shuffle)
+ for(let m of [0,1,2,4,5]){
+  if(!eligible17(x,m))continue
+  const c={id:x.id}
+  const opts=choices17(s,c,m)
+  assert(c.options.length===4&&!opts.includes('undefined'))
+ }
+}
+book(1);shelf17();profile();contents16();lesson16(1);book(2)
+daily17(false);assert(session17.ids.length===12)
+for(let i=0;i<8;i++)step()
+step(false);assert(missed17().length===1);console.log('missed initial test',session17.feedback.id)
+`)
+run=boot()
+run(auto+`daily17(false);assert(session17.feedback);assert(missed17().length===1)
+finishAuto()
+assert(learned17().length===12);assert(countDay17()===12)
+assert(!due17().length);assert(missed17().length===1)
+assert(journal.history[0].tries===25)
+book(2);assert.equal(journal.history[0].score,11)
+daily17(false);assert(!reader.open)
+for(let method of [0,1,2,3,4,5]){
+ openRound17('learn','n',method,12,close17,false,false)
+ finishAuto()
+}
+assert(learned17('n').length===72)
+openRound17('review','all',0,30,close17,false,false)
+while(!session17.finalRound)step()
+while(session17.queue.length>1)step()
+step();step(false)
+finishAuto()
+assert(session17.done.length===30)
+assert(missed17().length===2)
+openRound17('exam','t:1',0,12,close17,false,false)
+step(false);finishAuto()
+assert(missed17().length===3)
+redo17();finishAuto()
+$('topic17').value='both';$('from17').value='learned';$('amount17').value=12
+vault.studyN3=JSON.stringify({read:{1:true},errors:{1:0}})
+paper17();assert(paperDraw17.length===12);assert(paperDraw17.filter(q=>q.kind==='文法').length===1)
+drawSheet17(false);assert($('dl17').href==='ok')
+$('from17').value='wrong';paperPool17();assert(paperDraw17.length===4);drawSheet17(true)
+let r=log17(missed17()[0].id)
+const day=today17()
+Rounds.pass(r,day,false);assert(r.error!=null)
+Rounds.pass(r,day+1,false);Rounds.pass(r,day+1,false);assert(r.error!=null)
+Rounds.pass(r,day+2,false);assert(r.error==null)
+console.log('repeated attempts',journal.history[2].tries,'sessions completed',journal.history.length)
+`)
+storage.kotobaPeople=JSON.stringify([{id:'',name:'first'},{id:'a',name:'second'}]);storage.kotobaActive='a'
+run=boot();run("assert(!learned17().length);assert(!Object.keys(grammar17()).length)")
+storage.kotobaActive='';run=boot();run("assert(learned17().length>0);assert(journal.history.length>0)")
+delete storage.garden17
+storage.kotobaGarden=JSON.stringify([0,9,10])
+storage.kotobaText1=JSON.stringify({active:true,k:2,status:{'2-0':2,'2-1':1},rounds:{2:{ids:['2-0','2-1','2-3'],at:1}}})
+run=boot();run("assert(learned17().length===4);assert(missed17().length===1);daily17(false);assert.equal(session17.ids[0],'2-1')")
+
+run=boot()
+run(auto+`
+for(const m of [6,7]){
+ openRound17('exam','n:-1',m,12,close17,false,false)
+ assert.equal(session17.ids.length,12)
+ assert(session17.queue[0].options.every(id=>map17[id]))
+ if(m===7)assert(session17.queue[0].transcript)
+ step(false);finishAuto()
+ assert.equal(journal.history[0].score,11)
+ assert(page.innerHTML.includes('逐题解析'))
+}
+console.log('N3 reading and listening passed')
+`)
+
+run(`
+// A mistake on the last question must give two more independent recalls, even in one-card reviews.
+for(const size of [1,2,4,12,30]){
+ const ids=Array.from({length:size},(_,i)=>'test'+i)
+ const r=Rounds.batch(ids,'review',0,shuffle),log={}
+ function attempt(ok){
+   const c=r.queue[0]
+   Rounds.answer(r,log,ok,shuffle,400);r.feedback=null
+   return c.id
+ }
+ while(!r.finalRound||r.queue.length>1)attempt(true)
+ const failed=attempt(false)
+ let n=0
+ while(r.queue.length){if(attempt(true)===failed)n++;assert(n<=2)}
+ assert.equal(n,2)
+ assert.equal(new Set(r.done).size,size)
+ assert.equal(log[failed].due,401)
+ Rounds.pass(log[failed],401,false);assert.equal(log[failed].due,402)
+ Rounds.pass(log[failed],402,false);assert.equal(log[failed].due,405)
+ Rounds.pass(log[failed],402,false);assert.equal(log[failed].due,405)
+}
+`)
+console.log('All recall checks passed')

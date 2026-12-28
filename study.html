@@ -155,7 +155,7 @@ window.speechSynthesis?.getVoices()
 const B=(t,fn,c='')=>'<button class="'+c+'" onclick="'+fn+'">'+String(t)+'</button>',primary=(t,fn)=>B(t,fn,'primary full')
 function draw(s,back='目录',fn='directory()',stay=false){
  const y=window.scrollY
- app.innerHTML='<nav>'+(back?'<button class="prev17" aria-label="返回'+back+'" title="返回'+back+'" onclick="'+fn+'">'+Learner.back+'</button>':'<a class="prev17" aria-label="返回文法分级" href="index.html?v=dew17#levels">'+Learner.back+'</a>')+'<a href="index.html?v=dew17">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
+ app.innerHTML='<nav>'+(back?'<button class="prev17" aria-label="返回'+back+'" title="返回'+back+'" onclick="'+fn+'">'+Learner.back+'</button>':'<a class="prev17" aria-label="返回文法分级" href="index.html?v=dew18#levels">'+Learner.back+'</a>')+'<a href="index.html?v=dew18">回到首页</a></nav>'+(saved?'':'<p>此浏览器无法保存进度。</p>')+(back?'<div class="wrap"><section class="sheet fade">'+s+'</section></div>':s)
  const id=Number(s.match(/data-lesson="(\d+)"/)?.[1]||0)
  if(id!==reading){
    silence();reading=id
@@ -205,7 +205,7 @@ let helped=false
 
 function directory(k=state.k,stay=false){
  tour=-1;state.k=+k;save();let n=Object.keys(state.read).length
- draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+items(k).filter(x=>plus13[x.id]).map(x=>B('选学　'+plus13[x.id][0],'openExtra('+x.id+')','link7')).join('')+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="index.html?v=dew17#n3words">N3 单词</a><a href="n3.html?v=dew17">云间小课 · 旧知寻宝</a><a href="grammar.html?v=dew17">文法图鉴</a></footer>','',null,stay)
+ draw('<header class="banner"><small>ことばの魔法使い</small><h1>N3 文法</h1><small>已学 '+n+' / 110　·　13 章</small></header>'+schedule()+'<div class="modes">'+['新修','复修','乱修'].map((m,i)=>B(icon(i)+'<div><strong>'+m+'</strong><small>'+['逐章学习','按章练习','跨章抽题'][i]+'</small></div>',['pick(0)','pick(1)','randomSet()'][i])).join('')+'</div><div class="grid"><aside>'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>'+x+'<span>'+count(j)+'/'+items(j).length+'</span>','directory('+j+',true)',j==k?'on':'')).join('')+'</aside><select class="mobile" aria-label="选择章节" onchange="directory(+this.value,true)">'+chapters.map((x,j)=>'<option value="'+j+'" '+(j==k?'selected':'')+'>'+pad(j+1)+'　'+x+'　'+count(j)+' / '+items(j).length+'</option>').join('')+'</select><section class="list"><div class="row"><h2>'+chapters[k]+'</h2><div>'+B('新修','intro('+k+')','primary')+B('复修','types('+k+')')+'</div></div>'+items(k).filter(x=>plus13[x.id]).map(x=>B('选学　'+plus13[x.id][0],'openExtra('+x.id+')','link7')).join('')+(k===4?B('夏夜花火　·　分组课堂　›','hub()','primary full'):'')+'<div style="padding:0 8px 12px"><label class="quiet"><input type="checkbox" '+(showMeanings?'checked':'')+' onchange="showMeanings=this.checked;directory(state.k,true)"> 显示全部释义</label></div>'+items(k).map(x=>B('<span class="number">'+pad(x.id)+'</span><span class="jp" lang="ja">'+x.name+'</span><span class="quiet" style="'+(showMeanings?'display:block':'')+'">'+(showMeanings||state.read[x.id]?x.m:'')+'</span><span>'+(state.read[x.id]?'✓':'›')+'</span>','guess('+x.id+')','line')).join('')+'</section></div><footer>'+B('我的错题　'+Object.keys(state.errors).length,'errors()')+'<a href="index.html?v=dew18#n3words">N3 单词</a><a href="n3.html?v=dew17">云间小课 · 旧知寻宝</a><a href="grammar.html?v=dew17">文法图鉴</a></footer>','',null,stay)
 }
 function pick(m){
  draw('<small>N3 文法</small><h1>'+(m?'复修':'新修')+'</h1><p class="quiet">'+(m?'课堂上学过的章节也能直接练。':'点选章节开始，数字为已学项数。')+'</p><div class="chapters">'+chapters.map((x,j)=>B('<small>'+pad(j+1)+'</small>　'+x+' <small>'+count(j)+'/'+items(j).length+'</small>',(m?'types':'intro')+'('+j+')')).join('')+'</div>')
@@ -237,7 +237,7 @@ function example(x){
 }
 function guess(i){
  thought='';const x=D[i-1];state.k=x.k;save()
- draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div>'+soundBar(i)+'<p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'),tour>=0?'回到本组':'目录',tour>=0?'stopAt(tour)':'directory()')
+ draw('<small>新修　/　'+chapters[x.k]+'　·　'+(i-(ends[x.k-1]||0))+' / '+items(x.k).length+'</small>'+scene(i)+'<div class="jp example" lang="ja">'+example(x)+'</div>'+soundBar(i)+'<p>标亮的部分表达什么意思？前面接的是什么形式？</p><details><summary>写下猜想（可选）</summary><textarea style="width:100%;font:inherit" id="thought" rows="2" placeholder="意思、接续……"></textarea></details>'+primary('看看讲解　›','reveal('+i+')'),tour>=0?'回到本组':'本章',tour>=0?'stopAt(tour)':'intro('+x.k+')')
 }
 let thought=''
 function reveal(i){thought=document.getElementById('thought').value;lesson(i)}
@@ -416,11 +416,19 @@ function launch(a,l,all=false){
  const list=all||l.startsWith('花火')?a:a.filter(q=>!resting(q.id))
  if(!list.length)return draw('<h1>这轮没有待练题目</h1><p>已会的文法会至少间隔七天再出现。</p>'+(a.length?primary('仍然练习全部','forceReview()'):'')+B('回到目录','directory()')),forceReview=()=>launch(a,l,true)
  deck=list;label=l;pos=0;miss=[];question()}
+function quizUp17(){
+ if(label.startsWith('复修'))return 'types('+state.k+')'
+ if(label.startsWith('到期'))return 'agenda()'
+ if(label.startsWith('错题'))return 'errors()'
+ if(label.startsWith('花火'))return tour>=0?'stopAt('+tour+')':'hub()'
+ if(label.startsWith('章末'))return 'intro('+state.k+')'
+ return 'directory()'
+}
 function question(){
  while(deck[pos]?.again&&resting(deck[pos].id))pos++
  if(pos>=deck.length)return summary()
  locked=false;helped=false;const q=deck[pos]
- draw('<div class="row quizHead"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+B('我已经会了','skipKnown()')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>')
+ draw('<div class="row quizHead"><small>'+label+'</small><b>'+(pos+1)+' / '+deck.length+'</b></div><div class="bar"><div style="width:'+100*pos/deck.length+'%"></div></div><small>'+(q.again?'再想一次':names[q.type])+'　·　'+instructions[q.type]+'</small><div class="jp example '+(q.type===3?'passage':'')+'" lang="ja">'+q.stem+'</div>'+(q.clue?'<div class="quiet" lang="ja">'+q.clue+'</div>':'')+'<div class="answers">'+mix([0,1,2,3]).map((n,j)=>'<button data-n="'+n+'" onclick="answer('+n+')"><small>'+'ABCD'[j]+'</small>'+q.opts[n]+'</button>').join('')+'</div><div id="tools" class="tools">'+B('✧　提示','hint()')+B('我不会','answer(-1)')+B('我已经会了','skipKnown()')+'</div><div id="cue" role="status"></div><div role="status" id="feedback"></div>','上一级',quizUp17())
 }
 function skipKnown(){
  if(locked)return
@@ -465,7 +473,7 @@ function repeatDeck(){
 function replayMiss(){launch(mix(miss.map(refresh7)),"错题复习")}
 function summary(){
  miss=miss.filter(q=>!q.again)
- draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again&&!q.skipped).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again&&!q.skipped).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):(deck.some(q=>q.skipped)?'<p>跳过的题目不计入正确率。</p>':'<p>这一轮全部答对了。</p>'))+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B((label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''))
+ draw('<small>'+label+'</small><h1>首次独立答对 '+(deck.filter(q=>!q.again&&!q.skipped).length-miss.filter(q=>!q.again).length)+' / '+deck.filter(q=>!q.again&&!q.skipped).length+'</h1>'+(miss.length?primary('再练首次错题','replayMiss()'):(deck.some(q=>q.skipped)?'<p>跳过的题目不计入正确率。</p>':'<p>这一轮全部答对了。</p>'))+(label.startsWith('花火')?(tour>=0&&tour<3?primary('下一组　›','stopAt(tour+1)'):'')+B('回到夏夜花火','hub()','full'):'')+schedule()+primary('回到文法目录','directory()')+B((label.startsWith('花火')||label.includes('程度・强调・比较')?'换题再练一轮':'再来一轮'),label.startsWith('乱修')?'randomSet()':'repeatDeck()','full')+miss.map(q=>'<div class="block"><b>'+D[q.id-1].name+'</b><p>'+q.opts[0]+'</p>'+q.why+'</div>').join(''),'上一级',quizUp17())
 }
 const stops=[
  ['烟花有多美？','程度与最高评价',[34,35,40,42]],
