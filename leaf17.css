@@ -1,0 +1,73 @@
+/* Navigation is shared by lessons, tests, the reader and the archive. */
+html body .prev17,html #panel #page .prev17,#reader .readerTop .prev17{
+ width:42px;min-width:42px;height:42px;padding:0;margin:0;display:inline-flex;
+ align-items:center;justify-content:center;background:#fbf8ff;color:#654587;
+ border:1px solid #dbcfeb;border-radius:50%;box-shadow:0 2px 6px #794e9310;flex:none
+}
+html body .prev17 svg{fill:none;stroke:currentColor;stroke-width:1.9}
+dialog#panel{padding:60px clamp(18px,5vw,32px) 26px;width:min(492px,95vw);max-height:94dvh;overscroll-behavior:contain}
+#panel #page>.prev17{position:absolute;top:12px;left:18px}
+#panel button.close{top:5px;right:14px;color:#6c5285}
+#scene .hit:is(#deskR,#deskN){display:flex;align-items:flex-start;justify-content:flex-end;color:transparent;overflow:visible;font-size:0}
+#scene .hit:is(#deskR,#deskN)::after{
+ content:attr(data-count);transform:translate(9%,-42%);color:#5e426e;background:#fffaf0;
+ padding:.13cqw 1.1cqw;border:1px solid #d0b476;border-radius:20px;font:600 1.35cqw/1.5 var(--font);box-shadow:0 2px 8px #85576b20
+}
+#mobile article .row button{padding:8px 2px;font-size:clamp(14px,4vw,16px)}
+#mobile article .row span{display:block;font-size:14px;letter-spacing:.07em}
+#panel #page .hub17{display:grid;gap:10px;margin-top:16px}
+#panel #page .hub17 button{text-align:left;padding:14px;margin:0;width:100%;border-radius:17px;display:flex;align-items:center;gap:13px;background:linear-gradient(125deg,#fff,#fbf7ff);box-shadow:0 4px 12px #67448409;color:#694789}
+#panel #page .hub17 button:first-child{background:linear-gradient(110deg,#eee4ff,#f8f3ff);border-color:#cdb9eb}
+.hub17 svg{width:43px;padding:10px;border-radius:15px;background:#eee6fa;stroke:#7250a0;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.hub17 button:nth-child(2) svg{background:#e5f3ef;stroke:#407e78}
+.hub17 button:nth-child(3) svg{background:#fff0e1;stroke:#996441}
+.hub17 button:nth-child(4) svg{background:#f9e5f2;stroke:#975b83}
+.hub17 span{flex:1}
+.hub17 small{display:block;font-size:12px;margin-top:3px;letter-spacing:.02em}
+.hub17 b{font-size:17px;letter-spacing:.04em}
+#page .shelf17{display:flex;align-items:end;justify-content:space-evenly;margin:16px auto 28px;padding:17px 0 0;position:relative;background:linear-gradient(transparent,#cbb5de3d);border-radius:12px}
+.shelf17:after{content:"";position:absolute;bottom:-13px;height:13px;border-radius:4px;width:100%;background:linear-gradient(#f8ead7 24%,#cfa682 31%,#e8caaa);box-shadow:0 8px 14px #63407130}
+#panel #page .shelf17 button{
+ width:43%;margin:0;aspect-ratio:.69;border-radius:5px 13px 9px 4px;position:relative;display:flex;flex-direction:column;justify-content:space-between;align-items:center;
+ background:linear-gradient(90deg,#84649e,#d3b9ec 6%,#ae8bcb 8%,transparent 13%),radial-gradient(ellipse at top,#f2ddff,#bea0de 90%);
+ box-shadow:inset 0 -4px #fbf1e2,inset 0 -7px #a48b80,3px -1px 9px #54386229;border:none;outline:1px solid #fff0cf;outline-offset:-8px;color:#4e3469;padding:16px 7px 18px 11px
+}
+#panel #page .shelf17 button:nth-child(2){background:linear-gradient(90deg,#516897,#bcd7fe 6%,#86a4d2 8%,transparent 13%),radial-gradient(ellipse at top,#f4efff,#94a9da);color:#394e78}
+.shelf17 span{font-size:clamp(10px,2.7vw,12px);letter-spacing:.05em}
+.shelf17 strong{font:700 clamp(17px,5vw,24px)/1.43 'Songti SC','Yu Mincho',serif}
+.shelf17 i{font:28px/1 serif;color:#fff9e9;text-shadow:0 1px 5px #89689b}
+.shelf17 .picked17:before{content:'✓';font-size:14px;position:absolute;right:12%;top:-7px;background:#7c549c;color:white;width:22px;height:34px;clip-path:polygon(0 0,100% 0,100% 100%,50% 76%,0 100%)}
+#panel .field17{display:flex;align-items:center;gap:10px;font-size:15px;margin:11px 0;white-space:nowrap}
+#panel .field17 select{flex:1;min-width:0;padding:11px;color:#513869;font-size:15px;background:#fff;border-radius:13px;border:1px solid #dccdeb}
+#panel hr{border:0;border-top:1px dashed #d4c5ea;margin:20px 0}
+#panel .inline17{display:grid;grid-template-columns:1.25fr 1fr;gap:8px}
+#panel .note17{font-size:14px;line-height:1.75;color:#756388;margin:12px 0}
+#panel #page :is(.half15,.inline17) :is(button,a,input){font-size:15px;min-width:0;padding:10px 4px}
+#page .log17{text-align:left;padding:12px 6px;border-bottom:1px solid #e1d4ed;font-size:15px}
+#page summary{cursor:pointer}
+#page .scroll17{max-height:32dvh;overflow:auto;font-size:15px}
+.scroll17 p{border-bottom:1px dashed #e1d4ed;padding:5px}
+#manual17 label{display:flex;align-items:center;gap:10px;margin:8px 0}
+#panel #page #manual17 input{width:19px;height:19px;accent-color:#70539b;margin:3px 0}
+#canvas17{width:100%;box-shadow:0 3px 17px #58308417}
+#reader .study17 h1{overflow-wrap:anywhere;text-wrap:balance;font-size:clamp(29px,8vw,45px)}
+#reader .opts17{display:grid;gap:11px;margin:26px 0 13px}
+#reader .opts17 .choice17{width:100%;display:flex;justify-content:flex-start;gap:12px;min-height:56px;font-size:18px;text-align:left;background:#fff;border:1px solid #e3d6f2;color:#4e3a65;box-shadow:0 3px 8px #66458c0a;padding:9px 14px;line-height:1.45}
+#reader .opts17 .choice17:hover{background:#f4edff;border-color:#b499d7}
+#reader .opts17 i{background:#f0e9fa;border-radius:50%;font:600 14px/28px var(--font);text-align:center;color:#755496;min-width:28px}
+#reader .opts17 form{text-align:center}
+#reader .opts17 input{background:white;border-color:#c9b8e6;margin-bottom:18px;font-size:18px;text-align:left}
+#reader .idk17{margin-right:24px;font-size:15px}
+#reader .result17{display:flex;gap:14px;align-items:center;color:#a65368;margin:10px 0 24px}
+#reader .right17{color:#71519b}
+#reader .result17 .cub{width:86px;height:86px}
+#reader .study17 .jpLine{overflow-wrap:anywhere}
+#reader .prev17:focus-visible,#panel #page button:focus-visible{outline:3px solid #936db6}
+#print17{display:none}
+@media(max-width:390px){#panel .field17 select{padding:10px 5px}#reader .study17{padding:15px 6%}#panel #page .hub17 button{padding:10px}}
+@page{size:A4 portrait;margin:0}
+@media print{
+ body:has(#print17)>:not(#print17),body:has(#print17):before{display:none!important}
+ html:has(#print17),body:has(#print17){display:block!important;padding:0;margin:0;width:210mm;height:297mm;min-height:0;background:#fff!important;overflow:hidden}
+ #print17{display:block;width:210mm;height:297mm;object-fit:contain}
+}

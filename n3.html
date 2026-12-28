@@ -2,8 +2,8 @@
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2ecfc;color:#51444d;font:17px/1.65 "Songti SC","Noto Serif CJK SC",serif}body:before{content:"";position:fixed;inset:-30px;z-index:-1;background:url(garden.png) center/cover;filter:blur(22px);opacity:.54}main{width:min(94%,550px);margin:auto;padding:18px 0 36px}nav,header,.row{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{margin:0 7px 15px;font-size:15px}a{color:inherit;text-decoration:none}article{border:1px solid #8566ad;border-radius:26px;background:#fffcff;outline:1px solid #dcd0ee;outline-offset:-7px;box-shadow:0 5px #dcd0ee,0 8px #a398b4,0 13px 26px #59414824;padding:clamp(22px,5vw,36px)}.fish{height:120px;width:175px;margin:auto;background:url(garden.png) 30% 43%/360%;mask-image:radial-gradient(ellipse,black 49%,transparent 72%);-webkit-mask-image:radial-gradient(ellipse,black 49%,transparent 72%)}small,nav,.note{color:#796574;font:14px/1.7 system-ui}h1,h2,p{margin:10px 0}h1{font-size:27px}h2{font-size:21px}center{letter-spacing:.04em}button{cursor:pointer;font:inherit;background:#fffcff;color:inherit;border:1px solid #dcd0ee;border-radius:17px;padding:11px 12px;margin:6px 0;width:100%;touch-action:manipulation}button:hover{box-shadow:0 3px 10px #61478124;border-color:#987ba0}.go{background:linear-gradient(#9889bc,#78669e);color:white;border-color:#766193}.light{font:14px system-ui;width:auto;padding:8px 12px}.jp{font:600 clamp(21px,5vw,26px)/1.85 "Hiragino Mincho ProN","Noto Serif CJK JP",serif;white-space:pre-line;margin:20px 0;overflow-wrap:anywhere}b{color:#755993}hr{border:0;border-top:1px dashed #dcd0ee;margin:18px 0}.tip{background:#f2ecfc;padding:12px 16px;border-radius:12px;margin:14px 0}.bar{background:#e4dcee;height:5px;border-radius:6px;margin:14px 0}.bar div{background:#927ab5;height:100%;border-radius:6px}.record{padding:9px 0;border-bottom:1px solid #dcd0ee}.record span{font-size:14px;color:#735586}.success{color:#614781}
 </style>
-<link rel="stylesheet" href="lilac.css?v=pet13"><main><nav><a href="index.html?v=pet13#records">‹ 学习记录</a><a href="grammar.html?v=pet13">文法图鉴 ›</a><a href="study.html?v=pet13">N3 目录</a></nav><article id="card" aria-live="polite"></article></main>
-<script>
+<link rel="stylesheet" href="lilac.css?v=pet13"><main><nav><a aria-label="学习记录"  href="index.html?v=dew17#records" class="prev17"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><a href="grammar.html?v=dew17">文法图鉴 ›</a><a href="study.html?v=dew17">N3 目录</a></nav><article id="card" aria-live="polite"></article></main>
+<link rel="stylesheet" href="leaf17.css?v=17"><script src="common17.js?v=17"></script><script>
 // Original prompts. Each item has a second context for delayed recall.
 const items=[
 ['家賃','やちん · 房租','租房后每月付给房东的钱。','家賃を払う（はらう）',['毎月、大家さんに払うお金を何と言いますか。','每月这笔钱叫什么？用日语回答。','やちん · 房租','でんきだい · 电费','きゅうりょう · 工资','每月支付给房东的钱叫房租。'],['駅前の部屋は、家賃が月に六万円です。','说出「家賃」的读音和意思。','やちん · 房租','ちんぎん · 工资','こうつうひ · 交通费','车站前的房子月租六万日元。']],
@@ -17,8 +17,8 @@ const items=[
 ]
 const card=document.getElementById('card'),key='n3.garden.1',day=86400000
 let db={},local=true,q,id,v,a,itemsLeft,log,idx,hinted,retry,active=false,done=false
-try{db=JSON.parse(localStorage.getItem(key)||'{}')}catch{local=false}
-function save(){try{localStorage.setItem(key,JSON.stringify(db))}catch{local=false}}
+try{db=JSON.parse(vault.getItem(key)||'{}')}catch{local=false}
+function save(){try{vault.setItem(key,JSON.stringify(db))}catch{local=false}}
 const btn=(t,f,c='')=>'<button class="'+c+'" onclick="'+f+'">'+t+'</button>'
 function draw(s){card.innerHTML=s;window.scrollTo(0,0)}
 function due(){return items.map((_,i)=>i).filter(i=>db[i]&&db[i].due<=Date.now())}
@@ -38,7 +38,7 @@ function next(){
  if(!itemsLeft.length)return report(log)
  ;[id,retry]=itemsLeft.shift();a=items[id];v=db[id]?.v||0;q=a[4+v];hinted=0;done=false;idx++;promptCard()
 }
-function head(){return '<header>'+btn('‹ 选课','menu()','light')+'<small>'+(retry?'换个情境':'先自己说')+'　'+idx+' / '+(idx+itemsLeft.length)+'</small></header><div class="bar"><div style="width:'+100*(idx-1)/(idx+itemsLeft.length)+'%"></div></div>'}
+function head(){return '<header>'+btn(Learner.back,'menu()','prev17')+'<small>'+(retry?'换个情境':'先自己说')+'　'+idx+' / '+(idx+itemsLeft.length)+'</small></header><div class="bar"><div style="width:'+100*(idx-1)/(idx+itemsLeft.length)+'%"></div></div>'}
 function promptCard(){draw(head()+'<div class="jp" lang="ja">'+q[0]+'</div><p>'+q[1]+'</p>'+(hinted?'<div class="tip">'+a[2]+'</div>':'')+btn('说好了，核对答案','reveal(0)','go')+(!hinted?btn('给我一点提示','hinted=1;promptCard()'):'')+btn('看三个选项','choices()')+btn('想不起来，学一遍','reveal(2)','light'))}
 function choices(){
  hinted=1;let ids=[2,3,4];for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[ids[i],ids[j]]=[ids[j],ids[i]]}
@@ -46,7 +46,7 @@ function choices(){
 }
 function reveal(m){draw('<small>'+(m===2?'再看一次':m?'借助选项找到了':'对照刚才说的答案')+'</small><h2>'+a[0]+'　'+a[1]+'</h2><div class="jp" lang="ja">'+q[0].replace('（　）','<b>'+q[2]+'</b>')+'</div><p>'+q[5]+'</p><div class="tip">'+a[3]+'</div>'+(m===0?btn('说对了','grade('+hinted+')','go')+btn('没说对 / 没想全','grade(2)'):btn(itemsLeft.length?'继续':'看本轮记录','grade('+m+')','go')))}
 function grade(g){
- if(done)return;done=true
+ if(done)return;done=true;if(!g)Learner.ping()
  let old=db[id]||{},step=g||retry?0:Math.min(3,(old.step||0)+(old.due<=Date.now()?1:0))
  db[id]={v:1-v,step,due:Date.now()+day*(g===2?.007:[1,3,7,14][step])}
  log.push([id,g,retry]);db.last=log;save()
@@ -98,8 +98,8 @@ const sections=['原因与理由','状态与变化','立场与基准','逆接与
 const chapter=i=>i<9?0:i<16?1:i<25?2:i<33?3:4
 const recordKey='garden.review.36b'
 let r
-try{r=JSON.parse(localStorage.getItem(recordKey))}catch{}
-function keep(){try{localStorage.setItem(recordKey,JSON.stringify(r))}catch{local=false}}
+try{r=JSON.parse(vault.getItem(recordKey))}catch{}
+function keep(){try{vault.setItem(recordKey,JSON.stringify(r))}catch{local=false}}
 function hub(){
  draw('<center><small>文法花园　·　N3</small><h1>旧知寻宝</h1><p>读句子，先说出空缺的表达。</p></center>'+
  (r?btn(r.queue.length?'继续上次练习':'看上次记录','runRound()','go'):'')+
@@ -116,7 +116,7 @@ function runRound(hint=false,choose=false){
  const i=r.queue[0],a=lessons[i],n=r.log.length,total=n+r.queue.length
  let options=[a[0],a[3],a[4]]
  for(let k=2;k>0;k--){let j=Math.floor(Math.random()*(k+1));[options[j],options[k]]=[options[k],options[j]]}
- draw('<header>'+btn('‹ 选课','hub()','light')+'<small>'+sections[chapter(i)]+'　'+(n+1)+' / '+total+'</small></header><div class="bar"><div style="width:'+100*n/total+'%"></div></div><div class="jp" lang="ja">'+(r.prev.length?a[5]:a[1]).replace('＿','<b>（　）</b>')+'</div>'+
+ draw('<header>'+btn(Learner.back,'hub()','prev17')+'<small>'+sections[chapter(i)]+'　'+(n+1)+' / '+total+'</small></header><div class="bar"><div style="width:'+100*n/total+'%"></div></div><div class="jp" lang="ja">'+(r.prev.length?a[5]:a[1]).replace('＿','<b>（　）</b>')+'</div>'+
  (hint?'<div class="tip">'+a[2]+'</div>':'')+
  (choose?options.map(x=>btn(x,'checkRound('+(x===a[0]?1:2)+')')).join(''):btn('说好了，核对答案','checkRound('+(hint?4:3)+')','go')+(!hint?btn('给我一点提示','runRound(true)'):'')+btn('看三个选项','runRound('+hint+',true)'))+btn('想不起来','checkRound(2)','light')+
  (n?btn('先看记录','results()','light'):''))
@@ -126,7 +126,7 @@ function checkRound(m){
  draw('<small>第 '+(i+1)+' 项　·　'+(['','借助选项答对了','再记一次','核对口答','核对口答'][m])+'</small><div class="jp" lang="ja">'+(r.prev.length?a[5]:a[1]).replace('＿','<b>'+a[0]+'</b>')+'</div><p>'+a[2]+'</p>'+
  (m>=3?'<p class="note">口答由老师核对。意思和接续都合适的其他说法也算对。</p>'+btn('说对了','markRound('+(m-3)+')','go')+btn('还没想起来','markRound(2)'):btn('继续','markRound('+m+')','go')))
 }
-function markRound(g){r.log.push([r.queue.shift(),g]);keep();runRound()}
+function markRound(g){if(!g)Learner.ping();r.log.push([r.queue.shift(),g]);keep();runRound()}
 function retryRound(){r={prev:r.log,log:[],queue:r.log.filter(x=>x[1]).map(x=>x[0]),newLesson:r.newLesson};keep();runRound()}
 function results(){
  let a=r.prev.length?r.prev:r.log,weak=a.filter(x=>x[1]),right=a.length-weak.length
