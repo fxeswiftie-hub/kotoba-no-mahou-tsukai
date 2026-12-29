@@ -125,19 +125,20 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 #reader .bloom16+.meaning{margin:25px 4%}
 </style><dialog id="reader" aria-label="单词学习"></dialog><main id="scene" aria-label="云上词书，今日一词 とぶ，飞翔">
 <div id="spark"></div><span id="power"></span><div id="leaf"></div>
-<button id="season22" type="button" onclick="switchSeason22(!winter22,true)" aria-label="切换到元旦雪景">元旦雪景</button>
+<button id="season22" type="button" onclick="switchSeason22(!winter22,true)" aria-label="切换到雪雪雪">雪雪雪</button>
+<button id="snowPlay23" class="hit winterOnly22" aria-label="雪雪雪，试一题" title="雪雪雪 · 试一题" onclick="warmup23()"></button>
 <button id="daily22" type="button" class="hit winterOnly22" aria-label="每日一词，帰省ラッシュ，查看返乡潮词卡" onclick="winterTopic22()"></button>
 <div class="flakes22 winterOnly22" aria-hidden="true"></div></main>
 <section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
 <article><section class="winterOnly22 dailyMobile22"><small>每日一词</small>
-<div class="train22" role="img" aria-label="雪天的新干线站台上，旅客带着行李准备回家"></div>
+<button class="train22 play23" aria-label="雪天的新干线站台，开始雪雪雪热身题" onclick="warmup23()"><span>雪雪雪 · 试一题</span></button>
 <h1 lang="ja">帰省ラッシュ</h1>
 <p>「帰省」是回老家探亲，「ラッシュ」指人流高峰。假期一到，大家都赶着回家，就形成了返乡潮。</p>
 <p>中国的返乡潮多在农历春节前。日本人过公历新年，多在 12 月底返乡。</p></section>
 <div class="gardenOnly22"><small>❀　今日一词　❀</small><div class="piece fish"></div><h1 lang="ja">とぶ <button class="sound" aria-label="播放读音" onclick="say('とぶ')"></button></h1><p>飛ぶ　·　飞，飞翔</p><div onclick="say(words[0].ex)"><p lang="ja">鳥が空をとぶ。</p><small>鸟在空中飞翔。</small></div></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
-<div class="foot22"><button onclick="home()">合上书　·　回家</button><button id="mobileSeason22" type="button" onclick="switchSeason22(!winter22,true)">元旦雪景</button></div></section>
+<div class="foot22"><button onclick="home()">合上书　·　回家</button><button id="mobileSeason22" type="button" onclick="switchSeason22(!winter22,true)">雪雪雪</button></div></section>
 <dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
-<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=22"><script src="common17.js?v=17"></script><script src="voice21.js?v=21"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=22"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=23"><script src="snow23.js?v=23"></script><script src="voice21.js?v=21"></script><script>
 const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
 const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
@@ -758,18 +759,18 @@ const power16=()=>new Set([...known.map(i=>words[i].jp+'|'+words[i].kana),...fla
 const num16=i=>String(i+1).padStart(2,'0')
 function sync(){ $('mp').textContent=$('power').textContent=power16() }
 sync()
-function hit(label,x,y,w,h,fn){
+function hit(label,x,y,w,h,fn,id=''){
  const b=document.createElement('button')
  b.title=label;b.setAttribute('data-control',label);b.setAttribute('aria-label',label);b.className='hit'
  b.style.cssText='--x:'+x/10+'%;--y:'+y/5.63+'%;--w:'+w/10+'%;--h:'+h/5.63+'%'
- if(y===393){b.id=x===261?'deskR':'deskN'}b.onclick=fn;$('scene').append(b)
+ if(id)b.id=id;b.onclick=fn;$('scene').append(b)
 }
 hit('个人主页',26,6,98,94,()=>profile())
 ;['灵力','知力','体力','爱力'].forEach((l,i)=>hit(l,128+i%2*114,19+Math.floor(i/2)*34,106,32,()=>profile()))
 hit('图鉴',815,8,84,83,()=>catalog());hit('魔法书',906,8,85,83,()=>book());hit('回家',867,155,128,149,home)
 hit('播放读音',742,178,48,49,()=>say('とぶ'));hit('とぶ',575,174,150,86,()=>say('とぶ'))
 hit('朗读例句',515,311,196,66,()=>say(words[0].ex))
-hit('复习一下',261,393,151,49,()=>turn(true));hit('学习新词',561,393,206,50,()=>turn(false))
+hit('复习一下',261,393,151,49,()=>turn(true),'deskR');hit('学习新词',561,393,206,50,()=>turn(false),'deskN')
 hit('小精灵',844,431,86,78,()=>catalog())
 for(let [x,y] of [[27,30],[44,28],[69,12],[38,59],[11,48],[90,32],[84,75],[13,17],[76,71]]){
  $('spark').innerHTML+='<i style="--x:'+x+'%;--y:'+y+'%;--d:-'+Math.random()*5+'s">✦</i>'
@@ -813,6 +814,7 @@ function openShelf(){
    if(panel.open)panel.close()
    return switchSeason22(location.hash==='#newyear')
  }
+ if(location.hash==='#snow')return warmup23()
  if(location.hash==='#magic')return catalog(1)
  if(location.hash==='#morning')return sample19('4-1')
  if(location.hash==='#rewrite')return sample19('n20')
@@ -834,6 +836,7 @@ window.addEventListener?.('hashchange',openShelf)
 function lionKnown(){try{return power16()||JSON.parse(vault.studyN3||'{}').lion}catch{return known.length}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function celebrate(){
+ if(Snow23.burst())return
  if(!document.body||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
  const layer=document.createElement('div')
  layer.className='sunBurst';layer.setAttribute('aria-hidden','true')
@@ -870,4 +873,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=22"></script><script src="season22.js?v=22"></script><script src="magic17.js?v=22"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=23"></script><script src="season22.js?v=23"></script><script src="magic17.js?v=23"></script></html>

@@ -17,8 +17,8 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{o
 <link rel="stylesheet" href="lilac.css?v=pet13">
 </head>
 <body><main class="app">
-<header class="top"><a aria-label="返回 N3 目录"   href="study.html?v=dew17" class="prev17"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span class="eyebrow">KOTOBA NO MAHOUTSUKAI</span></header>
-<section class="hero"><div class="eyebrow">GRAMMAR GARDEN · 文法花园</div><h1>让文法彼此连接</h1><p>理解一个表达，再看看它与其他表达有什么不同。</p><a href="n3.html?v=dew17" class="primary" style="display:inline-block;margin-top:14px;text-decoration:none">云间小课 · 语法与单词滚动复习 ›</a></section>
+<header class="top"><a aria-label="返回 N3 目录"   href="study.html?v=snow23" class="prev17"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><span class="eyebrow">KOTOBA NO MAHOUTSUKAI</span></header>
+<section class="hero"><div class="eyebrow">GRAMMAR GARDEN · 文法花园</div><h1>让文法彼此连接</h1><p>理解一个表达，再看看它与其他表达有什么不同。</p><a href="n3.html?v=snow23" class="primary" style="display:inline-block;margin-top:14px;text-decoration:none">云间小课 · 语法与单词滚动复习 ›</a></section>
 <div class="tabs"><button class="tab active" id="studyTab" onclick="setMode('study')">文法图鉴</button><button class="tab" id="quizTab" onclick="setMode('quiz')">练习小测</button></div>
 <section id="studyView" class="layout">
 <aside class="box"><h2>文法目录 <span class="eyebrow">N3</span></h2><div id="patternList" class="pattern-list"></div></aside>
@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible{o
 </section>
 <footer class="muted">A SMALL WORLD OF WORDS · GRAMMAR MODULE V0.1</footer>
 </main>
-<link rel="stylesheet" href="leaf17.css?v=17"><script src="common17.js?v=17"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=17"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=23"><script src="snow23.js?v=23"></script><script>
 const patterns=[
 {id:"wake",name:"〜わけがない",meaning:"绝不可能……；不可能……",formation:"普通形 + わけがない（ナ形容词／名词：なわけがない）",note:"说话人根据常识、事实或已有判断，强烈否定某种可能性。语气比单纯的「ない」更强。",examples:[["あのまじめな人が、約束を忘れるわけがない。","那么认真的人，不可能忘记约定。"],["こんなに簡単な問題、子どもでもできないわけがない。","这么简单的问题，连小孩子也不可能做不到。"]],related:["wake-d"],tip:"注意：它表达的是说话人的强烈判断，不是客观证明。"},
 {id:"wake-d",name:"〜わけだ",meaning:"难怪……；也就是说……；当然……",formation:"普通形 + わけだ（ナ形容词／名词：なわけだ）",note:"根据前面的事实或理由，得出一个自然的结论，也常用于表示理解后的恍然大悟。",examples:[["毎日練習しているんですね。上手なわけだ。","原来你每天都练习啊，难怪这么熟练。"],["今日は祝日だから、銀行が休みなわけだ。","今天是假日，所以银行休息是理所当然的。"]],related:["wake"],tip:"和「わけがない」不要混淆：一个表示有理由的结论，一个表示强烈否定可能性。"},
@@ -54,10 +54,10 @@ function selectPattern(i){selected=i;renderList();renderDetail()}
 function openRelated(id){const i=patterns.findIndex(p=>p.id===id);if(i>=0)selectPattern(i)}
 function setMode(m){mode=m;$("studyView").hidden=m!=="study";$("quizView").hidden=m!=="quiz";$("studyTab").classList.toggle("active",m==="study");$("quizTab").classList.toggle("active",m==="quiz");if(m==="quiz")startQuiz()}
 function startQuiz(){order=[...questions.keys()].sort(()=>Math.random()-.5);qi=0;correct=0;renderQuestion()}
-function renderQuestion(){answered=false;if(qi>=order.length){$("quizContent").innerHTML='<div class="result"><div class="eyebrow">PRACTICE COMPLETE</div><strong>'+correct+' / '+order.length+'</strong><p>这次练习完成了。可以再试一次，也可以回到文法图鉴查看知识点。</p><div class="actions"><button class="primary" onclick="startQuiz()">再练一次</button><button class="secondary" onclick="setMode(\'study\')">查看文法</button></div></div>';$("quizCount").textContent="练习完成";$("progressBar").style.width="100%";return}
+function renderQuestion(){Snow23.clear();answered=false;if(qi>=order.length){$("quizContent").innerHTML='<div class="result"><div class="eyebrow">PRACTICE COMPLETE</div><strong>'+correct+' / '+order.length+'</strong><p>这次练习完成了。可以再试一次，也可以回到文法图鉴查看知识点。</p><div class="actions"><button class="primary" onclick="startQuiz()">再练一次</button><button class="secondary" onclick="setMode(\'study\')">查看文法</button></div></div>';$("quizCount").textContent="练习完成";$("progressBar").style.width="100%";return}
 const q=questions[order[qi]];$("quizCount").textContent="练习 "+(qi+1)+" / "+order.length;$("score").textContent="正确 "+correct;$("progressBar").style.width=(qi/order.length*100)+"%";
 $("quizContent").innerHTML='<div class="eyebrow">QUESTION '+String(qi+1).padStart(2,"0")+'</div><div class="question">'+q.sentence+'</div><div class="choices">'+q.options.map((o,i)=>'<button class="choice" onclick="answer('+i+')" id="choice'+i+'">'+(i+1)+'.　'+o+'</button>').join("")+'</div><div class="feedback" id="feedback"></div><div class="actions"><button class="primary" id="nextQuestion" onclick="nextQuestion()" disabled>下一题 ›</button><button class="secondary" onclick="openPatternFromQuiz()">查看相关文法</button></div>'}
-function answer(i){if(answered)return;answered=true;const q=questions[order[qi]];if(i===q.answer){correct++;Learner.ping()}q.options.forEach((o,n)=>{const b=$("choice"+n);if(n===q.answer)b.classList.add("correct");else if(n===i)b.classList.add("wrong");b.disabled=true});$("feedback").classList.add("show");$("feedback").innerHTML=(i===q.answer?"✧ 回答正确！":"再看看这个区别。正确答案是「"+q.options[q.answer]+"」。")+"<br>"+q.why;$("nextQuestion").disabled=false;$("score").textContent="正确 "+correct}
+function answer(i){if(answered)return;answered=true;const q=questions[order[qi]];if(i===q.answer){correct++;Learner.ping();Snow23.burst()}q.options.forEach((o,n)=>{const b=$("choice"+n);if(n===q.answer)b.classList.add("correct");else if(n===i)b.classList.add("wrong");b.disabled=true});$("feedback").classList.add("show");$("feedback").innerHTML=(i===q.answer?"✧ 回答正确！":"再看看这个区别。正确答案是「"+q.options[q.answer]+"」。")+"<br>"+q.why;$("nextQuestion").disabled=false;$("score").textContent="正确 "+correct}
 function nextQuestion(){qi++;renderQuestion()}
 function openPatternFromQuiz(){const q=questions[order[qi]];const i=patterns.findIndex(p=>p.id===q.pattern);if(i>=0)selected=i;renderList();renderDetail();setMode("study")}
 renderList();renderDetail();

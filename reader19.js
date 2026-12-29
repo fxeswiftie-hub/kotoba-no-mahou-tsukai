@@ -120,6 +120,7 @@ function learnCard19(x,detail){
  tabs.map(([,v],i)=>'<section class="pane19" '+(i?'hidden':'')+'>'+v+'</section>').join('')
 }
 function sample19(id,opened=false,up='book(1)'){
+ Snow23.clear()
  const x=map17[id]
  if(x.i!=null)wi=x.i
  if(!practice17?.preview)sample19.pos=panel.scrollTop||0
@@ -156,6 +157,7 @@ function requestCue19(b){
  $('cue19').scrollIntoView({block:'nearest'})
 }
 function spark19(){
+ if(Snow23.burst())return
  if(!reader.open||!reader.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
  const sheet=document.createElement('div')
  sheet.className='fire19';sheet.setAttribute('aria-hidden','true')

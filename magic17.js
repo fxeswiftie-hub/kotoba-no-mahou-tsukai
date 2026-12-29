@@ -158,7 +158,7 @@ function book(section=0){
  lookup15=null;practice17=null
  if(section===4)return shelf17()
  const d=grammar17()
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=petal21"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=snow23"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((v,i)=>btn(v,'book('+i+')',i===section?'selected':'')).join('')
  const body=[tier,section===1?wordHub17():'',section===2?records17(d):'','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的词…"></textarea><small id="saved"></small>']
  show(header17('魔法书')+'<div class="booknav">'+tabs+'</div>'+body[section])
@@ -325,6 +325,7 @@ function openRound17(kind,slot,method,size,back,resume,home){
  lookup15=null;practice17=session17;panel.close();paint17()
 }
 function exit17(){
+ Snow23.clear()
  reader.close();stopWord21();practice17=null;save17()
  goBack17()
 }
@@ -389,6 +390,7 @@ function reveal17(){
  s.queue.shift();paint17()
 }
 function paint17(){
+ Snow23.clear()
  const s=session17,c=s.queue[0],f=s.feedback
  if(!c&&!f)return finish17()
  const id=f?.id||c.id,x=map17[id],isSee=!f&&c.stage==='see',isN=x.book==='n'
@@ -414,11 +416,19 @@ function paint17(){
    if(c.type===1||c.type===7)sound=c.type===7?scenes17[x.jp].text:x.y
  }
  const stage=f?f.stage:c.stage
+ const quiz=!f&&!isSee
+ const snow=Snow23.active
+ if(snow&&quiz&&s.kind!=='exam'&&c.type===0){
+   const img=picture19(x)
+   body=body.replace('听读音</button>',x.y+'</button>').replace('<div class="opts17">',img+'<div class="opts17">')
+ }
  const title=({see:'初识',test:'小测',final:'整组复测',bridge:'穿插回想',exam:'自检'})[stage]
  const count=stage==='see'?Object.keys(s.seen).length:stage==='test'?s.ids.filter(id=>s.score[id]).length:s.done.length
  const label=s.kind==='exam'?'自检　'+count+' / '+s.ids.length:(home17?(s.kind==='due'?'今日复习':'今日新词'):names17[s.kind])+' · '+title+'　'+count+'/'+s.ids.length
  const pct=s.kind==='exam'?s.done.length:s.ids.reduce((a,id)=>a+(s.done.includes(id)?1:s.score[id]?0.55:s.seen[id]?0.2:0),0)
- reader.innerHTML='<div class="paper"><div class="readerTop">'+back17('exit17()')+'<span>'+label+'</span>'+star+'</div><div class="meter" style="width:'+100*pct/s.ids.length+'%"></div><div class="leafText study17">'+body+'</div><footer><div id="readMsg" role="status"></div>'+cta+'</footer></div>'
+ const heading=snow&&quiz?(s.kind==='exam'?'单词自检':'单词练习'):label
+ const progress=snow?'<div class="progress23"><div class="meter" style="width:'+100*pct/s.ids.length+'%"></div><small>'+(quiz?title+'　'+count+' / '+s.ids.length:'')+'</small></div>':'<div class="meter" style="width:'+100*pct/s.ids.length+'%"></div>'
+ reader.innerHTML='<div class="paper"><div class="readerTop">'+back17('exit17()')+'<span>'+heading+'</span>'+star+'</div>'+progress+'<div class="leafText study17'+(quiz?' asking23':'')+'">'+body+'</div><footer><div id="readMsg" role="status"></div>'+cta+'</footer></div>'
  if(!reader.open)reader.showModal()
  reader.scrollTop=0;save17()
  if(!saved17)$('readMsg').textContent='本机空间不足，进度暂未保存。'
@@ -454,6 +464,7 @@ function mark17(i){
  }
  if(s.kind!=='exam'&&ok)Learner.ping()
  if(s.kind==='exam'&&!s.queue.length)return finish17()
+ if(Snow23.picked(s,i,ok))return
  paint17()
  if(ok&&s.kind!=='exam')spark19()
 }
@@ -508,8 +519,8 @@ function records17(g){
  details('学习与自检',journal.history.length?'最近 '+journal.history.length+' 组':'暂无记录',journal.history.map(z=>'<div class="history19">'+date17(z.at)+'　'+names17[z.kind]+'　'+z.score+'/'+z.ids.length+' 无误<br><small>'+z.ids.map(id=>map17[id].jp).join('、')+'</small></div>'))+
  details('逐题记录',journal.recent.length?'最近 '+journal.recent.length+' 题':'暂无记录',journal.recent.map(z=>'<div class="history19">'+date17(z.at)+'　'+map17[z.id].jp+' · '+(z.ok?(z.hinted?'提示后答对':'答对'):'再练')+'<br><small>'+names17[z.kind]+' · '+(z.mode===0?'看日语选中文':modes17[z.mode])+(z.text?'（文字题）':'')+'</small></div>'))+
  row19('错词本',missed17().length+' 词',"setup17('miss','t','book(2)')")+
- row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=petal21#errors')+
- details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=dew17">云间小课</a>'])+'</div>'
+ row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=snow23#errors')+
+ details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=snow23">云间小课</a>'])+'</div>'
 }
 // Private print sheet: no learner names, scores or responses leave the browser.
 function paper17(fromRecords=false){

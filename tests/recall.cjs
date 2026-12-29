@@ -282,3 +282,41 @@ boot('index.html','#newyear')(`assert(winter22);assert(!vault.homeTheme22);winte
 storage.kotobaActive='winter'
 boot('index.html','#magic')(`assert.equal(rootGroups22[family22].key,'用');assert(winter22);assert.equal(learned17('n').length,10)`)
 console.log('New Year, N3 families, resume and shared progress passed')
+
+storage.kotobaActive='other'
+const ice=boot('index.html','#snow')
+ice(`
+ assert(reader.open&&reader.innerHTML.includes('積もる')&&Snow23.active)
+ window.matchMedia=()=>({matches:true})
+ const reply=$('reply23')
+ warmAnswer23(1, {})
+ assert(reply.innerHTML.includes('庭に雪が')&&reply.innerHTML.includes('雪天文法'))
+ assert.equal(countDay17(),0)
+ assert(!journal.history.length)
+ history.replaceState=()=>{}
+ exit17()
+ switchSeason22(true,true)
+ assert.equal(vault.homeTheme22,'winter')
+`)
+boot('study.html','#quiz5')(`assert(Snow23.active);assert(app.innerHTML.includes('N3 文法 · '))`)
+boot('study.html','#snowquiz')(`
+ assert(Snow23.active&&deck.length===3)
+ assert(app.innerHTML.includes('friends23'))
+ const test=deck.slice()
+ for(const q of test){
+  assert(q.opts.length===4&&q.id&&q.custom)
+  assert(feedbackText(q,D[q.id-1]).includes('<mark>'+q.opts[0]+'</mark>'))
+  answer(0);pos++;question()
+  assert.equal(state.attempts[q.id].total,1)
+ }
+ snowQuiz23();answer(1)
+ assert.equal(state.attempts[2].miss,1)
+ assert(deck.length===4&&deck[3].again&&deck[3].id===2)
+`)
+boot()(`
+ assert(winter22)
+ switchSeason22(false,true)
+ assert(!Snow23.active&&$('season22').innerHTML.includes('雪雪雪'))
+`)
+boot('study.html','#quiz5')(`assert(!Snow23.active);assert(!app.innerHTML.includes('N3 文法 · '))`)
+console.log('Snow theme, warm-up, N3 feedback, retries and garden restoration passed')

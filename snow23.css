@@ -1,0 +1,168 @@
+/* 雪雪雪 — all artwork is decorative, questions and responses stay live. */
+#scene #snowPlay23{left:21%;top:29%;width:27%;height:40%;border-radius:20px;background:none;box-shadow:none}
+#scene #snowPlay23:is(:hover,:focus-visible):after{content:'雪雪雪 · 试一题';position:absolute;bottom:5%;left:50%;transform:translateX(-50%);white-space:nowrap;display:block;padding:.36em 1.05em;border-radius:40px;font:500 1.2cqw/1.5 var(--font);color:#584079;background:#fffdf5ed;border:1px solid #dfbb91;box-shadow:0 2px 7px #6f538721}
+#mobile article .play23{position:relative;background:url(art/newyear22.webp) 29.2% 52.2%/367.5% auto no-repeat;border-radius:25px 10px;box-shadow:0 2px 6px #9a73ac17}
+.play23 span{position:absolute;bottom:4%;right:5%;background:#fffdf6eb;font:500 12px/1.6 var(--font);border-radius:20px;padding:3px 10px;color:#644883}
+body[data-season=winter]{
+ --ice23:#302c58;--violet23:#7154ae;--font23:'Hiragino Mincho ProN','Songti SC','Noto Serif CJK JP','Noto Serif CJK SC',serif;
+ --dawn23:radial-gradient(ellipse at 55% 30%,#fffaf5 1%,transparent 66%),linear-gradient(135deg,#efe9fc,#fff6f6 43%,#f6efff 89%,#f0e8ff);
+ --paint23:url(art/snow-study23.webp);
+ --purple23:linear-gradient(120deg,#9569d5,#7965bb);
+ --cap23:url(art/frost23.svg)
+}
+body[data-season=winter]:not(:has(#scene)){background:linear-gradient(156deg,#e9ecff,#fff9f6 51%,#e5ddfa) fixed}
+body[data-season=winter]:not(:has(#scene)):before{display:none}
+body[data-season=winter] :is(#reader .paper,#app .sheet,#card,#quizView,#study){
+ position:relative;isolation:isolate;box-sizing:border-box;
+ background:var(--dawn23);color:var(--ice23);padding-bottom:clamp(72px,12dvh,112px)
+}
+body[data-season=winter] :is(#reader .paper,#app .sheet,#card,#quizView,#study):after{
+ content:'';position:absolute;pointer-events:none;bottom:0;left:0;right:0;z-index:-1;
+ height:clamp(72px,12dvh,113px);background:var(--paint23) left bottom/201.5% auto no-repeat;
+ mask-image:linear-gradient(transparent,#000 42%);border-radius:0 0 17px 17px
+}
+body[data-season=winter] :is(#reader .paper,#app .sheet,#card,#quizView,#study):before{
+ content:'';position:absolute;pointer-events:none;top:0;right:0;z-index:-1;
+ width:min(39%,185px);aspect-ratio:240/180;height:auto;opacity:.93;background:var(--paint23) 37.7% top/522.5% auto no-repeat;
+ clip-path:polygon(0 0,100% 0,100% 100%,64% 100%,82% 71%,77% 58%,59% 47%,64% 37%,73% 41%,73% 23%,58% 23%,58% 38%,38% 39%,0 18%);
+ mix-blend-mode:multiply
+}
+body[data-season=winter] :is(#reader .paper,#app .sheet){
+ background-image:radial-gradient(circle at 9% 25%,#fff 1.7px,transparent 2.7px),radial-gradient(circle at 95% 73%,white 1px,transparent 2px),var(--dawn23);
+ background-size:100% 75px,100% 93px,cover,cover
+}
+body[data-season=winter] #reader .paper:before{top:0}
+body[data-season=winter] #reader .paper:after{border-radius:0}
+body[data-season=winter] #reader footer{background:linear-gradient(transparent,#fff8faed 35%);z-index:2;padding:16px 4% calc(11px + env(safe-area-inset-bottom))}
+body[data-season=winter] #reader footer:has(#readMsg:empty):not(:has(.go)){display:none}
+body[data-season=winter] #reader .readerTop{padding:calc(8px + env(safe-area-inset-top)) 4.2% 2px}
+body[data-season=winter] #reader .readerTop span{font:600 clamp(14px,3.7vw,17px)/1.5 var(--font);color:#3d355d;text-shadow:0 0 6px #fff,0 0 6px #fff}
+body[data-season=winter] #reader .paper:has(.asking23) .readerTop span{font:700 21px/1.5 var(--font23);letter-spacing:.08em}
+body[data-season=winter] #reader .readerTop button{background:#fff9fdcc;box-shadow:none;border:0;color:#7555bc;border-radius:50%}
+body[data-season=winter] #reader .progress23{position:relative;width:73%;min-height:17px;display:flex;align-items:center;margin:0 auto 3px;gap:8px}
+body[data-season=winter] #reader .progress23:before{position:absolute;content:'';left:0;right:0;height:5px;border-radius:12px;background:#e3d9f0;z-index:-1}
+body[data-season=winter] #reader .progress23:has(small:not(:empty)){width:50%;margin-left:15%}
+body[data-season=winter] #reader .progress23 small:not(:empty){position:absolute;left:103%;white-space:nowrap;color:#684999;font:500 12px/1.4 var(--font);font-variant-numeric:tabular-nums;letter-spacing:.02em;text-shadow:0 0 4px #fff}
+body[data-season=winter] #reader .meter,body[data-season=winter] .bar div{height:5px;background:linear-gradient(to right,#ac85e9,#c5a0ea);border-radius:12px}
+body[data-season=winter] #reader .study17{padding-top:clamp(10px,2dvh,20px)}
+body[data-season=winter] #reader .asking23{text-align:center;padding-inline:7%;max-width:540px}
+body[data-season=winter] #reader .asking23 .guide{margin:0 auto 2px;color:#705f89;line-height:1.4;font-size:14px}
+body[data-season=winter] #reader .asking23 h1{font:700 clamp(34px,9vw,45px)/1.35 var(--font23);letter-spacing:.04em;color:var(--ice23);margin:5px 0}
+body[data-season=winter] #reader .asking23 .audio{color:#4d3d71;letter-spacing:.09em;font-size:18px;min-height:35px;flex-direction:row-reverse}
+body[data-season=winter] #reader .warm23 .asking23 .audio{flex-direction:row}
+body[data-season=winter] #reader .asking23 .audio svg{border:1px solid #b598ed;color:#946acb;border-radius:100%;width:31px;height:31px;padding:4px;background:#fbf6ff}
+body[data-season=winter] #reader .asking23>.art19{width:clamp(80px,17dvh,150px);margin:5px auto 10px;mix-blend-mode:multiply}
+body[data-season=winter] #reader .asking23 .idk17{margin-inline:10px;color:#634980}
+body[data-season=winter] #reader .asking23 #cue19{text-align:left}
+body[data-season=winter] #reader .asking23 .art19+#cue19,.warmNote23{font-size:13px;color:#746780}
+body[data-season=winter] .winterArt23{
+ margin:4px auto 14px;width:min(100%,37dvh,334px);aspect-ratio:540/274;mix-blend-mode:multiply;
+ background:var(--paint23) 6.2% 32.9%/232.22% auto no-repeat;pointer-events:none;
+ mask-image:radial-gradient(ellipse 65% 69%,black 63%,transparent 99%)
+}
+body[data-season=winter] .friends23{background-position:94.5% 32.9%}
+body[data-season=winter] .rail23{background:url(art/newyear22.webp) 28% 46%/385% auto no-repeat;mask-image:radial-gradient(ellipse 55% 57%,black 63%,transparent 100%)}
+body[data-season=winter] #reader .warm23 .asking23{padding-top:clamp(8px,2dvh,24px)}
+body[data-season=winter] #reader .warm23 .asking23 h1{font-size:clamp(42px,12vw,54px);margin:0}
+body[data-season=winter] .seal23{border-radius:100px;border:1px solid #5bad98;background:#ebfff7;margin:10px auto 16px;color:#17634f;font-weight:600;padding:5px 22px;display:table}
+body[data-season=winter] .retry23{background:#fff3ee;border-color:#e3a692;color:#874036}
+body[data-season=winter] #reader #reply23 .jpLine{font:600 clamp(20px,4.7vw,25px)/1.6 var(--font23)}
+body[data-season=winter] #reader #reply23 p{font-size:15px;margin:15px auto}
+body[data-season=winter] #reader #reply23 .warmNote23{font-size:13px}
+body[data-season=winter] #app .sheet{border:1px solid #fff;box-shadow:0 12px 40px #765ca414;border-radius:24px}
+body[data-season=winter] #app .sheet:has(.quizHead){max-width:565px;margin:auto;padding:22px clamp(18px,6vw,48px) clamp(72px,12dvh,113px);min-height:calc(100dvh - 104px)}
+body[data-season=winter] #app:has(.quizHead){width:min(565px,96%);padding:0 0 8px}
+body[data-season=winter] #app:has(.quizHead) .wrap{margin:0}
+body[data-season=winter] #app:has(.quizHead) nav{min-height:52px}
+body[data-season=winter] #app .sheet .quizHead{justify-content:center;position:relative;padding:0 0 8px}
+body[data-season=winter] #app .quizHead small{font:600 clamp(16px,4vw,19px)/1.5 var(--font23);color:var(--ice23);text-align:center;letter-spacing:.03em;text-shadow:0 0 3px #fff}
+body[data-season=winter] #app .quizHead b{position:absolute;top:100%;right:6%;font:500 13px/1.3 var(--font);color:#644198;text-shadow:0 0 4px white}
+body[data-season=winter] #app .quizHead+.bar{background:#e3d9f0;width:60%;margin:5px 21% 15px 12%}
+body[data-season=winter] #app .quizHead~small{display:block;text-align:center;font-size:13px;color:#716082}
+body[data-season=winter] #app .quizHead~.example{font:600 clamp(21px,5.3vw,27px)/1.65 var(--font23);padding:12px 0 8px;color:var(--ice23);text-wrap:balance;text-align:center}
+body[data-season=winter] #app .quizHead~.example.passage{font:400 18px/1.8 var(--font);text-align:left;text-wrap:wrap}
+body[data-season=winter] #app .quizHead~.illustration{width:clamp(95px,16dvh,146px);margin:4px auto 8px}
+body[data-season=winter] #app .sheet .tools{margin:7px auto;flex-wrap:wrap;justify-content:center;gap:4px}
+body[data-season=winter] #app .sheet .tools button{border:none;background:none;color:#69488c;font-size:14px;padding:7px 10px;min-height:40px}
+body[data-season=winter] #app #feedback .block{background:#fffcfbc7;padding:13px 16px;border-radius:17px;border:1px solid #eadff9}
+body[data-season=winter] #app #feedback .translation{color:#776484}
+body[data-season=winter] #app #feedback .cheer{margin-block:8px}
+body[data-season=winter] :is(#reader .study17 .opts17,#app .sheet .answers,#answers,#quizView .choices){display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(11px,1.75dvh,17px);margin:18px auto 10px;width:100%;max-width:435px}
+body[data-season=winter] #reader .choice17>i,body[data-season=winter] #app .answers button>small{display:none}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23){
+ position:relative;isolation:isolate;display:flex;justify-content:center;align-items:center;width:100%;
+ min-height:clamp(47px,6.1dvh,60px);padding:7px 23px;overflow:visible;overflow-wrap:anywhere;
+ color:var(--ice23);font:600 clamp(18px,4.7vw,22px)/1.52 var(--font23);letter-spacing:.035em;text-align:center;
+ background:linear-gradient(161deg,#fffefc,#fffbf8 55%,#fcf6ff);border:1.4px solid #ae98ec;border-radius:24px;
+ box-shadow:inset 0 1px 3px white,0 3px 0 #c8b7ef35,0 6px 10px #8971c032;
+ transition:background-color .16s,border-color .16s,box-shadow .16s,transform .16s
+}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23):after,
+body[data-season=winter] :is(#reader .go,#reader a.toGrammar23,#app .sheet .primary):after{
+ content:'';position:absolute;pointer-events:none;width:27%;max-width:98px;aspect-ratio:104/34;left:-4px;top:-12px;
+ background:var(--cap23) center top/100% auto no-repeat;filter:drop-shadow(0 2px 2px #908ac334);transform-origin:50% 50%
+}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23):nth-child(even):after{left:auto;right:-4px;scale:-1 1}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23):nth-child(3n+1):after{width:23%;background-image:var(--cap23);height:19px}
+@media(hover:hover){
+ body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23):not(:disabled):hover{border-color:#8a6dd3;background:#f5efff;transform:translateY(-1px)}
+}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#answers .answer,#quizView .choice,#card .option23):is(.yes,.good,.correct,.hit23){
+ background:linear-gradient(#f5fffe,#d6faec);border-color:#55af90;color:#15604e;opacity:1
+}
+body[data-season=winter] :is(#reader .choice17,#app .answers button,#answers .answer,#quizView .choice):is(.hit23,.yes,.good,.correct):before{content:'✓';position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 19px/1 sans-serif;color:#228360}
+body[data-season=winter] :is(#reader .choice17,#app .answers button,#answers .answer,#quizView .choice):is(.no,.miss23,.bad,.wrong){background:#ffede9;color:#8f3c39;border-color:#cf847a}
+body[data-season=winter] :is(#reader button.go,#reader a.toGrammar23,#app .sheet button.primary){
+ display:flex;align-items:center;justify-content:center;position:relative;overflow:visible;
+ background:linear-gradient(#f5edff,#e4d5ff);color:#433370;border:1px solid #ab8ae9;box-shadow:0 4px 10px #9986ca40,inset 0 2px 3px #ffffffa6;
+ font-weight:600;border-radius:22px;text-shadow:none
+}
+body[data-season=winter] #reader a.toGrammar23{width:min(300px,90%);padding:11px 16px;margin:19px auto 5px}
+body[data-season=winter] #reader .result17.right17 b{border:1px solid #92d7bc;color:#245f54;border-radius:30px;padding:5px 16px;background:#e9fff4}
+body[data-season=winter] #reader .right17 b:before{content:'✓　'}
+body[data-season=winter] #reader .warm23 .go{margin:auto}
+@media(max-height:720px){
+ body[data-season=winter] #app .sheet:has(.quizHead){padding-top:12px}
+ body[data-season=winter] .winterArt23{width:min(100%,29dvh)}
+ body[data-season=winter] #reader .study17 .opts17,body[data-season=winter] #app .sheet .answers{margin-top:13px;gap:11px}
+ body[data-season=winter] #reader .asking23>.art19{width:13dvh}
+}
+@media(max-width:450px){
+ body[data-season=winter] #app:has(.quizHead){width:100%}
+ body[data-season=winter] #app:has(.quizHead) .sheet{border-radius:0}
+ body[data-season=winter] #app:has(.quizHead) nav{padding:0 12px}
+}
+
+
+/* The button's cap jumps first. All effects ignore pointer input. */
+body[data-season=winter] :is(#reader .choice17,#app .sheet .answers button).hit23:after{animation:cap23 .32s ease-out both}
+@keyframes cap23{40%{transform:translateY(-10px) rotate(-7deg)}100%{transform:translateY(-16px) scale(.84);opacity:0}}
+.powder23{position:absolute;pointer-events:none;top:0;left:5%;width:6px;height:5px;background:white;border-radius:50%;box-shadow:8px -10px 0 white,-12px -7px 0 #dedcfb,28px 1px 0 #fdfaff,32px -9px 0 white,7px 6px 2px #b4c6fc;animation:spray23 .34s ease-out both}
+button:nth-child(even) .powder23{left:82%}
+@keyframes spray23{from{transform:scale(.3)}to{transform:translateY(-20px) scale(1.5);opacity:0}}
+body[data-season=winter]:after{content:"";position:fixed;inset:0 auto auto 0;pointer-events:none;width:1px;height:1px;opacity:0;background:url(art/snow-lion23.webp)}
+.snowBurst23,.snowBurst23:popover-open{position:fixed;inset:0;pointer-events:none;border:none;margin:0;padding:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;z-index:2147483640;display:grid;place-items:center;background:radial-gradient(ellipse closest-side,#fff5f8 16%,#eee4ffef 53%,#ffedf28c 84%,transparent 140%);animation:layer23 .94s ease-out both}
+.snowBurst23::backdrop{background:none;pointer-events:none}
+.snowBurst23 .lion23{width:min(93vw,58dvh,488px);aspect-ratio:494/752;background:url(art/snow-lion23.webp) 50% 36.76%/310.93% auto no-repeat;mask-image:radial-gradient(ellipse 50% 49%,black 80%,transparent 100%);animation:lion23 .94s cubic-bezier(.18,.76,.26,1) both}
+.snowBurst23 i{font:normal var(--s23)/1 serif;display:block;position:absolute;left:50%;top:50%;color:white;text-shadow:0 1px 4px #766bb5;animation:star23 .76s var(--d23) ease-out both}
+.snowBurst23 .petal23{background:linear-gradient(130deg,#ffb4c7,#ff8797);width:.44em;height:.73em;border-radius:85% 12% 85% 25%}
+.snowBurst23 .star23{color:#ffcd5d;text-shadow:0 0 5px white,0 0 9px #ffb254}
+@keyframes star23{from{opacity:0;transform:scale(.25)}25%{opacity:1}to{opacity:0;transform:translate(var(--x23),var(--y23)) rotate(147deg) scale(1.12)}}
+@keyframes lion23{0%{transform:translateY(9%) scale(.42);opacity:0}30%{transform:translateY(-2.5%) scale(1.035);opacity:1}53%{transform:translateY(0) scale(1)}75%{opacity:1}100%{transform:scale(.97);opacity:0}}
+@keyframes layer23{0%,100%{opacity:0}15%,76%{opacity:1}}
+@media(prefers-reduced-motion:reduce){
+ .snowBurst23,.snowBurst23:popover-open,.powder23{display:none}
+ body[data-season=winter] :is(#reader .choice17,#app .sheet .answers button).hit23:after{animation:none}
+ body[data-season=winter] :is(.fade,.cub,.flip,.cheer){animation:none}
+}
+
+@media (prefers-reduced-motion:no-preference){
+ body[data-season=winter] :is(#reader .paper,#app .sheet){animation:edge23 13s linear infinite}
+ @keyframes edge23{to{background-position:0 150px,0 93px,0 0,0 0}}
+}
+@media(max-width:480px){
+ body[data-season=winter] #reader .readerTop span{font-size:13px}
+ body[data-season=winter] #reader .progress23:has(small:not(:empty)){margin-left:10%;width:52%}
+ body[data-season=winter] #reader .progress23 small:not(:empty){font-size:11px}
+ body[data-season=winter] #app .sheet .tools button{padding-inline:7px}
+}
