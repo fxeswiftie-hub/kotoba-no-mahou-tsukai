@@ -125,6 +125,7 @@ function sample19(id,opened=false,up='book(1)'){
  if(!practice17?.preview)sample19.pos=panel.scrollTop||0
  panel.close();trail15=[];if(up!=='return15()')lookup15=null
  goBack17=()=>{
+   if(up==='root22')return backRoot22()
    if(up==='book(1)'){book(1);return}
    if(x.k!=null){
      lesson16(x.k)

@@ -1,0 +1,103 @@
+/* A change of scenery. No text controls cover the painted pages. */
+body:not([data-season="winter"]) .winterOnly22,
+body[data-season="winter"] .gardenOnly22{display:none}
+body[data-season="winter"]::before,body[data-season="winter"] #scene,
+body[data-season="winter"] #mobile header button.piece{background-image:url(art/newyear22.webp)}
+body[data-season="winter"] #scene #power{background:linear-gradient(#fffcf7,#fbf4ea);color:#554350}
+body[data-season="winter"] #scene .hit:is([data-control="播放读音"],[data-control="とぶ"],[data-control="朗读例句"]){display:none}
+body[data-season="winter"] #scene [data-control="回家"]{left:86%;top:27.5%;width:13%;height:23%}
+body[data-season="winter"] #scene [data-control="小精灵"]{left:6.6%;top:69%;width:6.5%;height:10%}
+body[data-season="winter"] #scene :is(#deskN,#deskR){top:87.6%;width:18.6%;height:8%;left:24%}
+body[data-season="winter"] #scene #deskN{left:57.5%}
+#scene #daily22{left:52%;top:24%;width:28%;height:47%;border-radius:2.2cqw;box-shadow:none;background:none}
+#scene #season22,#mobile #mobileSeason22{
+ display:flex;align-items:center;justify-content:center;white-space:nowrap;
+ color:#744d40;background:linear-gradient(170deg,#fffefa,#fff3db 72%,#f4dcb9);
+ border:1px solid #c79861;box-shadow:inset 0 0 0 2px #fffbed,0 2px 4px #96591333,0 0 10px 3px #fff4dba6;
+ font-weight:600;letter-spacing:.04em;gap:.3em;border-radius:3em
+}
+#scene #season22{position:absolute;z-index:2;left:92.4%;top:54.1%;margin:0;transform:translateX(-50%);padding:.23em .75em .23em .5em;width:auto;font-size:1.45cqw;line-height:1.65}
+#scene #season22:is(:hover,:focus-visible),#mobile #mobileSeason22:hover{filter:brightness(1.05);box-shadow:inset 0 0 0 2px #fffbef,0 0 12px 5px #ffeab8}
+#season22 svg,#mobileSeason22 svg{width:1.35em;height:1.35em}
+#mobile .foot22{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 4px}
+#mobile .foot22 button{margin:0;width:auto;background:#fffaf0ed;padding:7px 15px;font-size:clamp(14px,3.8vw,16px)}
+.flakes22{position:absolute;inset:0;pointer-events:none;overflow:hidden;mask-image:linear-gradient(#000,transparent 31%,transparent 70%,#000)}
+.flakes22::before,.flakes22::after{
+ content:"";position:absolute;inset:-16cqw -4cqw;
+ background:radial-gradient(circle at 31% 38%,white .09cqw,transparent .2cqw),
+ radial-gradient(circle at 83% 62%,#fffdf8 .12cqw,transparent .29cqw),
+ radial-gradient(circle at 65% 88%,white .05cqw,transparent .15cqw);
+ background-size:16cqw 16cqw;animation:fall22 10s linear infinite
+}
+.flakes22::after{animation-duration:17s;animation-delay:-6s;opacity:.72;left:2cqw}
+@keyframes fall22{0%{transform:translateY(-8cqw)}50%{transform:translateX(-1.2cqw)}100%{transform:translateY(8cqw)}}
+@media(prefers-reduced-motion:reduce){.flakes22{display:none}}
+.train22{background:url(art/newyear22.webp) 29.2% 52.2%/367.5% auto no-repeat;aspect-ratio:455/390;width:min(87%,31dvh,280px);border-radius:28px 10px;border:1px solid #edc18c;outline:1px solid #fff7e9;outline-offset:-4px;margin:12px auto 14px;box-shadow:0 4px 15px #88563512}
+#panel .gloss22{color:#564161;text-align:left;line-height:1.8;font-size:16px}
+#panel .gloss22 h3{text-align:center;margin:0 0 10px;font-size:21px}
+@media(max-aspect-ratio:11/10){
+ body[data-season="winter"]::before{background-position:52% 0%;background-size:auto 480%;filter:blur(7px)}
+ body[data-season="winter"] #mobile header button.mage{background-size:1010%;background-position:2.7% 1.1%}
+ body[data-season="winter"] #mobile article{background:linear-gradient(120deg,#fae9cd,#fffaf3 18%,#fffbf3 65%,#fff0dc)}
+ #mobile .dailyMobile22{color:#583b35;padding:0 4px}
+ #mobile .dailyMobile22 small{display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;letter-spacing:.14em;color:#9f6537}
+ #mobile .dailyMobile22 small:before,#mobile .dailyMobile22 small:after{content:"";height:1px;width:12%;background:#d5a366}
+ #mobile .dailyMobile22 .train22{width:min(87%,29dvh,274px);margin:9px auto}
+ #mobile .dailyMobile22 h1{font-size:clamp(27px,7vw,35px);line-height:1.6;letter-spacing:.04em}
+ #mobile .dailyMobile22 p{text-align:left;margin:7px 0;font-size:clamp(15px,3.8vw,17px);line-height:1.65}
+ #mobile .dailyMobile22 p+p{border-top:1px dashed #e1bd92;padding-top:8px}
+}
+/* One illuminated star per learned headword. */
+#panel #page .archiveTabs22{grid-template-columns:repeat(2,1fr)}
+#panel #page .roots22{--ink22:#493366;--serif22:"Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif;color:var(--ink22);text-align:left;line-height:1.55}
+#panel #page .roots22 :where(button:not(.primary)){margin:0;box-shadow:none;padding:0;border:none;background:transparent;border-radius:0;color:inherit;line-height:inherit;letter-spacing:0}
+#panel #page .roots22 small{font:400 13px/1.5 var(--font);color:#746782;letter-spacing:0}
+.familyHead22{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0 0 6px;font-size:15px;min-height:37px}
+#panel #page .roots22 .all22{width:auto;text-align:left;font-size:14px;color:#6d4b9c;font-weight:600;padding:8px 4px 8px 1px}
+#panel #page .roots22 .all22::after{content:"";display:inline-block;width:6px;height:6px;transform:rotate(45deg);border-top:1.5px solid;border-right:1.5px solid;margin:0 0 2px 5px}
+#panel #page .roots22 .all22:hover{text-decoration:underline;text-underline-offset:4px}
+.emblem22{border-radius:21px;background:radial-gradient(ellipse at 34% 45%,#fffdf5 4%,transparent 46%),linear-gradient(124deg,#efebff,#e5dcf9 50%,#f7edfa);border:1px solid #e6dff2;outline:1px solid #ffffffcb;outline-offset:-5px;display:flex;align-items:center;justify-content:space-around;gap:2px;padding:5px 3px}
+#panel #page .roots22 .arrow22{width:36px;height:42px;display:grid;place-items:center;color:#78599b;border-radius:50%;flex:none}
+#panel #page .roots22 .arrow22:hover{background:#ffffffad}
+.arrow22 svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.next22 svg{transform:rotate(180deg)}
+.amulet22{width:min(31%,110px);aspect-ratio:1;position:relative;display:grid;place-items:center;container-type:inline-size;flex:none}
+.amulet22 svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;stroke:#c39752;stroke-width:1;fill:none}
+.amulet22 circle:first-child{fill:#fffaf2a6}
+.amulet22 path{fill:#fffcff;stroke:#ad8bc9;stroke-width:1.4}
+.amulet22 path.shine22{fill:#ffca56;stroke:#b4781a;filter:drop-shadow(0 0 4px #ffdc46)}
+.amulet22 b{position:relative;font:600 43cqw/1 var(--serif22);color:#5b3a82;text-shadow:0 1px 1px white}
+.caption22{display:grid;gap:2px;justify-items:start;padding-left:4px}
+.caption22 b{font-size:clamp(16px,4vw,19px);font-weight:600;letter-spacing:.05em}
+.caption22 span{font-size:14px;color:#644e7b}
+#panel #page .roots22 .caption22 small{margin-top:3px;color:#6f557f}
+#panel #page .memo22,#panel #page .expl22{margin:13px 2px 9px;color:#5f526c;font:400 15px/1.7 var(--font);text-align:left}
+#panel #page .roots22 .relative22{display:grid;grid-template-columns:7px minmax(2.2em,.72fr) 1.25fr 1.4fr;align-items:center;gap:9px;min-height:41px;padding:7px 4px;text-align:left;font-size:16px;border-bottom:1px solid #ede8f5}
+#panel #page .roots22 .relative22:hover{background:#f4effb;transform:none;border-radius:8px}
+.relative22 i{width:7px;height:7px;border-radius:50%;border:1px solid #c0b3d2}
+.relative22 i.filled22{background:#f9c663;border-color:#d6973a;box-shadow:0 0 0 3px #ffdf9b45}
+#panel .relative22 b{font-weight:500;letter-spacing:.05em;color:#473e50}
+#panel .relative22 mark{color:#8153a8;background:transparent;font-weight:700}
+#panel .relative22 span{font-size:14px;color:#675b79}
+#panel #page .roots22 .relative22 small{font-size:14px;color:#6e627a;text-align:right}
+#panel #page .roots22 .primary{margin:15px 0 0}
+.matrix22{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#panel #page .roots22 .tile22{position:relative;display:grid;place-items:center;gap:4px;padding:12px 0 9px;border-radius:17px 6px;background:linear-gradient(142deg,#fcfbff,#f3edfe);border:1px solid #ded1ee;box-shadow:inset 0 0 0 3px #ffffffb5}
+#panel #page .roots22 .tile22 b{font:600 28px/1.3 var(--serif22)}
+#panel #page .roots22 .tile22:hover{border-color:#ae8ec9}
+#panel #page .roots22 .lit22{background:radial-gradient(ellipse at 40% 55%,#fffef4,#fff0ca 68%,#ffdfc4);border-color:#e2bc78;color:#7c4624}
+.lit22 .amulet22 b{color:#8b4b20}
+#panel #page .roots22 .expl22{font-size:14px;color:#756683}
+@media(max-width:385px){
+ .caption22 b{font-size:15px}.caption22 span{font-size:13px}
+ #panel #page .roots22 .relative22{gap:5px;padding-inline:0;grid-template-columns:7px .63fr 1.16fr 1.42fr}
+ #panel #page .roots22 .relative22 small{font-size:13px}
+ .familyHead22{gap:0}#panel #page .roots22 .familyHead22 small{font-size:12px}
+ .matrix22{gap:6px}
+}
+@media(max-height:820px){
+ #panel #page:has(.roots22) .booktop{min-height:62px;padding-block:8px}
+ #panel #page .archiveTabs22{margin:4px 0}
+ #panel #page .roots22 .relative22{min-height:37px;padding-block:5px}
+ .amulet22{max-width:91px}
+}

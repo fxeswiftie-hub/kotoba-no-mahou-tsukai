@@ -220,3 +220,65 @@ chapter(`
 }
 `)
 console.log('Backup playback and interruption tests passed')
+
+/* The magic collection follows learner records, never a separate XP counter. */
+storage.kotobaPeople=JSON.stringify([{id:'winter',name:'one'},{id:'other',name:'two'}])
+storage.kotobaActive='winter'
+let magic22=boot('index.html','#magic')
+magic22(auto+`
+assert(panel.open&&page.innerHTML.includes('意見')&&!page.innerHTML.includes('愛'))
+assert.equal(rootGroups22[0].key,'意')
+assert.equal(rootGroups22.length,16)
+assert.equal(rootGroups22[0].items.length,6)
+assert.equal(rootGroups22.find(g=>g.key==='出').items.length,5)
+assert(!rootGroups22.some(g=>g.items.some(x=>x.book!=='n'||x.origin!=='汉语词')))
+const testRoot={book:'n',origin:'汉语词'}
+assert.equal(roots22(['意意','意意','意見'].map(jp=>({...testRoot,jp}))).length,0)
+for(const [i,g] of rootGroups22.entries()){
+ assert(notes22[g.key])
+ openRoot22(i,true)
+ assert(!page.innerHTML.includes('undefined'))
+ assert.equal(up17,'allRoots22()')
+ assert.equal(lit22(g),0)
+}
+allRoots22()
+assert.equal((page.innerHTML.match(/class="tile22/g)||[]).length,16)
+openRoot22(0,true);previewRoot22(0)
+assert(reader.open)
+exit17()
+assert(panel.open&&page.innerHTML.includes('意見'))
+assert.equal(up17,'allRoots22()')
+trainRoot22()
+assert.equal(session17.kind,'magic')
+assert.equal(session17.queue[0].stage,'see')
+step();exit17()
+assert(page.innerHTML.includes('继续本组'))
+document.body=$('body')
+switchSeason22(true,true)
+assert.equal(document.body['data-season'],'winter')
+assert.equal($('mobileSeason22')['aria-label'],'切换到云上花园')
+`)
+magic22=boot('index.html','#magic')
+magic22(auto+`
+assert(winter22)
+const initial=journal.selected
+trainRoot22()
+assert(session17.queue[0].open)
+finishAuto()
+assert.equal(journal.selected,initial)
+assert.equal(lit22(rootGroups22[0]),6)
+assert.equal(lit22(rootGroups22.find(g=>g.key==='用')),1)
+assert.equal(learned17('n').length,6)
+assert(page.innerHTML.includes('已点亮'))
+nextRoot22();trainRoot22();finishAuto()
+assert.equal(learned17('n').length,10)
+assert.equal(new Set(known).size,known.length)
+assert.equal(lit22(rootGroups22[1]),5)
+assert.equal(lit22(rootGroups22[0]),6)
+`)
+storage.kotobaActive='other'
+boot('index.html','#magic')(`assert(!winter22);assert.equal(learned17('n').length,0);assert.equal(family22,0)`)
+boot('index.html','#newyear')(`assert(winter22);assert(!vault.homeTheme22);winterTopic22();assert(page.innerHTML.includes('帰省ラッシュ'));history.replaceState=()=>{};switchSeason22(false,true);assert.equal(vault.homeTheme22,'garden')`)
+storage.kotobaActive='winter'
+boot('index.html','#magic')(`assert.equal(rootGroups22[family22].key,'用');assert(winter22);assert.equal(learned17('n').length,10)`)
+console.log('New Year, N3 families, resume and shared progress passed')

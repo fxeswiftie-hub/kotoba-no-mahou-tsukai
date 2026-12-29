@@ -65,6 +65,7 @@ const cards17=[
  }),
  ...words.map((x,i)=>({...x,i,book:i<n3Base?'g':'n',id:'n'+i,y:x.kana,blank:x.jp==='取り消す'?'取り消した':extras[i-n3Base]?.[1]}))
 ]
+const rootGroups22=roots22(cards17)
 const map17=Object.fromEntries(cards17.map(c=>[c.id,c]))
 const json17=(key,empty)=>{try{return JSON.parse(vault[key])||empty}catch{return empty}}
 const grammar17=()=>json17('studyN3',{})
@@ -206,7 +207,7 @@ function beginAt17(k){
  journal.firstIds=[];journal.start=mem16.k=k;journal.selected='t';mem16.active=true;save17()
  setup17('learn','t','lesson16('+k+')')
 }
-const names17={learn:'继续背诵',review:'复习单词',chapter:'按章节复习',miss:'错词本',exam:'自检模式',daily:'学习今日单词',due:'今日复习'}
+const names17={magic:'我的魔法',learn:'继续背诵',review:'复习单词',chapter:'按章节复习',miss:'错词本',exam:'自检模式',daily:'学习今日单词',due:'今日复习'}
 const modes17=['传统 · 图文记忆','听音选词','例句挖空','拼写假名','看假名选意思','看中文选日语','短文阅读 · N3','短文听力 · N3']
 let config17={}
 function options17(arr,sel){
@@ -250,6 +251,7 @@ function scope17(){
  return c.kind==='learn'?c.b:['exam','chapter'].includes(c.kind)?c.b+':'+c.k:'all'
 }
 function listPool17(kind,b,k){
+ if(kind==='magic')return rootGroups22.find(g=>g.key===b)?.items||[]
  if(kind==='learn'){
    const first=journal.firstIds?.filter(id=>!log17(id).learned).map(id=>map17[id])||[]
    return [...new Set([...(b==='t'?first:[]),...fresh17(b)])]
@@ -464,7 +466,9 @@ function finish17(){
  reader.close();practice17=null;save17()
  if(score===n){if(exam)Learner.ping();celebrate()}
  let action=''
- if(kind==='learn'&&!fresh17(slot).some(x=>eligible17(x,s.method))){
+ if(kind==='magic'){
+  action=btn('查看下一枚魔法','nextRoot22()','primary')
+ }else if(kind==='learn'&&!fresh17(slot).some(x=>eligible17(x,s.method))){
   action=btn(home17?'回到首页':'返回词书',home17?'close17()':'shelf17()','primary')
  }else if(!home17&&kind!=='exam'){
   action=btn('继续下一组',"next17()",'primary')
@@ -472,7 +476,7 @@ function finish17(){
  else if(home17&&kind==='learn'&&countDay17()<12&&fresh17(journal.selected).length)action=btn('继续今日任务','daily17(false)','primary')
  else action=btn(home17?'回到首页':'再测一组',home17?'close17()':'next17()','primary')
  const list=(s.method>=6?s.ids:wrong).map(id=>'<p><b>'+map17[id].jp+'</b>　'+map17[id].y+'<br><small>'+map17[id].cn+'</small>'+(s.method>=6?'<br><small>'+(wrong.includes(id)?'再看一次 · ':'✓ ')+scenes17[map17[id].jp].why+'</small>':'')+'</p>').join('')
- show(header17(exam?'自检完成':'这一组记住了',names17[kind])+
+ show(header17(exam?'自检完成':kind==='magic'?'「'+slot+'」已点亮':'这一组记住了',names17[kind])+
    '<div class="halo15"><span class="cub"></span></div><h2>'+(exam?'答对 '+score:'通过 '+n)+' / '+n+'</h2>'+
    '<p class="note17">共答 '+s.turns+' 题 · '+(exam?'错题 '+wrong.length+' 个':'全程无误 '+score+' 词')+'</p>'+
    (list?'<details '+(exam?'open':'')+'><summary>'+(s.method>=6?'逐题解析':'本组错词　'+wrong.length)+'</summary>'+list+'</details>':'')+action+
@@ -634,5 +638,6 @@ function refresh17(){
  if(current)Object.assign(journal,current)
  known=json17('kotobaGarden',known);Object.assign(mem16,json17('kotobaText1',{}));save17()
 }
+bootSeason22()
 save17()
 openShelf()

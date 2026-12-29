@@ -4,7 +4,7 @@ const Rounds=(()=>{
  const intervals=[1,3,7,14,30]
  function batch(ids,kind,method,mix,tag=''){
    const queue=[]
-   if(kind==='learn'){
+   if(kind==='learn'||kind==='magic'){
      for(let i=0;i<ids.length;i+=4){
        const block=ids.slice(i,i+4)
        queue.push(...block.map(id=>({id,stage:'see'})))
