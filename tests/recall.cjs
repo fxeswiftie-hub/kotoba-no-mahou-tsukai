@@ -181,3 +181,42 @@ run(`
 }
 `)
 console.log('Independent recall after a hint passed')
+
+const narration=boot()
+narration(`
+{
+ const plays=[]
+ window.Audio=class {
+   constructor(src){this.src=src;plays.push(this)}
+   play(){this.onplaying()}
+   pause(){this.paused=true}
+ }
+ this.Audio=window.Audio
+ sample19('4-1')
+ sample19('4-1',true)
+ assert(plays[0].paused&&plays[0].src==='voice/rise.mp3')
+ assert(plays[1].src==='voice/morning.mp3')
+ sample19('n20')
+ sample19('n20',true)
+ assert(plays[2].paused&&plays[2].src==='voice/rewrite.mp3')
+ assert(plays[3].src==='voice/address.mp3')
+ exit17();assert(plays[3].paused)
+}
+`)
+chapter(`
+{
+ let player
+ window.Audio=class {
+   constructor(src){this.src=src;player=this}
+   play(){this.onplaying()}
+   pause(){this.paused=true}
+ }
+ this.Audio=window.Audio
+ for(let i=48;i<=53;i++){
+   guess(i)
+   assert(player.src==='voice/coast'+i+'.mp3')
+   coast19();assert(player.paused)
+ }
+}
+`)
+console.log('Backup playback and interruption tests passed')

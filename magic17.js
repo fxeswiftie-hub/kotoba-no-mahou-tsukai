@@ -109,7 +109,7 @@ if(!journal.migrated){
  journal.migrated=true
 }
 function close17(){
- window.speechSynthesis?.cancel();reader.close();panel.close();practice17=null
+ stopWord21();reader.close();panel.close();practice17=null
  if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  save17()
 }
@@ -157,7 +157,7 @@ function book(section=0){
  lookup15=null;practice17=null
  if(section===4)return shelf17()
  const d=grammar17()
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=petal20"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=petal21"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((v,i)=>btn(v,'book('+i+')',i===section?'selected':'')).join('')
  const body=[tier,section===1?wordHub17():'',section===2?records17(d):'','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的词…"></textarea><small id="saved"></small>']
  show(header17('魔法书')+'<div class="booknav">'+tabs+'</div>'+body[section])
@@ -323,7 +323,7 @@ function openRound17(kind,slot,method,size,back,resume,home){
  lookup15=null;practice17=session17;panel.close();paint17()
 }
 function exit17(){
- reader.close();window.speechSynthesis?.cancel();practice17=null;save17()
+ reader.close();stopWord21();practice17=null;save17()
  goBack17()
 }
 function preview17(id,up){
@@ -425,7 +425,7 @@ function paint17(){
    else say(sound,()=>fallback17(c,true))
  }
  else if(sound)say(sound)
- else window.speechSynthesis?.cancel()
+ else stopWord21()
 }
 function advance17(){
  if(!session17.feedback)return
@@ -504,7 +504,7 @@ function records17(g){
  details('学习与自检',journal.history.length?'最近 '+journal.history.length+' 组':'暂无记录',journal.history.map(z=>'<div class="history19">'+date17(z.at)+'　'+names17[z.kind]+'　'+z.score+'/'+z.ids.length+' 无误<br><small>'+z.ids.map(id=>map17[id].jp).join('、')+'</small></div>'))+
  details('逐题记录',journal.recent.length?'最近 '+journal.recent.length+' 题':'暂无记录',journal.recent.map(z=>'<div class="history19">'+date17(z.at)+'　'+map17[z.id].jp+' · '+(z.ok?(z.hinted?'提示后答对':'答对'):'再练')+'<br><small>'+names17[z.kind]+' · '+(z.mode===0?'看日语选中文':modes17[z.mode])+(z.text?'（文字题）':'')+'</small></div>'))+
  row19('错词本',missed17().length+' 词',"setup17('miss','t','book(2)')")+
- row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=petal20#errors')+
+ row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=petal21#errors')+
  details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=dew17">云间小课</a>'])+'</div>'
 }
 // Private print sheet: no learner names, scores or responses leave the browser.
