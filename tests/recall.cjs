@@ -33,6 +33,7 @@ assert(cards17.every(x=>x.y&&x.cn&&x.jp));assert(cards17.filter(x=>x.ex&&x.book!
 for(const i of n3Ids())assert(!n3Body17(i,true).includes('undefined'))
 for(const x of cards17){
  if(x.book!=='g'){
+   assert(kana19[x.id]&&!/[一-龥]/.test(kana19[x.id]),x.id)
    assert(x.tr && x.ex && x.blank && x.ex.includes(x.blank),x.id)
    const guess=learnCard19(x,false),detail=learnCard19(x,true)
    assert(!/undefined|NaN/.test(guess+detail),x.id)
@@ -67,6 +68,8 @@ for(let method of [0,1,2,3,4,5]){
 assert(learned17('n').length===72)
 openRound17('review','all',0,30,close17,false,false)
 while(!session17.finalRound)step()
+// Make the intentional error on a distinct card even if the random draw contains the first miss.
+if(log17(session17.queue.at(-1).id).error!=null)session17.queue.unshift(session17.queue.pop())
 while(session17.queue.length>1)step()
 step();step(false)
 finishAuto()
@@ -139,7 +142,7 @@ chapter(`
  for(let i=48;i<=53;i++){
    guess(i)
    assert(app.innerHTML.includes('road19'))
-   assert(app.innerHTML.includes(trip19[i-48].jp))
+   assert(app.innerHTML.includes(trip19[i-48].jp)&&app.innerHTML.includes(roadKana19[i-48]))
    reveal(i)
    for(let t=0;t<4;t++){
      lesson(i,t)
@@ -161,3 +164,20 @@ chapter(`
  quick19();answer(1);assert(deck.length===7&&deck[3].again)
 `)
 console.log('Chapter 6 tests passed')
+
+run(`
+{
+ const r=Rounds.batch(['4-1'],'review',0,shuffle),log={}
+ r.queue[0].hinted=true
+ Rounds.answer(r,log,true,shuffle,1)
+ assert(r.feedback.hinted&&r.queue[0].again&&!r.score['4-1']&&!r.wrong['4-1'])
+ r.feedback=null;Rounds.answer(r,log,true,shuffle,1)
+ assert(r.finalRound&&!log['4-1'].learned)
+ r.queue[0].hinted=true
+ r.feedback=null;Rounds.answer(r,log,true,shuffle,1)
+ assert(!r.done.length&&!log['4-1'].learned)
+ r.feedback=null;Rounds.answer(r,log,true,shuffle,1)
+ assert(log['4-1'].learned&&!r.queue.length)
+}
+`)
+console.log('Independent recall after a hint passed')

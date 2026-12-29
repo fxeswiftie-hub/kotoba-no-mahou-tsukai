@@ -129,7 +129,7 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 <article><small>❀　今日一词　❀</small><div class="piece fish"></div><h1 lang="ja">とぶ <button class="sound" aria-label="播放读音" onclick="say('とぶ')"></button></h1><p>飛ぶ　·　飞，飞翔</p><div onclick="say(words[0].ex)"><p lang="ja">鳥が空をとぶ。</p><small>鸟在空中飞翔。</small></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
 <button onclick="home()">合上书　·　回家</button></section>
 <dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
-<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=19"><script src="common17.js?v=17"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><script src="common17.js?v=17"></script><script>
 const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
 const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
@@ -520,12 +520,12 @@ function list15(){
 }
 let lookup15=null
 function inspectDemo15(){
- lookup15=[2,'予','',0];panel.close();read14(words.findIndex(w=>w.jp==='予約'),true);tab14(2);$('branch15').querySelector('details').open=true
+ lookup15=[2,'予','',0];sample19('n'+words.findIndex(w=>w.jp==='予約'),true,'return15()');tab19(2);$('branch15').querySelector('details').open=true
 }
 function inspect15(i){
  lookup15=[view15,$('filter15')?.value,$('query15').value,$('list15').scrollTop]
  if(i<n3Base)return preview17('n'+i,'return15()')
- panel.close();read14(i,true)
+ sample19('n'+i,true,'return15()')
 }
 function return15(){
  const [v,f,q,y]=lookup15;lookup15=null;reader.close();browse15(v)
@@ -780,8 +780,15 @@ panel.onclose=()=>!reader?.open&&window.speechSynthesis?.cancel()
 panel.onclick=e=>{if(e.target===panel&& !panel.getBoundingClientRect().containsPoint){let r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close17()}}
 function say(t,onFailure){
  const el=$('readMsg')||$(panel.open?'notice':'toast')
- const fail=()=>{if(onFailure)return onFailure();el.textContent='未能播放，请检查设备的日语语音。';setTimeout(()=>el.textContent='',3200)}
+ const fail=()=>{
+   if(onFailure)return onFailure()
+   if(!el)return
+   const help=reader.open&&reader.querySelector('.kanaBtn19')
+   const msg=help?'本机暂时无法朗读，可点「假名」看读音。':'请检查设备的日语语音。'
+   el.textContent=msg;setTimeout(()=>{if(el.textContent===msg)el.textContent=''},3200)
+ }
  if(!window.speechSynthesis)return fail()
+ if(speechSynthesis.getVoices().length&&!speechSynthesis.getVoices().some(v=>/^ja([-_]|$)/i.test(v.lang)))return fail()
  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='ja-JP';u.rate=.84;
  const jp=speechSynthesis.getVoices().find(v=>/^ja([-_]|$)/i.test(v.lang));if(jp)u.voice=jp
  u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))fail()};speechSynthesis.speak(u)
@@ -848,4 +855,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=17"></script><script src="context19.js?v=19"></script><script src="reader19.js?v=19"></script><script src="magic17.js?v=19"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=20"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=20"></script><script src="magic17.js?v=20"></script></html>

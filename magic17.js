@@ -157,7 +157,7 @@ function book(section=0){
  lookup15=null;practice17=null
  if(section===4)return shelf17()
  const d=grammar17()
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=petal19"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=petal20"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((v,i)=>btn(v,'book('+i+')',i===section?'selected':'')).join('')
  const body=[tier,section===1?wordHub17():'',section===2?records17(d):'','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的词…"></textarea><small id="saved"></small>']
  show(header17('魔法书')+'<div class="booknav">'+tabs+'</div>'+body[section])
@@ -181,7 +181,7 @@ function pick17(b){
 function contents16(u=Math.floor(journal.start/4)){
  show(header17('新编日语教程 1','词书选择　/　第三版')+
  '<div class="booknav">'+[0,1,2,3].map(j=>btn('单元 '+(j+1),'contents16('+j+')',j===u?'selected':'')).join('')+'</div>'+
- '<div class="stack16">'+course16.slice(u*4,u*4+4).map((c,j)=>'<button class="lesson16" onclick="lesson16('+(u*4+j)+')"><small>'+num16(u*4+j)+'</small><b>'+c.name+'</b><small>'+count16(c.items)+' / '+c.items.length+'　›</small></button>').join('')+'</div>'+
+ '<div class="stack16">'+course16.slice(u*4,u*4+4).map((c,j)=>'<button class="lesson16" onclick="lesson16('+(u*4+j)+')"><small>'+num16(u*4+j)+'</small><b>'+c.name+'</b><small>'+count16(c.items)+' / '+c.items.length+'</small></button>').join('')+'</div>'+
  btn('从上次位置继续',"pickText17()",'primary'),'shelf17()')
 }
 function pickText17(){
@@ -193,9 +193,9 @@ function lesson16(k){
  show(header17(c.name,'新编日语教程 1　/　第 '+(k+1)+' 课')+
  '<p>已学 '+count16(c.items)+' / '+c.items.length+' 词</p>'+
  btn('从本课开始背诵','beginAt17('+k+')','primary')+
- btn('复习本课已学词',"setup17('chapter','t','lesson16("+k+")',"+k+")")+
- btn('本课自检',"setup17('exam','t','lesson16("+k+")',"+k+")")+
- '<details class="all16"><summary>本课词表　·　'+c.items.length+' 项</summary><div>'+c.items.map(x=>btn('<b>'+x.jp+'</b><small>'+x.y+'　'+x.cn+'</small>',"preview17('"+x.id+"','lesson16("+k+")')",'lesson16')).join('')+'</div></details>','contents16('+Math.floor(k/4)+')')
+ row19('复习本课已学词',count16(c.items)+' 词',"setup17('chapter','t','lesson16("+k+")',"+k+")")+
+ row19('本课自检','选题练习',"setup17('exam','t','lesson16("+k+")',"+k+")")+
+ '<details class="all16 log19"><summary><span>本课词表</span><small>'+c.items.length+' 词</small></summary><div>'+c.items.map(x=>btn('<b>'+x.jp+'</b><small>'+x.y+'　'+x.cn+'</small>',"preview17('"+x.id+"','lesson16("+k+")')",'lesson16')).join('')+'</div></details>','contents16('+Math.floor(k/4)+')')
 }
 function beginAt17(k){
  const old=journal.rounds.learn?.t
@@ -370,7 +370,8 @@ function quiz17(s,c,x){
  const prompt=[x.jp,'听一听','',norm17(x.jp)===norm17(x.y)?x.cn:x.jp,x.y,x.cn][m]
  const body=m===2?'<div class="jpLine">'+x.ex.replaceAll(x.blank,'（　　　）')+'</div><div class="zh">'+x.tr+'</div>':'<h1 lang="'+(m===5?'zh':'ja')+'">'+prompt+'</h1>'+([0,4,1].includes(m)?audio:'')
  const options=m===3?'<form onsubmit="event.preventDefault();mark17(-2)"><input placeholder="平假名或片假名" aria-label="假名" maxlength="60" autocomplete="off" required id="spell17"><button class="go">确认</button></form>':choices17(s,c,m)
- return '<p class="guide">'+title+'</p>'+body+'<div class="opts17">'+options+'</div>'+btn('我不会','mark17(-1)','idk17')+(m===1?btn('无法播放？看假名','fallback17()','idk17'):'')+'<div id="help17"></div>'
+ const hint=s.kind!=='exam'&&x.blank&&artIndex19[x.id]?(c.hinted?'':btn('给点提示','requestCue19(this)','idk17'))+'<div id="cue19" aria-live="polite">'+(c.hinted?cue19(x,c):'')+'</div>':''
+ return '<p class="guide">'+title+'</p>'+body+'<div class="opts17">'+options+'</div>'+btn('我不会','mark17(-1)','idk17')+hint+(m===1?btn('无法播放？看假名','fallback17()','idk17'):'')+'<div id="help17"></div>'
 }
 function fallback17(c=session17.queue[0],auto=false){
  if(c!==session17.queue[0]||!reader.open||session17.feedback||!$('help17'))return
@@ -395,9 +396,9 @@ function paint17(){
    wi=x.i;star='<button id="fav14" aria-label="收藏" aria-pressed="'+stars.includes(wi)+'" class="'+(stars.includes(wi)?'chosen':'')+'" onclick="star14()">'+icon14('star')+'</button>'
  }
  const pron='<button class="audio" onclick="speak17()">'+icon14('sound')+' '+x.y+'</button>'
- const sentence=x.ex?'<div class="sample"><button aria-label="朗读例句" onclick="speak17(true)">'+icon14('sound')+'</button><div><div class="jpLine" lang="ja">'+x.ex+'</div><div class="zh">'+x.tr+'</div></div></div>':''
+ const sentence=x.ex?'<div class="sample"><button aria-label="朗读例句" onclick="speak17(true)">'+icon14('sound')+'</button><div><div class="jpLine" lang="ja">'+hit19(x.ex,x.blank)+kanaControl19(x)+'</div><div class="zh">'+x.tr+'</div></div></div>':''
  if(f){
-  body='<div class="result17 '+(f.ok?'right17':'')+'"><span class="cub '+(f.ok?'':'sad')+'"></span><b>'+(f.ok?'答对啦！': '再记一次，稍后还会遇到')+'</b></div><h1 lang="ja">'+x.jp+'</h1>'+pron+'<p class="meaning">'+x.cn+'</p>'+sentence
+  body='<div class="result17 '+(f.ok?'right17':'')+'"><span class="cub '+(f.ok?'':'sad')+'"></span><b>'+(f.ok?(f.hinted?'答对了，稍后再独立试一次':'答对啦！'): '再记一次，稍后还会遇到')+'</b></div><h1 lang="ja">'+x.jp+'</h1>'+pron+'<p class="meaning">'+x.cn+'</p>'+sentence+(!f.ok&&(tips19[x.jp]||x.note)?'<p class="tip19">'+(tips19[x.jp]||x.note)+'</p>':'')
   cta=btn(!c?'查看本组结果':'继续','advance17()','go')
  }else if(isSee){
   const r=journal.words[id]||={}
@@ -442,7 +443,7 @@ function mark17(i){
  const wasLearned=log17(x.id).learned
  Rounds.answer(s,journal.words,ok,shuffle)
  const r=log17(x.id)
- journal.recent.unshift({at:r.at,id:x.id,mode:c.type,text:!!c.transcript,kind:s.kind,ok})
+ journal.recent.unshift({at:r.at,id:x.id,mode:c.type,text:!!c.transcript,hinted:!!c.hinted,kind:s.kind,ok})
  journal.recent.length=Math.min(journal.recent.length,300)
  if(x.book==='t'&&!ok&&!r.learned)mem16.status[x.id]=1
  if(r.learned&&!wasLearned){
@@ -501,9 +502,9 @@ function records17(g){
   return '<div class="history19"><b>'+x.jp+'</b>　'+x.y+'<br><small>'+x.cn+' · '+(r.learned?'已学':'练习中')+' · 答 '+(r.tries||0)+' 次 · 错 '+(r.wrong||0)+' 次</small></div>'
  }))+details('文法记录','已学 '+Object.keys(g.read||{}).length+' 项',grammar.map(x=>{const r=g.attempts?.[x.id];return '<div class="history19">'+x.name+'　<small>'+(g.read?.[x.id]?'已学':'练习过')+(r?' · 答 '+r.total+' 次 · 错 '+r.miss+' 次':'')+'</small></div>'}))+
  details('学习与自检',journal.history.length?'最近 '+journal.history.length+' 组':'暂无记录',journal.history.map(z=>'<div class="history19">'+date17(z.at)+'　'+names17[z.kind]+'　'+z.score+'/'+z.ids.length+' 无误<br><small>'+z.ids.map(id=>map17[id].jp).join('、')+'</small></div>'))+
- details('逐题记录',journal.recent.length?'最近 '+journal.recent.length+' 题':'暂无记录',journal.recent.map(z=>'<div class="history19">'+date17(z.at)+'　'+map17[z.id].jp+' · '+(z.ok?'答对':'再练')+'<br><small>'+names17[z.kind]+' · '+(z.mode===0?'看日语选中文':modes17[z.mode])+(z.text?'（文字题）':'')+'</small></div>'))+
+ details('逐题记录',journal.recent.length?'最近 '+journal.recent.length+' 题':'暂无记录',journal.recent.map(z=>'<div class="history19">'+date17(z.at)+'　'+map17[z.id].jp+' · '+(z.ok?(z.hinted?'提示后答对':'答对'):'再练')+'<br><small>'+names17[z.kind]+' · '+(z.mode===0?'看日语选中文':modes17[z.mode])+(z.text?'（文字题）':'')+'</small></div>'))+
  row19('错词本',missed17().length+' 词',"setup17('miss','t','book(2)')")+
- row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=petal19#errors')+
+ row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=petal20#errors')+
  details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=dew17">云间小课</a>'])+'</div>'
 }
 // Private print sheet: no learner names, scores or responses leave the browser.

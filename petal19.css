@@ -92,3 +92,24 @@ html #panel #page>.prev17{top:6px;left:13px}
 @media(max-height:690px){#reader .study17{padding-top:11px}#reader .question19{margin-top:8px}#reader .art19{width:min(52%,26dvh);margin-block:6px}#reader footer{padding:12px 4%}}
 @media(prefers-reduced-motion:reduce){#reader .result17 .cub{animation:none}}
 
+
+#reader .study17.masked19 :is(.vocab19 h1,.vocab19 .audio,.spell19){visibility:hidden}
+#reader .study17.masked19 .split19{min-height:120px}
+#reader .study17.masked19 .vocab19{position:relative}
+#reader .study17.masked19 .vocab19:before{content:'默写';position:absolute;top:30%;left:0;color:#715994;font-size:25px}
+#reader .study17 .jpLine .kanaBtn19{font-size:12px;vertical-align:middle;min-width:38px;min-height:25px;margin-left:4px;letter-spacing:.055em;background:#efe8f9;border-radius:7px}
+#reader .kanaLine19:not([hidden]),.unit19 .kanaLine19:not([hidden]){display:block;color:#7b648f;line-height:1.65;font-size:16px;margin:6px 0}
+#reader .art19>div{transform:scale(1.045)}
+#panel #page .log19 summary{cursor:pointer}
+#panel #page .all16.log19{border:0;padding:0;background:none}
+#panel #page .all16.log19>div{max-height:none}
+#panel #page .lesson16 b{min-width:0;overflow-wrap:anywhere}
+#panel #page .all16 button.lesson16 small{max-width:55%;overflow-wrap:anywhere}
+#reader .study17 .sample .jpLine button{width:auto;height:auto}
+#reader .study17 .pad19 .row button{min-height:42px}
+#reader .study17 .pad19 .row{align-items:center}
+
+#reader .cue19{display:flex;align-items:center;gap:18px;color:#69597f;font-size:16px;line-height:1.8;margin-top:10px}
+#reader .cue19 .art19{width:94px;flex-shrink:0;margin:0}
+#reader .study17 button.idk17{padding:6px 0;min-height:42px}
+#reader .study17 button.idk17[hidden]{display:none}

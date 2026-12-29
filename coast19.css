@@ -2,10 +2,10 @@
 .unit19 h2{margin:8px 0 16px}
 .unit19 .example{font-size:clamp(21px,3.3vw,26px);margin:16px 0 12px;line-height:1.8}
 .unit19 textarea{font:inherit;width:100%;background:#fffefa;border:1px solid #d6c9e6;color:inherit;border-radius:9px;margin-top:12px}
-.road19{background:url("art/road.webp") no-repeat;background-size:500% 500%;width:min(100%,340px);aspect-ratio:1.35;margin:auto;border-radius:22px;box-shadow:inset 0 0 0 3px #fff9}
+.road19{background:url("art/road.webp") no-repeat;background-size:500% 500%;width:min(100%,283px);aspect-ratio:1;margin:auto;border-radius:22px;box-shadow:inset 0 0 0 3px #fff9}
 .hero19{display:flex;align-items:center;gap:24px;margin:12px 0 20px}
 .hero19 p{flex:1;margin:0;line-height:2;color:#624d79}
-.hero19 .road19{width:36%;max-width:183px;border-radius:16px}
+.hero19 .road19{width:36%;max-width:146px;border-radius:16px}
 .tripLinks19{margin-bottom:14px;border-top:1px solid #ede6f4}
 #app .tripRow19{width:100%;display:grid;align-items:center;grid-template-columns:28px 1.25fr 1fr 32px;gap:6px;text-align:left;background:transparent;box-shadow:none;border:0;border-bottom:1px solid #ede6f4;border-radius:0;margin:0;padding:13px 4px;color:#4d396b;font-size:16px}
 .tripRow19 span:nth-child(3){font-size:14px;color:#7d6e8e}
@@ -13,3 +13,8 @@
 .tripRow19 small:last-child{text-align:right}
 #app .tripRow19:is(:focus-visible,:hover){background:#f7f3ff}
 @media(max-width:540px){.hero19{gap:12px}.hero19 p{font-size:14px;line-height:1.7}#app .tripRow19{grid-template-columns:18px 1.2fr 1fr 26px;font-size:14px;padding:14px 0}.tripRow19 span:nth-child(3){font-size:13px}.unit19 .road19{max-width:260px}.unit19 .hero19 .road19{width:32%;aspect-ratio:1.05}}
+
+#app .furigana19{font-size:14px;color:#795e8b;margin:5px 0 10px;padding:2px 0;background:none;border:none}
+#app .furigana19 summary{font-size:14px;font-weight:400}
+#app .furigana19 p{font-size:17px;line-height:1.8}
+#app .road19{mask-image:linear-gradient(to right,transparent,#000 4%,#000 96%,transparent)}

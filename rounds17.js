@@ -51,13 +51,13 @@ const Rounds=(()=>{
    s.queue.shift()
    s.turns++;r.at=Date.now();r.tries=(r.tries||0)+1
    if(!ok){s.wrong[id]=(s.wrong[id]||0)+1;error(r,t);s.score[id]=0}
-   else s.score[id]=(s.score[id]||0)+1
+   else if(!c.hinted)s.score[id]=(s.score[id]||0)+1
    if(s.kind==='exam'){
      s.done.push(id)
      if(ok&&r.learned)pass(r,t,false)
      return
    }
-   if(!ok){
+   if(!ok||c.hinted){
      s.done=s.done.filter(i=>i!==id)
      repeat(s,c,mix)
    }else if(c.stage==='final'&&s.score[id]<2)repeat(s,c,mix)
@@ -70,7 +70,7 @@ const Rounds=(()=>{
      if(order.length>1&&order[0]===id)order.push(order.shift())
      s.queue=order.map(id=>({id,stage:'final'}))
    }
-   s.feedback={id,ok,stage:c.stage}
+   s.feedback={id,ok,stage:c.stage,hinted:!!c.hinted}
  }
  return {batch,day,answer,pass,error}
 })()

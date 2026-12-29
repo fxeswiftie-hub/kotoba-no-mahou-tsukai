@@ -76,13 +76,24 @@ function coast19(){
  const links=trip19.map((d,n)=>B('<small>0'+(n+1)+'</small><span lang="ja">'+D[47+n].name+'</span><span>'+d.scene+'</span><small>'+(state.read[48+n]?'已学':'›')+'</small>','guess('+(48+n)+')','tripRow19')).join('')
  draw('<div class="unit19"><small>N3 文法　／　第 06 章　·　想象与预测</small><h1>去灯塔的路上</h1><div class="hero19">'+road19(4)+'<p>和小狮子骑车去看海。<br>一路上，哪些事是你看到的，哪些是你猜到的？</p></div><div class="tripLinks19">'+links+'</div>'+primary(first===48?'从第一幕出发':'继续第 '+(first-47)+' 幕','guess('+first+')')+B('换个情境练一练　·　6 题','quick19()','full')+'</div>','第六章目录','directory(5)')
 }
+const roadKana19=[
+ 'かぜがつよくて、こライオンがこわがっている。',
+ 'バイクにのろうとしたとき、ともだちによばれた。',
+ 'このパフェ、おいしそう！',
+ 'あめがふりそうだ。ここですこしやすもう。',
+ 'あとにキロだ。ひがしずむまえにとうだいにつくだろう。',
+ 'あしあとがある。こライオンはさきについたみたいだ。'
+]
+function guide19(n){
+ return '<details class="furigana19"><summary>查看假名</summary><p lang="ja">'+roadKana19[n]+'</p></details>'
+}
 function guessTrip19(i){
  const n=i-48,d=trip19[n]
- draw('<div class="unit19"><small>去灯塔的路上　／　'+(n+1)+' · 6</small><h2>'+d.scene+'</h2>'+road19(n)+'<div class="jp example" lang="ja">'+d.jp+'</div>'+soundBar(i)+'<p>'+d.ask+'</p><details><summary>写下猜想</summary><textarea id="thought" rows="2" placeholder="标亮的部分是什么意思？前面接什么？"></textarea></details>'+primary('看看讲解','reveal('+i+')')+'</div>','去灯塔的路上','coast19()')
+ draw('<div class="unit19"><small>去灯塔的路上　／　'+(n+1)+' · 6</small><h2>'+d.scene+'</h2>'+road19(n)+'<div class="jp example" lang="ja">'+d.jp+'</div>'+soundBar(i)+guide19(n)+'<p>'+d.ask+'</p><details><summary>写下猜想</summary><textarea id="thought" rows="2" placeholder="标亮的部分是什么意思？前面接什么？"></textarea></details>'+primary('看看讲解','reveal('+i+')')+'</div>','去灯塔的路上','coast19()')
 }
 function panes19(i){
  const d=trip19[i-48],x=D[i-1]
- return ['<section class="entry"><h3>'+d.title+'</h3><p>'+d.how+'</p>'+bilingual(d.jp,d.cn)+'<p class="note8">'+d.note+'</p></section>',
+ return ['<section class="entry"><h3>'+d.title+'</h3><p>'+d.how+'</p>'+bilingual(d.jp,d.cn)+guide19(i-48)+'<p class="note8">'+d.note+'</p></section>',
  rows({lines:d.form}),cards([[d.jp,d.cn],...d.more,[x.jp,x.cn]]),
  '<section class="dist"><h2>'+d.diff+'</h2><p>'+d.why+'</p>'+d.pair.map(p=>bilingual(...p)).join('')+'</section>']
 }

@@ -12,6 +12,19 @@ const families19=[
  '今朝 昨日 今日 おととい 毎朝 毎日 朝 夜 午後 週末','毎日 時々 よく いつも あまり','毎日 毎朝 今週 今月 今年','起きる 寝る 休む','行く 来る 帰る','学校 学生 留学生 小学校 大学 大学院 大学生','食べる 飲む 作る','コーヒー お茶 水 飲み物','朝ご飯 ご飯 パン 夕飯','読む 書く 聞く 話す','スポーツ 運動 水泳 テニス スキー','緊張 安心 不安','わたし 僕 彼女 彼','交換留学生 留学生 大学生 学生','あ あっ あのう え ええ','これ それ あれ どれ','ここ そこ あそこ どこ','この その あの どの','母 お母さん 父 お父さん 姉 弟 家族','こちら そちら どちら','はい いいえ そうです 違います','先生 教師 先輩 学生','友だち 先輩 ルームメート','中国人 韓国人 イギリス人','あります います','上 下 中 隣 近く','ビール ワイン 飲み物','何時 ～時 ～分 半 時間','～ごろ ぐらい どのぐらい','家 部屋 建物','教室 図書館 自習室 体育館','何 何人 何時 何名 何回 何度','静か 賑やか','暑い 寒い 暖かい 涼しい','大きい 小さい','甘い 辛い おいしい 味','買う 買い物 値段 いくら','安い 高い','多い 少し たくさん','上手 得意 苦手 弱い','授業 練習 勉強 宿題','時間 午後 ～時','相談する 相談 確認 連絡','電話 携帯電話 かけ直す','映画 テレビ ビデオ','開く 開ける','始まる 始める','続く 続ける','変わる 変える','増える 増やす 減る 減らす','借りる 返す 返却','週末 先週 今週 週間','頭 体 筋肉 足首 手首','風邪 熱 咳 薬剤師 風邪薬','駅 バス 電車 東口','書き直す 言い直す かけ直す 直す','日記 記録 記事','定価 割引 半額','機会 チャンス タイミング','店 店員 お客さん','わあ へえ え','乾杯 パーティー クリスマス','頑張る 練習 試合 勝つ','先生 ～さん ～様','写真 撮る アルバム','紙 用紙 書類','天気 予報 曇り 気温','アルバイト 仕事 会社','すみません ありがとうございます どういたしまして','おはようございます こんにちは こんばんは','はじめまして よろしくお願いします こちらこそ'
 ].map(g=>g.split(' '))
 const tips19={
+ 友だち:'说“和朋友一起”用「友だちと」，说“成为朋友”用「友だちになる」。',
+ 姉:'对别人提到自己的姐姐用「姉」。称呼姐姐、谈对方的姐姐时用「お姉さん」。',
+ お父さん:'跟爸爸说话，或说别人的爸爸用「お父さん」。向外人介绍自己爸爸，通常用「父」。',
+ お母さん:'称呼妈妈，或谈到别人的妈妈用「お母さん」。向外人介绍自己妈妈时，通常说「母」。',
+ 何:'「何ですか」读なんですか。「何を」读なにを。把后面的词也一起读出来。',
+ 雨:'说“下雨”用「雨が降る」。雨停了则说「雨がやむ」。',
+ 乗る:'上车用「に乗る」，下车常说「を降りる」。试着把「電車」换成「バイク」。',
+ 降りる:'把乘坐的交通工具放在「を」前，把下车的地点放在「で」前。如「駅でバスを降りる」。',
+ 熱:'「熱がある」表示发烧。量体温是「体温を測る」。',
+ 起こす:'说叫醒谁，用「人を起こす」。自己醒来时说「目が覚める」。',
+ 混ぜる:'混合东西用「を混ぜる」。如果说颜色混在了一起，用「色が混ざる」。',
+ 濡れる:'雨淋湿了衣服，用「服が濡れる」。主动把毛巾弄湿，用「タオルを濡らす」。',
+
  書き直す:'書き是書きます去掉ます。后面接「直す」表示把前面的动作重新做一遍。地址写错了，重写就是「書き直す」。',
  言い直す:'「言います」去掉ます，加上「直す」。话没说清楚，换个说法再说一遍。',
  かけ直す:'「電話をかける」是打电话。去掉ます接「直す」，就成了再打一次。也记住「言い直す」「書き直す」。',
@@ -54,13 +67,26 @@ function hit19(s,w){return w&&s.includes(w)?s.replace(w,'<mark>'+w+'</mark>'):s}
 function sayBtn19(x,what,caption){
  return btn(icon14('sound')+caption,"say(map17['"+x.id+"']."+what+")",'audio')
 }
+function kanaControl19(x){
+ const reading=kana19[x.id]
+ if(!reading||x.ex===reading)return ''
+ return '<button type="button" class="kanaBtn19" aria-expanded="false" onclick="toggleKana19(this)">假名</button><span class="kanaLine19" hidden lang="ja">'+reading+'</span>'
+}
+function toggleKana19(b){
+ const line=b.nextElementSibling
+ line.hidden=!line.hidden;b.setAttribute('aria-expanded',String(!line.hidden))
+}
 function example19(x){
- return '<div class="sentence19"><div class="jpLine" lang="ja">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+'</div><div class="zh">'+x.tr+'</div></div>'
+ return '<div class="sentence19"><div class="jpLine" lang="ja">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+kanaControl19(x)+'</div><div class="zh">'+x.tr+'</div></div>'
 }
 function practicePad19(x){
  return '<div class="pad19"><div class="spell19" lang="ja">'+ruby19(x)+'</div><p class="zh">看一遍，遮住后凭记忆写一遍。</p><div class="write19"><div lang="ja" id="trace19">'+x.jp+'</div><canvas id="hand19" width="960" height="342" aria-label="手写练习区"></canvas></div><div class="row">'+btn('隐藏字帖','cover19(this)')+btn('清空笔迹','wipe19()')+'</div></div>'
 }
-function cover19(b){const el=$('trace19');el.hidden=!el.hidden;b.textContent=el.hidden?'显示字帖':'隐藏字帖'}
+function cover19(b){
+ const el=$('trace19');el.hidden=!el.hidden
+ reader.querySelector('.study17').classList.toggle('masked19',el.hidden)
+ b.textContent=el.hidden?'显示字帖':'隐藏字帖'
+}
 function wipe19(){const c=$('hand19');c.getContext('2d').clearRect(0,0,c.width,c.height)}
 function bindPad19(){
  const c=$('hand19')
@@ -74,13 +100,14 @@ function bindPad19(){
  c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(e.pointerId===pen)pen=null}
 }
 function tab19(i){
+ reader.querySelector('.study17').classList.toggle('masked19',i===1&&$('trace19').hidden)
  reader.querySelectorAll('.tabs19 button').forEach((b,j)=>{b.classList.toggle('current',i===j);b.setAttribute('aria-pressed',i===j)})
  reader.querySelectorAll('.pane19').forEach((b,j)=>b.hidden=i!==j)
  bindPad19()
 }
 function learnCard19(x,detail){
  const title='<div class="vocab19"><h1 lang="ja">'+x.jp+'</h1>'+sayBtn19(x,'y',' '+x.y)+'</div>'
- if(!detail)return title+picture19(x)+'<p class="question19">读一读，猜猜词义</p><div lang="ja" class="jpLine">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+'</div>'
+ if(!detail)return title+picture19(x)+'<p class="question19">读一读，猜猜词义</p><div lang="ja" class="jpLine">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+kanaControl19(x)+'</div>'
  const alt=x.book==='n'&&extras[x.i-n3Base],tip=tips19[x.jp]||x.note||''
  const extra=alt&&alt[2]?'<div class="sentence19"><div lang="ja" class="jpLine">'+hit19(alt[2],alt[4])+btn(icon14('sound'),"say(extras["+(x.i-n3Base)+"][2])")+'</div><div class="zh">'+alt[3]+'</div></div>':''
  const coll=x.coll?'<div class="coll19">'+hit19(x.coll,x.jp)+sayBtn19(x,'coll','')+'<div class="zh">'+(['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][x.i-n3Base]||coll15[x.i-n3Base-12]||'')+'</div></div>':''
@@ -95,13 +122,37 @@ function learnCard19(x,detail){
 function sample19(id,opened=false,up='book(1)'){
  const x=map17[id]
  if(x.i!=null)wi=x.i
- panel.close();trail15=[];lookup15=null
- goBack17=()=>{if(up==='book(1)')book(1);else if(x.k!=null)lesson16(x.k);else return15()}
+ if(!practice17?.preview)sample19.pos=panel.scrollTop||0
+ panel.close();trail15=[];if(up!=='return15()')lookup15=null
+ goBack17=()=>{
+   if(up==='book(1)'){book(1);return}
+   if(x.k!=null){
+     lesson16(x.k)
+     const list=page.querySelector('details.all16')
+     if(list)list.open=true
+     panel.scrollTop=sample19.pos
+     return
+   }
+   return15()
+ }
  practice17={preview:true}
- reader.innerHTML='<div class="paper"><div class="readerTop">'+back17('exit17()')+'<span>'+books17[x.book]+'　·　试读</span></div><div class="leafText study17">'+learnCard19(x,opened)+'</div><footer><div id="readMsg"></div>'+btn(opened?'再猜一次':'看答案',"sample19('"+id+"',"+!opened+",'"+up+"')",'go')+'</footer></div>'
+ const star=x.book==='n'?'<button id="fav14" aria-label="收藏" aria-pressed="'+stars.includes(wi)+'" class="'+(stars.includes(wi)?'chosen':'')+'" onclick="star14()">'+icon14('star')+'</button>':''
+ reader.innerHTML='<div class="paper"><div class="readerTop">'+back17('exit17()')+'<span>'+books17[x.book]+'　·　试读</span>'+star+'</div><div class="leafText study17">'+learnCard19(x,opened)+'</div><footer><div id="readMsg"></div>'+btn(opened?'再猜一次':'看答案',"sample19('"+id+"',"+!opened+",'"+up+"')",'go')+'</footer></div>'
  if(!reader.open)reader.showModal()
  reader.scrollTop=0
  say(opened?x.ex:x.y)
+}
+function cue19(x,c){
+ let text=c.type===3?'开头是「'+x.y.slice(0,1)+'」':c.type===2?'读作「'+x.y+'」':c.type===0||c.type===4?hit19(x.ex,x.blank):x.ex.replaceAll(x.blank,'（　）')
+ return '<div class="cue19">'+picture19(x)+'<span lang="ja">'+text+'</span></div>'
+}
+function requestCue19(b){
+ const s=session17,c=s.queue[0]
+ if(s.feedback||!c||c.stage==='see'||s.kind==='exam')return
+ c.hinted=true;save17()
+ b.hidden=true
+ $('cue19').innerHTML=cue19(map17[c.id],c)
+ $('cue19').scrollIntoView({block:'nearest'})
 }
 function spark19(){
  if(!reader.open||!reader.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return
