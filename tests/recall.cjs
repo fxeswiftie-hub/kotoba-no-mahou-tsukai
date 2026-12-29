@@ -2,15 +2,15 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert')
 // Run with node tests/recall.cjs. This simulates a fresh and a migrated browser with no student data.
 process.chdir(require('node:path').resolve(__dirname,'..'))
 const storage={getItem(k){return this[k]??null},setItem(k,v){this[k]=String(v)}}
-function boot(){
+function boot(page='index.html',hash=''){
  const els={}
  function node(id){
-   return {id,style:{},value:'',setAttribute(k,v){this[k]=v},querySelectorAll(){return []},scrollIntoView(){},append(el){if(el.id)els[el.id]=el},showModal(){this.open=true},close(){this.open=false},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}}},{get(o,k){return o[k]||function(){}}})},toDataURL(){return 'ok'}}
+   return {id,style:{},value:'',setAttribute(k,v){this[k]=v},querySelector(){return node('')},querySelectorAll(){return []},scrollIntoView(){},append(el){if(el.id)els[el.id]=el},showModal(){this.open=true},close(){this.open=false},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}}},{get(o,k){return o[k]||function(){}}})},toDataURL(){return 'ok'}}
  }
  const document={getElementById:id=>els[id]??=node(id),createElement:()=>node('')}
- const ctx=vm.createContext({assert,console,document,window:{addEventListener(){}},localStorage:storage,location:{hash:''},setTimeout(){},clearTimeout(){},history:{},matchMedia:()=>({matches:false})})
+ const ctx=vm.createContext({assert,console,document,window:{scrollTo(){},addEventListener(){}},localStorage:storage,location:{hash},setTimeout(){},clearTimeout(){},history:{},matchMedia:()=>({matches:false})})
  const run=src=>vm.runInContext(src,ctx)
- for (const [,path,inline] of fs.readFileSync('index.html','utf8').matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)) {
+ for (const [,path,inline] of fs.readFileSync(page,'utf8').matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)) {
    run(path ? fs.readFileSync(path.split('?')[0],'utf8') : inline)
  }
  return run
@@ -32,6 +32,13 @@ run(auto+`console.log('words',flat16.length,n3Ids().length,'cloze',cards17.filte
 assert(cards17.every(x=>x.y&&x.cn&&x.jp));assert(cards17.filter(x=>x.ex&&x.book!=='g').every(x=>eligible17(x,2)))
 for(const i of n3Ids())assert(!n3Body17(i,true).includes('undefined'))
 for(const x of cards17){
+ if(x.book!=='g'){
+   assert(x.tr && x.ex && x.blank && x.ex.includes(x.blank),x.id)
+   const guess=learnCard19(x,false),detail=learnCard19(x,true)
+   assert(!/undefined|NaN/.test(guess+detail),x.id)
+   assert(guess.includes('art19')&&guess.includes('<mark>'),x.id)
+   assert(detail.includes('hand19')&&detail.includes(x.tr),x.id)
+ }
  const s=Rounds.batch([x.id],'exam',1,shuffle)
  for(let m of [0,1,2,4,5]){
   if(!eligible17(x,m))continue
@@ -126,3 +133,31 @@ for(const size of [1,2,4,12,30]){
 }
 `)
 console.log('All recall checks passed')
+const chapter=boot('study.html','#six')
+chapter(`
+ assert(app.innerHTML.includes('去灯塔的路上'))
+ for(let i=48;i<=53;i++){
+   guess(i)
+   assert(app.innerHTML.includes('road19'))
+   assert(app.innerHTML.includes(trip19[i-48].jp))
+   reveal(i)
+   for(let t=0;t<4;t++){
+     lesson(i,t)
+     assert(!app.innerHTML.includes('undefined'))
+     assert(app.innerHTML.includes(panes19(i)[t]))
+   }
+   finish(i)
+   assert(state.read[i]&&state.memory[i])
+ }
+ assert(deck.length===6&&label.includes('章末回顾'))
+ quick19()
+ assert(deck.length===6&&quizUp17()==='coast19()')
+ for(const q of deck){
+   assert(q.opts.length===4)
+   assert(q.stem.includes('<b>（　）</b>'))
+   assert(feedbackText(q,D[q.id-1]).includes(q.why.split('　')[0]))
+   answer(0);pos++;question()
+ }
+ quick19();answer(1);assert(deck.length===7&&deck[3].again)
+`)
+console.log('Chapter 6 tests passed')

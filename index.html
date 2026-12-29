@@ -129,7 +129,7 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 <article><small>❀　今日一词　❀</small><div class="piece fish"></div><h1 lang="ja">とぶ <button class="sound" aria-label="播放读音" onclick="say('とぶ')"></button></h1><p>飛ぶ　·　飞，飞翔</p><div onclick="say(words[0].ex)"><p lang="ja">鳥が空をとぶ。</p><small>鸟在空中飞翔。</small></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
 <button onclick="home()">合上书　·　回家</button></section>
 <dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
-<link rel="stylesheet" href="leaf17.css?v=18"><script src="common17.js?v=17"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=19"><script src="common17.js?v=17"></script><script>
 const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
 const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
@@ -669,7 +669,7 @@ const raw16=`#初次见面
 レベル:水平 スピード:速度 サーブ:发球 へえ:哦，表示惊讶 詳しい/くわしい:详细、熟悉
 試合/しあい:比赛 ヨガ:瑜伽 水泳/すいえい:游泳 時々/ときどき:有时 やる:做
 ほかに:此外 山登り/やまのぼり:登山 スキー:滑雪 冬休み/ふゆやすみ:寒假 楽しみ/たのしみ:期待、乐趣
-1セット/ワンセット:一局 取る/とる:拿、取得 危ない/あぶない:危险 頑張る/がんばる:努力、加油
+1セット/ワンセット:一盘（网球） 取る/とる:拿、取得 危ない/あぶない:危险 頑張る/がんばる:努力、加油
 #挑选电子词典
 電子辞書/でんしじしょ:电子词典 機能/きのう:功能 なる:变成 息子/むすこ:儿子 教師/きょうし:教师
 会議/かいぎ:会议 禁煙/きんえん:禁烟、戒烟 テレビ:电视 音/おと:声音 大きい/おおきい:大的
@@ -703,7 +703,7 @@ const raw16=`#初次见面
 ビデオ:录像、视频 返却/へんきゃく:归还 返す/かえす:还给 こと:事情 受付/うけつけ:接待处
 質問/しつもん:提问 それでは:那么 以上/いじょう:以上、到此为止 学生証/がくせいしょう:学生证 しまった:糟了
 仕方がない/しかたがない:没办法 そう:那样 注意/ちゅうい:注意 事項/じこう:事项 騒ぐ/さわぐ:吵闹
-食事/しょくじ:吃饭 荷物/にもつ:行李、物品 新書/しんしょ:新书、新书版读物 展示場/てんじじょう:展区 持ち出す/もちだす:带出去
+食事/しょくじ:吃饭 荷物/にもつ:行李、物品 新書/しんしょ:新书版读物 展示場/てんじじょう:展区 持ち出す/もちだす:带出去
 #请假与看病
 宿題/しゅくだい:作业 今週/こんしゅう:本周 ～中/ちゅう:在…之中 書類/しょるい:文件 送る/おくる:寄送
 頭/あたま:头 痛い/いたい:疼 町/まち:城镇 もしもし:喂（打电话） いらっしゃる:在、来、去的尊敬说法
@@ -792,6 +792,8 @@ function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢�
 function openShelf(){
  if(reader?.open&&location.hash!=='#n3words')reader.close()
  open16=false
+ if(location.hash==='#morning')return sample19('4-1')
+ if(location.hash==='#rewrite')return sample19('n20')
  if(location.hash==='#books')return shelf17()
  if(location.hash==='#sheet')return paper17()
  if(location.hash==='#profile')return profile()
@@ -846,4 +848,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=17"></script><script src="magic17.js?v=18"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=17"></script><script src="context19.js?v=19"></script><script src="reader19.js?v=19"></script><script src="magic17.js?v=19"></script></html>
