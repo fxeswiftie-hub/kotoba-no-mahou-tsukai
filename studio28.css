@@ -126,3 +126,17 @@ body[data-season=winter] #panel #page .detail25 header{background:linear-gradien
 #panel #page #canvas17{display:block;height:auto;width:min(100%,370px);margin:12px auto 8px;border-radius:3px}
 body[data-season=winter] #panel #page .sheetMode28{background:#e4efff}
 @media print{body[data-season=winter]:has(#print17){background:white!important}}
+
+/* Three volumes keep the original paper spines and one ribbon for the current book. */
+#panel #page .shelf17 button{width:30%;min-width:0;padding-inline:6px 2px;min-height:144px;aspect-ratio:.68}
+#panel #page .shelf17 strong{font-size:clamp(15px,4.3vw,21px);white-space:nowrap}
+#panel #page .shelf17 span{font-size:clamp(10px,2.7vw,12px);white-space:nowrap;letter-spacing:0}
+#panel #page .shelf17 button:nth-child(3){
+ background:linear-gradient(90deg,#507c81,#b4dfdf 6%,#83b8be 8%,transparent 13%),radial-gradient(ellipse at top,#f5fff9,#98c5c8);
+ color:#285963
+}
+#panel #page .shelf17 .picked17:before{right:9%;width:16px;font-size:11px;height:25px}
+#panel #page .shelf17 button:hover{transform:translateY(-4px)}
+
+#reader #fav14[aria-pressed=true] svg{fill:#ffd77b;stroke:#a67332}
+#reader .art19>div[style*="n2-29"]{transform:none;mask-image:linear-gradient(to bottom,transparent,#000 6%,#000 94%,transparent)}

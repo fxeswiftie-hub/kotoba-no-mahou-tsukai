@@ -2,10 +2,13 @@
 function picture19(x){
  const code=artIndex19[x.id]
  if(!code)return ''
- const set={s:'art/study',r:'art/road',d:'art/daily',o:'art/objects',n:'n3words',p:'pal'}[code[0]]
+ const set={b:'art/n2-29',s:'art/study',r:'art/road',d:'art/daily',o:'art/objects',n:'n3words',p:'pal'}[code[0]]
  const file=set||'story'+code[0],n=Number(code.slice(1))-(set?1:0),wide=file.startsWith('art/')
  const cols=wide?5:3,rows=wide?5:4
- const px=(n%cols)*100/(cols-1),py=Math.floor(n/cols)*100/(rows-1)
+ // These are optical centres of the vignettes in the 1254px N2 artwork.
+ const isB=x.book==='b'
+ const px=isB?([134,381,625,868,1124][n%5]-125.4)/10.032:(n%cols)*100/(cols-1)
+ const py=isB?([142,394,646,884,1128][Math.floor(n/5)]-125.4)/10.032:Math.floor(n/cols)*100/(rows-1)
  return '<div class="art19" aria-hidden="true"><div style="background-image:url('+file+'.webp);background-size:'+cols*100+'% '+rows*100+'%;background-position:'+px+'% '+py+'%"></div></div>'
 }
 const families19=[
@@ -49,6 +52,12 @@ const parts19={
 function ruby19(x){
  if(x.book==='n'&&/^[一-龥]+$/.test(x.jp)&&[...x.jp].map(k=>reading15(x,k)).join('')===x.y)
    return [...x.jp].map(k=>'<ruby>'+k+'<rt>'+reading15(x,k)+'</rt></ruby>').join('')
+ if(x.book==='b'&&x.jp!==x.y){
+  const blocks=x.jp.match(/[一-龥]+|[ぁ-ん]+/g)
+  const chunks=x.y.match(new RegExp('^'+blocks.map(v=>/[一-龥]/.test(v)?'(.+?)':v).join('')+'$'))
+  let i=0
+  if(chunks)return blocks.map(v=>/[一-龥]/.test(v)?'<ruby>'+v+'<rt>'+chunks[++i]+'</rt></ruby>':v).join('')
+ }
  const parts=parts19[x.jp]?.split(' ')
  if(parts&&parts.filter((_,i)=>i%2).join('')===x.y)
   return parts.map((a,i)=>i%2?'':'<ruby>'+a+'<rt>'+parts[i+1]+'</rt></ruby>').join('')
@@ -117,11 +126,11 @@ function learnCard19(x,detail){
  const alt=x.book==='n'&&extras[x.i-n3Base],tip=tips19[x.jp]||x.note||''
  const extra=alt&&alt[2]?'<div class="sentence19"><div lang="ja" class="jpLine">'+hit19(alt[2],alt[4])+btn(icon14('sound'),"say(extras["+(x.i-n3Base)+"][2])")+'</div><div class="zh">'+alt[3]+'</div></div>':''
  const coll=x.coll?'<div class="coll19">'+hit19(x.coll,x.jp)+sayBtn19(x,'coll','')+'<div class="zh">'+(['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][x.i-n3Base]||coll15[x.i-n3Base-12]||'')+'</div></div>':''
- const wordNet=x.book==='n'?'<div id="branch15">'+network15(x.i)+'</div>':near19(x)
+ const wordNet=x.book==='b'?related29(x):x.book==='n'?'<div id="branch15">'+network15(x.i)+'</div>':near19(x)
  const uses=example19(x)+(tip?'<p class="tip19">'+tip+'</p>':'')+extra+moreUses28(x)+(alt&&alt[5]?'<p class="jpLine">'+alt[5]+'</p><div class="zh">'+alt[6]+'</div>':'')
  const tabs=[['用法',uses],['读写',practicePad19(x)]]
  if(wordNet||coll)tabs.push(['相关词',coll+wordNet])
- return '<div class="split19">'+title+picture19(x)+'</div><div class="mean19">'+(alt?'<small>'+alt[0]+'</small>':'')+x.cn+'</div>'+
+ return '<div class="split19">'+title+picture19(x)+'</div><div class="mean19">'+(alt||x.book==='b'?'<small>'+(alt?alt[0]:x.kind)+'</small>':'')+x.cn+'</div>'+
  '<div class="tabs tabs19">'+tabs.map(([t],i)=>btn(t,'tab19('+i+')',i?'':'current')).join('')+'</div>'+
  tabs.map(([,v],i)=>'<section class="pane19" '+(i?'hidden':'')+'>'+v+'</section>').join('')
 }
@@ -132,6 +141,7 @@ function sample19(id,opened=false,up='book(1)'){
  if(!practice17?.preview)sample19.pos=panel.scrollTop||0
  panel.close();trail15=[];if(up!=='return15()')lookup15=null
  goBack17=()=>{
+   if(up==='browse15(5)')return browse15(5)
    if(up==='root22')return backRoot22()
    if(up==='book(1)'){book(1);return}
    if(x.k!=null){
@@ -144,7 +154,7 @@ function sample19(id,opened=false,up='book(1)'){
    return15()
  }
  practice17={preview:true}
- const star=x.book==='n'?'<button id="fav14" aria-label="收藏" aria-pressed="'+stars.includes(wi)+'" class="'+(stars.includes(wi)?'chosen':'')+'" onclick="star14()">'+icon14('star')+'</button>':''
+ const star=x.book==='b'?star29(x):x.book==='n'?'<button id="fav14" aria-label="收藏" aria-pressed="'+stars.includes(wi)+'" class="'+(stars.includes(wi)?'chosen':'')+'" onclick="star14()">'+icon14('star')+'</button>':''
  reader.innerHTML='<div class="paper"><div class="readerTop">'+back17('exit17()')+'<span>'+books17[x.book]+'　·　试读</span>'+star+'</div><div class="leafText study17">'+learnCard19(x,opened)+'</div><footer><div id="readMsg"></div>'+btn(opened?'再猜一次':'看答案',"sample19('"+id+"',"+!opened+",'"+up+"')",'go')+'</footer></div>'
  if(!reader.open)reader.showModal()
  reader.scrollTop=0

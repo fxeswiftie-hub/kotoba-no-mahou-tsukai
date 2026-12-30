@@ -55,7 +55,7 @@ const intro17=`わたしは田中です。|我姓田中。
 キムさんは学生です。|小金是学生。
 キム・ソナさんですか。|您是金善儿吗？
 王小華さんはわたしの友だちです。|王小华是我的朋友。`.split('\n').map(x=>x.split('|'))
-const books17={t:'新编日语教程 1',n:'JLPT N3 单词',g:'庭院入门词'}
+const books17={t:'新编日语教程 1',n:'JLPT N3 单词',b:'JLPT N2 单词',g:'庭院入门词'}
 const cards17=[
  ...flat16.map(x=>{
    const [k,j]=x.id.split('-').map(Number)
@@ -63,7 +63,8 @@ const cards17=[
    const key=({起きる:'起きます',行く:'行きます',食べる:'食べます',飲む:'飲みます',読む:'読みます',する:'します',帰る:'帰ります'})[x.jp]||x.jp.replace('～','')
    return {...x,k,book:'t',ex,tr,blank:focus||(ex?.includes(key)?key:null)}
  }),
- ...words.map((x,i)=>({...x,i,book:i<n3Base?'g':'n',id:'n'+i,y:x.kana,blank:x.jp==='取り消す'?'取り消した':extras[i-n3Base]?.[1]}))
+ ...words.map((x,i)=>({...x,i,book:i<n3Base?'g':'n',id:'n'+i,y:x.kana,blank:x.jp==='取り消す'?'取り消した':extras[i-n3Base]?.[1]})),
+ ...book29
 ]
 const rootGroups22=roots22(cards17)
 const map17=Object.fromEntries(cards17.map(c=>[c.id,c]))
@@ -79,6 +80,7 @@ const person17=()=>Learner.all.find(p=>p.id===Learner.id).name
 const escape17=s=>String(s).replace(/[&<>"']/g,x=>'&#'+x.charCodeAt(0)+';')
 const all17=(b)=>cards17.filter(x=>!b||x.book===b)
 const learned17=b=>all17(b).filter(x=>log17(x.id).learned)
+extraPower29=()=>learned17('b').map(x=>x.jp+'|'+x.y)
 const due17=()=>learned17().filter(x=>log17(x.id).due<=today17()).sort((a,b)=>log17(a.id).due-log17(b.id).due)
 const missed17=()=>cards17.filter(x=>log17(x.id).error!=null)
 const countDay17=()=>cards17.filter(x=>log17(x.id).first===today17()).length
@@ -99,6 +101,7 @@ function save17(){
 if(!journal.migrated){
  const oldDue=json17('wordDue',{})
  for(const x of cards17){
+   if(x.book==='b')continue
    const t=x.book==='t',done=t?passed16(x):known.includes(x.i)
    const saved=t?null:oldDue[x.i]
    if(done)journal.words[x.id]={learned:true,level:0,due:saved?.due?Rounds.day(new Date(saved.due)):today17()}
@@ -151,7 +154,7 @@ function wordHub17(){
  return '<section class="list19">'+
  row19('继续背诵',r?'上次学到 '+Object.keys(r.seen).length+' / '+r.ids.length:'每组 12 词',"setup17('learn')",true)+
  row19('复习单词',due17().length+' 词到期',"setup17('review')")+
- row19('自检模式','教材 / N3',"setup17('exam')")+
+ row19('自检模式','教材 / N3 / N2',"setup17('exam')")+
  row19('词书选择',books17[b],'shelf17()')+'</section>'
 }
 function book(section=0){
@@ -169,10 +172,10 @@ function book(section=0){
 }
 function shelf17(){
  const sel=journal.selected
- const covers=['t','n'].map((b,j)=>btn('<span>'+(j?'日本語能力試験':'教材同步 · 第三版')+'</span><strong>'+(j?'JLPT<br>N3':'新编日语<br>教程 1')+'</strong><span>'+learned17(b).length+' / '+all17(b).length+' 词</span>',"pick17('"+b+"')",b===sel?'picked17':'')).join('')
+ const covers=['t','n','b'].map((b,j)=>btn('<span>'+(j?'词汇精选':'教材同步')+'</span><strong>'+(j?'JLPT<br>'+(['','N3','N2'][j]):'新编日语<br>教程 1')+'</strong><span>'+learned17(b).length+' / '+all17(b).length+' 词</span>',"pick17('"+b+"')",b===sel?'picked17':'')).join('')
  show(header17('词书选择','魔法书　/　单词')+'<div class="shelf17">'+covers+'</div>'+
  '<div class="list19">'+row19('正在学习',books17[sel],"setup17('learn',journal.selected,'shelf17()')",true)+
- row19('教材目录','16 课','contents16()')+row19('N3 词库','按词性、语种或汉字查找','browse15()')+row19('收藏',stars.length+' 词','browse15(3)')+'</div>','book(1)')
+ row19('教材目录','16 课','contents16()')+row19('N3 词库','按词性、语种或汉字查找','browse15()')+row19('N2 词库','出行与变更、筹备音乐节','browse15(5)')+row19('收藏',(stars.length+(journal.stars29?.length||0))+' 词','browse15(3)')+'</div>','book(1)')
 }
 function pick17(b){
  journal.selected=b;mem16.active=b==='t';save17()
@@ -222,7 +225,7 @@ function setup17(kind,b=journal.selected,up='book(1)',k=-1){
  if(learn&&b!==journal.selected){journal.selected=b;save17()}
  const back=chapter||kind==='miss'?"setup17('review')":'book(1)'
  const head=header17(names17[kind],learn?books17[b]:'魔法书　/　单词')
- const source=chapter||exam?select17('src17','范围',exam?[['t','新编日语教程 1'],['n','JLPT N3']]:[['t','新编日语教程 1']],b,'range17()')+'<div id="lesson17"></div>':''
+ const source=chapter||exam?select17('src17','范围',exam?[['t','新编日语教程 1'],['n','JLPT N3'],['b','JLPT N2']]:[['t','新编日语教程 1']],b,'range17()')+'<div id="lesson17"></div>':''
  const extras=review?row19('按章节复习','选择课次',"setup17('chapter','t')")+row19('错词本',missed17().length+' 词',"setup17('miss')"):exam?row19('A4 自测单','单词与文法','paper17()'):''
  const fields=source+wheelFields28(learn,review,exam)
  show(head+'<div class="settings19">'+fields+'</div><div id="info17" class="note17"></div><div id="resume17"></div><div id="begin17"></div>'+
@@ -233,7 +236,7 @@ function setup17(kind,b=journal.selected,up='book(1)',k=-1){
 function range17(k=-1){
  const c=config17
  if($('src17')){
-  c.b=$('src17').value;c.k=c.b==='n'?-1:k
+  c.b=$('src17').value;c.k=c.b==='t'?k:-1
   $('lesson17').innerHTML=c.b==='t'?select17('ch17','课次',[
    ...(c.kind==='exam'?[[-1,'全册']]:[]),
    ...course16.map((x,j)=>[j,'第 '+(j+1)+' 课 · '+x.name])
@@ -401,6 +404,7 @@ function paint17(){
  if(isN){
    wi=x.i;star='<button id="fav14" aria-label="收藏" aria-pressed="'+stars.includes(wi)+'" class="'+(stars.includes(wi)?'chosen':'')+'" onclick="star14()">'+icon14('star')+'</button>'
  }
+ if(x.book==='b')star=star29(x)
  const pron='<button class="audio" onclick="speak17()">'+icon14('sound')+' '+x.y+'</button>'
  const sentence=x.ex?'<div class="sample"><button aria-label="朗读例句" onclick="speak17(true)">'+icon14('sound')+'</button><div><div class="jpLine" lang="ja">'+hit19(x.ex,x.blank)+kanaControl19(x)+'</div><div class="zh">'+x.tr+'</div></div></div>':''
  if(f){
@@ -454,7 +458,7 @@ function mark17(i){
  if(x.book==='t'&&!ok&&!r.learned)mem16.status[x.id]=1
  if(r.learned&&!wasLearned){
    if(x.book==='t')mem16.status[x.id]=2
-   else if(!known.includes(x.i))known.push(x.i)
+   else if(x.book!=='b'&&!known.includes(x.i))known.push(x.i)
  }
  if(s.kind!=='exam'&&ok)Learner.ping()
  if(s.kind==='exam'&&!s.queue.length)return finish17()
@@ -519,9 +523,9 @@ function records17(g){
 // Private print sheet: no learner names, scores or responses leave the browser.
 function paperPool17(){
  const topic=$('topic17').value,errors=$('from17').value==='wrong',g=grammar17()
- const vocab=(errors?missed17():learned17()).map(x=>({id:x.id,q:x.jp,a:(x.y===x.jp?'':x.y+'　')+x.cn,kind:'单词'}))
+ const vocab=(errors?missed17():learned17()).filter(x=>topic!=='b'||x.book==='b').map(x=>({id:x.id,q:x.jp,a:(x.y===x.jp?'':x.y+'　')+x.cn,kind:'单词'}))
  const grammar=D.filter(x=>errors?Object.hasOwn(g.errors||{},x.id):g.read?.[x.id]).map(x=>({id:'p'+x.id,q:x.name,a:x.m,kind:'文法'}))
- paperList17=topic==='both'?vocab.concat(grammar):topic==='word'?vocab:grammar
+ paperList17=topic==='both'?vocab.concat(grammar):topic==='grammar'?grammar:vocab
  $('manual17').innerHTML=paperList17.map((item,j)=>'<label><input type="checkbox" value="'+j+'" onchange="manual17change(this)">'+item.q+'　<small>'+item.kind+'</small></label>').join('')
  paperPick17()
 }

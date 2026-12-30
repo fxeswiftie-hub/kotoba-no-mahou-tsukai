@@ -134,7 +134,7 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 <article><div id="dailyPhone25"></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
 <button onclick="home()">合上书　·　回家</button></section>
 <dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
-<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=25"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><link rel="stylesheet" href="studio28.css?v=28"><script src="snow23.js?v=25"></script><script src="voice21.js?v=25"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=25"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><link rel="stylesheet" href="studio28.css?v=29"><script src="snow23.js?v=25"></script><script src="voice21.js?v=25"></script><script>
 const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
 const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
@@ -509,19 +509,23 @@ function back15(){const [html,y]=trail15.pop();$('branch15').innerHTML=html;read
 let view15=0
 function browse15(v=0){
  view15=v
- const choices=[['全部','名词','动词','い形容词','な形容词','副词'],['全部','和语','汉语词','外来语','混合语'],['全部',...new Set(n3Ids().flatMap(i=>han(words[i])))],[],[]][v]
- show('<div class="booktop"><small>魔法书　 /　 单词</small><h2>'+(['N3 词库','N3 词库','N3 词库','我的收藏','已学单词'][v])+'</h2></div>'+
+ const choices=[['全部','名词','动词','い形容词','な形容词','副词'],['全部','和语','汉语词','外来语','混合语'],['全部',...new Set(n3Ids().flatMap(i=>han(words[i])))],[],[],['全部','出行与变更','筹备音乐节']][v]
+ show('<div class="booktop"><small>魔法书　 /　 单词</small><h2>'+(['N3 词库','N3 词库','N3 词库','我的收藏','已学单词','N2 词库'][v])+'</h2></div>'+
+ (v===5?btn((journal.selected==='b'?'继续背诵':'选用这本词书')+'　·　N2', "setup17('learn','b','browse15(5)')",'primary'):'')+
  (v<3?'<div class="booknav">'+['词性','语种','汉字'].map((t,j)=>btn(t,'browse15('+j+')',j===v?'selected':'')).join('')+'</div>':'')+
  '<div class="filters15">'+(choices.length?'<select id="filter15" aria-label="分类" onchange="list15()">'+choices.map(x=>'<option>'+x+'</option>').join('')+'</select>':'')+'<input id="query15" type="search" placeholder="汉字、假名或中文" oninput="list15()"></div><div id="list15"></div>', 'shelf17()')
  list15()
 }
 function list15(){
  const v=view15,f=$('filter15')?.value||'全部',q=$('query15').value.trim()
- const ids=(v===4?known:v===3?stars:n3Ids()).filter(i=>{
-  const w=words[i];if(!w||![w.jp,w.cn,w.kana].some(a=>a.includes(q)))return false
-  return f==='全部'||(v===0?(w.kind.includes(f)||f==='动词'&&w.kind.includes('サ变')):v===1?w.origin===f:w.jp.includes(f))
+ const list=v===5?book29:(v===4?known:v===3?stars:n3Ids()).map(i=>map17['n'+i])
+ if(v===3)list.push(...(journal.stars29||[]).map(id=>map17[id]))
+ if(v===4)list.push(...learned17('b'))
+ const hits=list.filter(w=>{
+  if(!w||![w.jp,w.cn,w.y].some(a=>a.includes(q)))return false
+  return f==='全部'||(v===5?w.theme===f:v===0?(w.kind.includes(f)||f==='动词'&&w.kind.includes('サ变')):v===1?w.origin===f:w.jp.includes(f))
  })
- $('list15').innerHTML='<small>'+ids.length+' 词</small>'+ids.map(i=>btn('<b>'+words[i].jp+'</b><small>'+words[i].kana+'</small>','inspect15('+i+')','row15')).join('')+(ids.length?'':'<p>'+(q?'换个关键词试试':v===3?'点单词右上角的星星，就能收藏。':'学完的单词会留在这里。')+'</p>')
+ $('list15').innerHTML='<small>'+hits.length+' 词</small>'+hits.map(w=>btn('<b lang="ja">'+w.jp+'</b><small>'+w.y+'</small>',"inspect15('"+w.id+"')",'row15')).join('')+(hits.length?'':'<p>'+(q?'换个关键词试试':v===3?'点单词右上角的星星，就能收藏。':'学完的单词会留在这里。')+'</p>')
 }
 let lookup15=null
 function inspectDemo15(){
@@ -529,8 +533,9 @@ function inspectDemo15(){
 }
 function inspect15(i){
  lookup15=[view15,$('filter15')?.value,$('query15').value,$('list15').scrollTop]
- if(i<n3Base)return preview17('n'+i,'return15()')
- sample19('n'+i,true,'return15()')
+ const id=typeof i==='number'?'n'+i:i
+ if(map17[id]?.book==='g')return preview17(id,'return15()')
+ sample19(id,true,'return15()')
 }
 function return15(){
  const [v,f,q,y]=lookup15;lookup15=null;reader.close();browse15(v)
@@ -751,7 +756,8 @@ try{Object.assign(mem16,JSON.parse(vault.kotobaText1||'{}'))}catch{stored16=fals
 function save16(){try{vault.kotobaText1=JSON.stringify(mem16);stored16=true}catch{stored16=false}}
 const passed16=x=>mem16.status[x.id]===2
 const count16=a=>a.filter(passed16).length
-const power16=()=>new Set([...known.map(i=>words[i].jp+'|'+words[i].kana),...flat16.filter(passed16).map(x=>x.jp+'|'+x.y)]).size
+let extraPower29=()=>[]
+const power16=()=>new Set([...extraPower29(),...known.map(i=>words[i].jp+'|'+words[i].kana),...flat16.filter(passed16).map(x=>x.jp+'|'+x.y)]).size
 const num16=i=>String(i+1).padStart(2,'0')
 function sync(){ $('mp').textContent=$('power').textContent=power16() }
 sync()
@@ -820,6 +826,8 @@ function openShelf(){
  if(location.hash==='#morning')return sample19('4-1')
  if(location.hash==='#rewrite')return sample19('n20')
  if(location.hash==='#books')return shelf17()
+ if(location.hash==='#n2')return browse15(5)
+ if(location.hash==='#n2card')return sample19('b01',false,'browse15(5)')
  if(location.hash==='#examples')return sample19('n20',true)
  if(location.hash==='#selftest')return setup17('exam')
  if(location.hash==='#sheet')return paper17()
@@ -876,4 +884,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=28"></script><script src="words25.js?v=27"></script><script src="daily25.js?v=27"></script><script src="season22.js?v=28"></script><script src="use28.js?v=28"></script><script src="wheel28.js?v=28"></script><script src="sheet28.js?v=28"></script><script src="magic17.js?v=28"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=29"></script><script src="words25.js?v=27"></script><script src="daily25.js?v=27"></script><script src="season22.js?v=28"></script><script src="use28.js?v=28"></script><script src="wheel28.js?v=28"></script><script src="sheet28.js?v=29"></script><script src="n2book29.js?v=29"></script><script src="magic17.js?v=29"></script></html>

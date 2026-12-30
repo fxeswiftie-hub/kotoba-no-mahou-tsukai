@@ -6,7 +6,7 @@ function paper17(fromRecords=false, custom=false){
    '<button aria-pressed="'+(+custom===i)+'" onclick="paper17('+fromRecords+','+!!i+')">'+t+'</button>').join('')+'</div>'
  const amount=select17('amount17',custom?'最多题量':'每页格数',[8,12,16,20,24].map(n=>[n,n+(custom?' 题':' 格')]),custom?12:20,custom?'paperPick17()':'drawSheet17(false,true)')
  const options=custom?
-   select17('topic17','练习内容',[['both','单词与文法'],['word','单词'],['grammar','N3 文法']],'both','paperPool17()')+
+   select17('topic17','练习内容',[['both','单词与文法'],['word','全部单词'],['b','N2 单词'],['grammar','N3 文法']],'both','paperPool17()')+
    select17('from17','抽题范围',[['learned','已学内容'],['wrong','错题本']],'learned','paperPool17()')+amount+
    '<div class="pick28"><details class="log17"><summary>手选题目</summary>'+btn('清空勾选','clearSelection17()')+'<div class="scroll17" id="manual17"></div></details>'+btn('随机换题','paperPick17()')+'</div><p class="note17" id="ready17" role="status"></p>':amount
  show(header17('A4 自测单','ことばの魔法使い　/　纸上练习')+mode+options+'<div id="preview17"></div>',paperFrom17)
@@ -68,7 +68,7 @@ function drawSheet17(key=false,blank=false){
  star(810,144,12);star(845,118,6);star(1103,221,7)
  txt('ことばの魔法使い',100,117,22,tone,500)
  line(305,110,420,110);star(433,110,7)
- txt(key?'日语阶段自测  ·  参考答案':'日语阶段自测',96,183,46,ink,650)
+ txt(key?'日语阶段自测  ·  参考答案':'日语阶段自测',96,183,46,ink,700)
  txt('姓名',100,258);line(165,263,388,263)
  txt('日期',463,258);line(527,263,773,263)
  txt('得分',858,258);line(920,263,1033,263);txt('/  '+total,1050,258,22,tone,500)
@@ -87,7 +87,7 @@ function drawSheet17(key=false,blank=false){
    ctx.strokeStyle=rule;ctx.lineWidth=1.7;ctx.strokeRect(x+464,y+9,20,20)
    if(!blank){
     const item=paperDraw17[j]
-    txt(item.q,x+52,y+29,25,ink,550,387)
+    txt(item.q,x+52,y+29,25,ink,600,387)
     if(key){
      const chars=Array.from(String(item.a))
      const lines=Math.ceil(chars.length/21)
