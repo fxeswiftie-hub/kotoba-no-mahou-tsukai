@@ -105,6 +105,12 @@ function tab19(i){
  reader.querySelectorAll('.pane19').forEach((b,j)=>b.hidden=i!==j)
  bindPad19()
 }
+function moreUses28(x){
+ return (use28[x.id]||[]).map(([jp,zh,mark],i)=>
+  '<div class="sentence19"><div lang="ja" class="jpLine">'+hit19(escape17(jp),escape17(mark))+
+  btn(icon14('sound')+'<span class="sr19">朗读补充例句 '+(i+1)+'</span>',"say(use28['"+x.id+"']["+i+"][0])",'audio')+
+  '</div><div class="zh">'+escape17(zh)+'</div></div>').join('')
+}
 function learnCard19(x,detail){
  const title='<div class="vocab19"><h1 lang="ja">'+x.jp+'</h1>'+sayBtn19(x,'y',' '+x.y)+'</div>'
  if(!detail)return title+picture19(x)+'<p class="question19">读一读，猜猜词义</p><div lang="ja" class="jpLine">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+kanaControl19(x)+'</div>'
@@ -112,7 +118,7 @@ function learnCard19(x,detail){
  const extra=alt&&alt[2]?'<div class="sentence19"><div lang="ja" class="jpLine">'+hit19(alt[2],alt[4])+btn(icon14('sound'),"say(extras["+(x.i-n3Base)+"][2])")+'</div><div class="zh">'+alt[3]+'</div></div>':''
  const coll=x.coll?'<div class="coll19">'+hit19(x.coll,x.jp)+sayBtn19(x,'coll','')+'<div class="zh">'+(['被雨淋湿','衣服晾干','在路上摔倒','迷路','赶上电车','上课迟到','比较两样东西','从中挑选','请教老师','送包裹','收包裹','重写地址'][x.i-n3Base]||coll15[x.i-n3Base-12]||'')+'</div></div>':''
  const wordNet=x.book==='n'?'<div id="branch15">'+network15(x.i)+'</div>':near19(x)
- const uses=example19(x)+(tip?'<p class="tip19">'+tip+'</p>':'')+extra+(alt&&alt[5]?'<p class="jpLine">'+alt[5]+'</p><div class="zh">'+alt[6]+'</div>':'')
+ const uses=example19(x)+(tip?'<p class="tip19">'+tip+'</p>':'')+extra+moreUses28(x)+(alt&&alt[5]?'<p class="jpLine">'+alt[5]+'</p><div class="zh">'+alt[6]+'</div>':'')
  const tabs=[['用法',uses],['读写',practicePad19(x)]]
  if(wordNet||coll)tabs.push(['相关词',coll+wordNet])
  return '<div class="split19">'+title+picture19(x)+'</div><div class="mean19">'+(alt?'<small>'+alt[0]+'</small>':'')+x.cn+'</div>'+

@@ -20,7 +20,7 @@ header{text-align:center;margin:32px 0 24px}header small{letter-spacing:.2em;col
 <link rel="stylesheet" href="lilac.css?v=pet13">
 </head>
 <body><main class="wrap">
-<div class="top"><div class="brand">✧ ことばの魔法使い</div><button aria-label="返回单词"   onclick="location.href='index.html?v=garden25#words'" class="prev17"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
+<div class="top"><div class="brand">✧ ことばの魔法使い</div><button aria-label="返回单词"   onclick="location.href='index.html?v=studio28#words'" class="prev17"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>
 <header><small>THE LITTLE WORD PRACTICE</small><h1>单词修习室</h1><p>不用着急。让一个词，在心里多停留一会儿。</p></header>
 <div class="progress"><div class="bar" id="bar"></div></div><div class="progress-meta"><span id="progressText">今日修习 · 0 / 8</span><span id="roundText">初次相遇</span></div>
 <div class="modes">
@@ -37,7 +37,7 @@ header{text-align:center;margin:32px 0 24px}header small{letter-spacing:.2em;col
 <section class="result hidden" id="result"><div><b id="correctNum">0</b><span>答对</span></div><div><b id="wrongNum">0</b><span>再熟悉一下</span></div><div><b id="rateNum">0%</b><span>本轮正确率</span></div></section>
 <div class="bottom"><span>✧ 错词会在本轮结束后再次出现</span><span id="saved">进度自动保存在本次页面中</span></div>
 </main>
-<link rel="stylesheet" href="leaf17.css?v=17"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><script src="snow23.js?v=25"></script><script>
+<link rel="stylesheet" href="leaf17.css?v=17"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><link rel="stylesheet" href="studio28.css?v=28"><script src="snow23.js?v=25"></script><script>
 const words=[
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
 {jp:"灯",kana:"ひ",romaji:"hi",cn:"灯；灯火",emoji:"🏮",ex:"窓に小さな灯がともっています。",tr:"窗边亮着一盏小小的灯。"},
@@ -62,7 +62,7 @@ function render(){Snow23.clear();
 }
 function choose(btn,value,w){if(answered)return;answered=true;const expected=mode==="cn"?w.jp:w.cn;const ok=value===expected;if(ok){Learner.ping();Snow23.burst();correct++;btn.classList.add("good");$("feedback").textContent="✧ 答对了！"+w.jp+"（"+w.kana+"）— "+w.cn}else{wrong++;missed.push(queue[pos]);btn.classList.add("bad");[...$("answers").children].forEach(b=>{if(b.textContent===expected)b.classList.add("good")});$("feedback").textContent="没关系，再看一眼："+w.jp+"（"+w.kana+"）— "+w.cn} [...$("answers").children].forEach(b=>b.disabled=true);$("feedback").textContent+="\n"+w.ex+"　"+w.tr;$("nextBtn").classList.remove("hidden");}
 function next(){pos++;if(pos>=queue.length){if(missed.length){queue=missed;missed=[];pos=0;$("roundText").textContent="错词回访";render();$("feedback").textContent="这一轮完成了！我们把刚才不熟悉的词再见一次。";return}finish();return}render()}
-function finish(){$("study").classList.add("hidden");$("result").classList.remove("hidden");$("correctNum").textContent=correct;$("wrongNum").textContent=wrong;$("rateNum").textContent=Math.round(correct/(correct+wrong||1)*100)+"%";$("progressText").textContent="本轮修习完成";$("bar").style.width="100%";$("roundText").textContent="做得很好，今天辛苦了";$("result").insertAdjacentHTML("beforeend",'<div style="width:100%;flex-basis:100%;margin-top:12px"><button class="primary" onclick="restart()">再修习一轮 ↻</button> <button class="secondary" onclick="location.href=\'index.html?v=garden25#words\'">回到魔法书</button></div>')}
+function finish(){$("study").classList.add("hidden");$("result").classList.remove("hidden");$("correctNum").textContent=correct;$("wrongNum").textContent=wrong;$("rateNum").textContent=Math.round(correct/(correct+wrong||1)*100)+"%";$("progressText").textContent="本轮修习完成";$("bar").style.width="100%";$("roundText").textContent="做得很好，今天辛苦了";$("result").insertAdjacentHTML("beforeend",'<div style="width:100%;flex-basis:100%;margin-top:12px"><button class="primary" onclick="restart()">再修习一轮 ↻</button> <button class="secondary" onclick="location.href=\'index.html?v=studio28#words\'">回到魔法书</button></div>')}
 function speakCurrent(){const w=words[queue[pos]];if(!w)return;if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(w.jp);u.lang="ja-JP";u.rate=.82;speechSynthesis.speak(u)}else $("feedback").textContent="当前浏览器暂不支持语音朗读，请切换其他模式。"}
 render();
 </script></body></html>

@@ -32,6 +32,8 @@ run(auto+`console.log('words',flat16.length,n3Ids().length,'cloze',cards17.filte
 assert(cards17.every(x=>x.y&&x.cn&&x.jp));assert(cards17.filter(x=>x.ex&&x.book!=='g').every(x=>eligible17(x,2)))
 for(const i of n3Ids())assert(!n3Body17(i,true).includes('undefined'))
 for(const x of cards17){
+ assert(use28[x.id]?.length>=(x.book==='n'?2:1),x.id)
+ assert(use28[x.id].every(([s,t,m])=>s.includes(m)&&m&&t&&s!==x.ex),x.id)
  if(x.book!=='g'){
    assert(kana19[x.id]&&!/[一-龥]/.test(kana19[x.id]),x.id)
    assert(x.tr && x.ex && x.blank && x.ex.includes(x.blank),x.id)
@@ -81,7 +83,8 @@ assert(missed17().length===3)
 redo17();finishAuto()
 $('topic17').value='both';$('from17').value='learned';$('amount17').value=12
 vault.studyN3=JSON.stringify({read:{1:true},errors:{1:0}})
-paper17();assert(paperDraw17.length===12);assert(paperDraw17.filter(q=>q.kind==='文法').length===1)
+paper17();assert(!paperDraw17.length);assert($('dl17').href==='ok')
+paper17(false,true);assert(paperDraw17.length===12);assert(paperDraw17.filter(q=>q.kind==='文法').length===1)
 drawSheet17(false);assert($('dl17').href==='ok')
 $('from17').value='wrong';paperPool17();assert(paperDraw17.length===4);drawSheet17(true)
 let r=log17(missed17()[0].id)

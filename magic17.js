@@ -158,7 +158,7 @@ function book(section=0){
  lookup15=null;practice17=null
  if(section===4)return shelf17()
  const d=grammar17()
- const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=garden25"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
+ const tier=['入门','初级','中级','中高级','高级'].map((name,i)=>i===2?'<a class="level open" aria-label="N3 中级" href="study.html?v=studio28"><b>N3　中级</b><span>已学 '+Object.keys(d.read||{}).length+' / '+D.length+'　›</span></a>':'<div class="level">N'+(5-i)+'　'+name+'<span>待开放</span></div>').join('')
  const tabs=['文法','单词','记录','笔记'].map((v,i)=>btn(v,'book('+i+')',i===section?'selected':'')).join('')
  const body=[tier,section===1?wordHub17():'',section===2?records17(d):'','<textarea id="memo" rows="7" aria-label="我的笔记" placeholder="今天遇见的词…"></textarea><small id="saved"></small>']
  show(header17('魔法书')+'<div class="booknav">'+tabs+'</div>'+body[section])
@@ -224,8 +224,7 @@ function setup17(kind,b=journal.selected,up='book(1)',k=-1){
  const head=header17(names17[kind],learn?books17[b]:'魔法书　/　单词')
  const source=chapter||exam?select17('src17','范围',exam?[['t','新编日语教程 1'],['n','JLPT N3']]:[['t','新编日语教程 1']],b,'range17()')+'<div id="lesson17"></div>':''
  const extras=review?row19('按章节复习','选择课次',"setup17('chapter','t')")+row19('错词本',missed17().length+' 词',"setup17('miss')"):exam?row19('A4 自测单','单词与文法','paper17()'):''
- const fields=source+select17('method17','方式',modes17.slice(0,6).map((v,i)=>[i,v]),0,'poolInfo17()')+
- (learn?'':select17('size17','每组',[5,10,12,15,20,30].map(n=>[n,n+' 词']),review?30:12,'poolInfo17()'))
+ const fields=source+wheelFields28(learn,review,exam)
  show(head+'<div class="settings19">'+fields+'</div><div id="info17" class="note17"></div><div id="resume17"></div><div id="begin17"></div>'+
  (extras?'<div class="list19 extra19">'+extras+'</div>':'')+(kind==='miss'?'<div id="wrongList17"></div>':''),
  up==='book(1)'?back:up)
@@ -244,6 +243,9 @@ function range17(k=-1){
  if($('ch17'))c.k=+$('ch17').value
  const previous=journal.rounds[c.kind]?.[scope17()]?.method??0
  method.innerHTML=options17(modes17.slice(0,count).map((t,i)=>[i,i===0&&c.kind!=='learn'?'日中双向':t]),previous)
+ const lastSize=journal.rounds[c.kind]?.[scope17()]?.size
+ if([5,10,12,15,20,30].includes(lastSize))$('size17').value=lastSize
+ wheels28()
  poolInfo17()
 }
 function scope17(){
@@ -331,7 +333,7 @@ function exit17(){
 }
 function preview17(id,up){
  const x=map17[id]
- if(x.book==='t')return sample19(id,false,up)
+ if(x.book!=='g')return sample19(id,false,up)
  show(header17(x.jp,books17[x.book])+btn('▷　'+x.y,"say(map17['"+id+"'].y)")+'<h3>'+x.cn+'</h3>'+(x.ex?'<p>'+x.ex+'<br><small>'+x.tr+'</small></p>':''),up)
 }
 function speak17(example=false){
@@ -511,21 +513,10 @@ function records17(g){
  details('学习与自检',journal.history.length?'最近 '+journal.history.length+' 组':'暂无记录',journal.history.map(z=>'<div class="history19">'+date17(z.at)+'　'+names17[z.kind]+'　'+z.score+'/'+z.ids.length+' 无误<br><small>'+z.ids.map(id=>map17[id].jp).join('、')+'</small></div>'))+
  details('逐题记录',journal.recent.length?'最近 '+journal.recent.length+' 题':'暂无记录',journal.recent.map(z=>'<div class="history19">'+date17(z.at)+'　'+map17[z.id].jp+' · '+(z.ok?(z.hinted?'提示后答对':'答对'):'再练')+'<br><small>'+names17[z.kind]+' · '+(z.mode===0?'看日语选中文':modes17[z.mode])+(z.text?'（文字题）':'')+'</small></div>'))+
  row19('错词本',missed17().length+' 词',"setup17('miss','t','book(2)')")+
- row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=garden25#errors')+
- details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=garden25">云间小课</a>'])+'</div>'
+ row19('文法错题',Object.keys(g.errors||{}).length+' 项','study.html?v=studio28#errors')+
+ details('更多','课堂工具',[btn('A4 自测单','paper17(true)')+'<a href="n3.html?v=studio28">云间小课</a>'])+'</div>'
 }
 // Private print sheet: no learner names, scores or responses leave the browser.
-function paper17(fromRecords=false){
- paperFrom17=fromRecords?'book(2)':"setup17('exam')"
- show(header17('A4 自测单','ことばの魔法使い　/　纸上练习')+
- select17('topic17','练习内容',[['both','单词与文法'],['word','单词'],['grammar','N3 文法']],'both','paperPool17()')+
- select17('from17','抽题范围',[['learned','已学内容'],['wrong','错题本']],'learned','paperPool17()')+
- select17('amount17','每张题量',[6,8,10,12].map(n=>[n,'最多 '+n+' 题']),12,'paperPick17()')+
- '<p class="note17" id="ready17"></p><details class="log17"><summary>手动选择题目</summary><button onclick="clearSelection17()">清空勾选</button><div class="scroll17" id="manual17"></div></details>'+
- '<div class="half15">'+btn('随机换题','paperPick17()')+btn('生成自测单','drawSheet17(false)','primary')+'</div>'+
- '<div id="preview17"></div>',paperFrom17)
- paperPool17()
-}
 function paperPool17(){
  const topic=$('topic17').value,errors=$('from17').value==='wrong',g=grammar17()
  const vocab=(errors?missed17():learned17()).map(x=>({id:x.id,q:x.jp,a:(x.y===x.jp?'':x.y+'　')+x.cn,kind:'单词'}))
@@ -549,7 +540,8 @@ function manual17change(el){
  sheetInfo17()
 }
 function sheetInfo17(){
- $('preview17').innerHTML=''
+ if(paperDraw17.length)drawSheet17(false)
+ else $('preview17').innerHTML=''
  $('ready17').textContent=paperList17.length?'可选 '+paperList17.length+' 项 · 本张已选 '+paperDraw17.length+' 题':'当前范围还没有题目。学完一组或积累错题后再来吧。'
 }
 function paperPick17(){
@@ -561,79 +553,6 @@ function paperPick17(){
  paperDraw17.sort((x,y)=>x.kind===y.kind?0:x.kind==='单词'?-1:1)
  $('manual17').querySelectorAll('input').forEach(e=>e.checked=paperDraw17.includes(paperList17[+e.value]))
  sheetInfo17()
-}
-function drawSheet17(key){
- if(!paperDraw17.length){$('ready17').textContent='请先选择有学习记录的内容。';return}
- const el=$('preview17')
- el.innerHTML='<canvas id="canvas17" width="2480" height="3508" aria-label="A4 预览"></canvas><div class="half15">'+btn(key?'回到试题':'查看答案','drawSheet17('+!key+')')+btn('打印本页','printSheet17()')+'</div><a class="primary" id="dl17" download="魔法使_'+(key?'参考答案':'自测单')+'.png">保存'+(key?'答案':'试题')+'图片 · PNG</a>'
- const canvas=$('canvas17'),ctx=canvas.getContext('2d')
- ctx.scale(2,2)
- const ink='#423658',purple='#7658a0',pale='#e0d4ef'
- function line(x,y,a,b,color=pale,w=1){
-   ctx.strokeStyle=color;ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()
- }
- function txt(str,x,y,size=21,color=ink,w=400,width=990){
-   ctx.fillStyle=color;ctx.font=w+' '+size+'px "PingFang SC","Yu Gothic","Microsoft Yahei",sans-serif'
-   ctx.fillText(str,x,y,width)
- }
- function star(x,y,r){
-   ctx.fillStyle='#c59a5b';ctx.beginPath()
-   for(let i=0;i<8;i++){
-    const a=i*Math.PI/4,d=i%2?r/4:r;ctx.lineTo(x+Math.sin(a)*d,y+Math.cos(a)*d)
-   }
-   ctx.closePath();ctx.fill()
- }
- ctx.fillStyle='#fff';ctx.fillRect(0,0,1240,1754)
- ctx.strokeStyle='#ccbbdf';ctx.lineWidth=1.6
- ctx.strokeRect(54,54,1132,1646);ctx.strokeRect(61,61,1118,1632)
- const gradient=ctx.createLinearGradient(61,60,1160,204)
- gradient.addColorStop(0,'#eee6fa');gradient.addColorStop(1,'#fffdf9')
- ctx.fillStyle=gradient;ctx.fillRect(62,62,1116,160)
- txt('ことばの魔法使い',106,116,21,purple,600)
- txt(key?'参考答案':'魔法书 · 随堂自测',104,183,44,ink,700)
- // A trailing wisteria branch drawn with vector petals, safe on offline canvases.
- ctx.save();ctx.translate(1166,70)
- for(let j=0;j<7;j++){
-   const x=-20-j*52,h=[57,114,83,51,89,55,30][j]
-   line(x,0,x-10,h,'#95a28a',1.5);line(x,2,x-53,6,'#95a28a',2)
-   for(let i=0;i<h/11;i++){
-     ctx.fillStyle=['#bc9bdb','#8e78be','#d7bfea'][i%3];ctx.beginPath()
-     ctx.ellipse(x-i+(i%2?7:-7),14+i*10,9-i*.45,13-i*.6,i%2?.65:-.65,0,2*Math.PI);ctx.fill()
-   }
-   ctx.fillStyle='#a6b9a4';ctx.beginPath();ctx.ellipse(x-24,9,7,18,1,0,Math.PI*2);ctx.fill()
- }
- ctx.restore()
- txt('姓名',105,278);line(166,284,405,284);txt('日期',468,278);line(536,284,788,284)
- txt('得分                  / '+paperDraw17.length,900,278)
- txt(key?'按题号核对。中文意思相近也可以。':'单词请写读音和中文意思，纯假名词只写中文。文法请写核心用法。',105,334,21,purple)
- const h=Math.min(156,1248/paperDraw17.length)
- paperDraw17.forEach((item,j)=>{
-   const y=384+h*j
-   txt(num16(j),105,y+40,24,purple,600)
-   txt(item.kind,161,y+40,19,'#806997')
-   txt(item.q,247,y+42,29,ink,600,368)
-   if(key){
-     const chars=Array.from(String(item.a))
-     const size=chars.length>38?18:22
-     for(let p=0;p<chars.length&&p<66;p+=22)txt(chars.slice(p,p+22).join(''),634,y+26+p/22*27,size,purple,400,491)
-   }else line(638,y+58,1123,y+58,'#998bad',1.2)
-   line(104,y+h-13,1126,y+h-13)
- })
- const bottom=384+h*paperDraw17.length+35
- if(bottom<1430){
-   txt(key?'讲评笔记':'错题订正与笔记',105,bottom,21,purple,600)
-   for(let y=bottom+74;y<1600;y+=84)line(106,y,1120,y)
- }
- star(516,1653,12);star(722,1653,12)
- txt('言の葉の手帖',548,1661,22,purple,500)
- $('dl17').href=canvas.toDataURL('image/png')
- canvas.scrollIntoView({block:'nearest'})
-}
-function printSheet17(){
- const pic=new Image();pic.id='print17';pic.src=$('canvas17').toDataURL()
- document.getElementById('print17')?.remove()
- document.body.append(pic)
- pic.onload=()=>{panel.close();window.print();if(!panel.open)panel.showModal();pic.remove()}
 }
 window.addEventListener('focus',()=>{if(!reader.open&&!panel.open)refresh17()})
 function refresh17(){

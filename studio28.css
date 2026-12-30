@@ -1,0 +1,128 @@
+/* Dashboard preferences: 3 visible lines and a shared, aligned selection band. */
+#panel #page .settings19{margin:15px 0 6px}
+#panel .settings19 .field17[hidden]{display:none}
+#panel .columns28,#panel #picker28{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,1fr);align-items:center}
+#panel .columns28{padding:12px 0 6px;font-size:14px;letter-spacing:.14em;color:#7f7193}
+#panel #picker28{position:relative;--step28:44px;isolation:isolate}
+#picker28:before,#picker28:after{content:"";position:absolute;pointer-events:none;z-index:-1}
+#picker28:before{inset:var(--step28) 0;background:#f0ebfa;border-radius:14px}
+#picker28:after{left:62.68%;height:21px;width:1px;background:#d4c6e7}
+#picker28 .wheel28{
+ height:calc(3 * var(--step28));overflow-y:auto;overscroll-behavior-y:contain;scroll-snap-type:y mandatory;scrollbar-width:none;
+ user-select:none;-webkit-user-select:none;touch-action:pan-y;cursor:grab;outline-offset:-2px;border-radius:13px;
+ -webkit-mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent);
+ mask-image:linear-gradient(transparent,#000 28%,#000 72%,transparent)
+}
+#picker28 .wheel28:focus-visible{outline:2px solid #9984c0}
+.wheel28::-webkit-scrollbar{display:none}
+#picker28 .wheel28:active{cursor:grabbing}
+.wheel28:before,.wheel28:after{content:"";display:block;height:var(--step28)}
+.wheel28>div{height:var(--step28);display:grid;place-items:center;scroll-snap-align:center;scroll-snap-stop:normal;
+ font:400 clamp(15px,4.2vw,17px)/1.3 var(--font);color:#83778d;scale:.91;transition:scale .13s,color .13s;font-variant-numeric:tabular-nums}
+.wheel28>div.on28{color:#543977;scale:1;font-weight:600}
+#panel #page #info17{font-size:14px;margin:11px 0 16px;color:#776989;text-wrap:balance}
+@media(max-height:640px){#panel #picker28{--step28:37px}#panel #page:has(#picker28) .booktop{min-height:68px;padding:8px 15px}}
+#reader .study17 .sentence19+.sentence19{margin-top:18px;padding-top:16px;border-top:1px dashed #e4daef}
+#reader .study17 .sentence19 .jpLine{font-size:clamp(17px,4.4vw,20px);line-height:1.62;letter-spacing:.01em;text-wrap:pretty}
+#reader .study17 .sentence19 .zh{line-height:1.6;color:#786d84}
+#reader .study17 .sentence19 .jpLine button{vertical-align:middle}
+#reader .study17 .pane19{padding-bottom:8px}
+#reader .study17 .pane19 .tip19{margin-block:13px}
+#reader .study17 .sentence19 mark{white-space:normal}
+#reader .study17 .pane19 details>summary{font:500 15px/2 var(--font);color:#715392}
+#reader .study17 .pane19 .sentence19 button.audio{border-radius:50%;color:#765e98}
+#reader .study17 .pane19 .sentence19 button.audio:hover{background:#efe9fb}
+#reader .study17 .pane19 .sentence19 button.audio svg{vertical-align:middle}
+@media(prefers-reduced-motion:reduce){.wheel28>div{transition:none}}
+/* The same winter garden frames words, grammar and self tests. */
+body[data-season=winter]{
+ --winter28:url(art/quiz28.webp);--ice28:#6894c6;--ink28:#38547b;
+ --iris:linear-gradient(110deg,#5a7cba,#7669b8);
+}
+body[data-season=winter]:not(:has(#scene)){
+ background:#e5edff var(--winter28) center/100% 100% fixed no-repeat;
+}
+body[data-season=winter]:not(:has(#scene))::before{display:none}
+body[data-season=winter] dialog#reader::backdrop{background:#e0eafe url(art/quiz28.webp) center/100% 100% no-repeat;backdrop-filter:none}
+body[data-season=winter] #panel::backdrop{backdrop-filter:blur(5px);background:#536f9833}
+body[data-season=winter] :is(dialog#panel,dialog#reader){border:1px solid #faffff;box-shadow:0 11px 45px #546fa338}
+body[data-season=winter] #panel{background:linear-gradient(161deg,#e6f1ff,#fbfdff 31%,#f9f8ff)}
+body[data-season=winter] #panel #page .booktop{
+ background:linear-gradient(95deg,#f3f8ffed,#eff7ffb3 45%,transparent 82%),var(--winter28) right 24%/100% auto;
+ color:var(--ink28);border:1px solid #d5e4fa
+}
+body[data-season=winter] #panel #page .booktop :is(h2,small){color:var(--ink28)}
+body[data-season=winter] #picker28:before{background:linear-gradient(95deg,#dfedff,#ecebff)}
+body[data-season=winter] #picker28 .on28{color:#375281}
+body[data-season=winter] #panel #page button.primary,body[data-season=winter] #reader button.go,body[data-season=winter] #app button.primary{
+ background:var(--iris);color:white;box-shadow:0 4px 12px #6386ba30
+}
+body[data-season=winter] #reader .paper,body[data-season=winter] #app .wrap .sheet,
+body[data-season=winter] :is(#quizView,.card:has(#answers)){
+ background:linear-gradient(165deg,#e4f1ff,#fcfdff 29%,#fff 68%,#edf4ff);
+ color:#344764
+}
+body[data-season=winter] #reader .paper{isolation:isolate;}
+body[data-season=winter] #app .wrap .sheet{position:relative;border:1px solid white;box-shadow:0 10px 42px #445e9224;isolation:isolate}
+body[data-season=winter] #app .wrap .sheet:before,
+body[data-season=winter] #reader .paper:before{
+ content:"";pointer-events:none;position:absolute;z-index:-1;inset:0 0 auto auto;
+ width:min(55%,315px);height:179px;border-top-right-radius:24px;
+ background:var(--winter28) right top/185% auto no-repeat;
+ -webkit-mask-image:radial-gradient(ellipse 95% 98% at 100% 0,#000 19%,transparent 97%);
+ mask-image:radial-gradient(ellipse 95% 98% at 100% 0,#000 19%,transparent 97%);opacity:.85
+}
+body[data-season=winter] #reader .paper:after{
+ content:"";position:absolute;bottom:0;right:0;pointer-events:none;z-index:-1;width:156px;height:145px;
+ background:var(--winter28) right bottom/410% auto no-repeat;
+ mask-image:radial-gradient(ellipse 91% 90% at 92% 99%,#000 34%,transparent 96%);opacity:.66
+}
+body[data-season=winter] #reader .readerTop{background:#f1f8ff8f;color:#3a577c}
+body[data-season=winter] #reader footer{background:linear-gradient(transparent,#f5f9ffeb 32%)}
+body[data-season=winter] #reader .meter,body[data-season=winter] #app .bar>div{background:linear-gradient(90deg,#8bc8e4,#8d8add)}
+body[data-season=winter] #reader :is(h1,.guide,.question19,.audio,.idk17,.tabs19 .current),
+body[data-season=winter] #app :is(.sheet h1,.sheet .quizHead,.sheet>.jp,.sheet>.row>b){color:var(--ink28)}
+body[data-season=winter] #reader .tip19,body[data-season=winter] #panel .try25{background:#eaf3ff;color:#425979}
+body[data-season=winter] #reader .tabs19 .current{box-shadow:inset 0 -3px #93bbe0}
+body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button,#quizView .choice,#answers .answer,main .options button):not(.yes,.hit23,.miss23,.no,.bad,.wrong,.correct,.good,:disabled){
+ color:#364d70;position:relative;background:linear-gradient(170deg,#fff,#f1f7ff);
+ box-shadow:0 3px 8px #6898bb15,inset 0 -2px 0 #c8ddf648;border-color:#bad2ec;border-radius:16px
+}
+body[data-season=winter] :is(#reader .choice17,#app .sheet .answers button,#quizView .choice,#answers .answer):not(:disabled,.yes,.hit23,.no,.miss23,.correct,.wrong):after{
+ content:"";position:absolute;pointer-events:none;top:-7px;right:9%;width:46px;height:16px;background:url(art/frost23.svg) center/contain no-repeat
+}
+body[data-season=winter] #reader .opts17 .choice17 i,body[data-season=winter] #app .answers button small{background:#e3efff;color:#486899}
+body[data-season=winter] #reader .choice17.hit23{background:#e4f7f4;border-color:#6dbba7}
+body[data-season=winter] #app nav{border-radius:22px;padding-inline:12px;background:#f4f9ffd4}
+body[data-season=winter] #app .banner{background:linear-gradient(90deg,#f2f7ff,#f9fbffd1 48%,transparent),var(--winter28) right 28%/cover}
+body[data-season=winter] #panel #page .detail25 header{background:linear-gradient(98deg,#fafdff,#fbfcffbf 74%,#f1f8ff80),var(--winter28) top right/cover}
+@media(hover:hover){
+ body[data-season=winter] :is(#reader .opts17 .choice17,#app .sheet .answers button):hover:not(:disabled,.yes,.no,.hit23,.miss23){border-color:#80a6d6;background:#e6f1ff}
+}
+@media(max-width:700px){
+ body[data-season=winter]:not(:has(#scene)){background-size:auto 100%;background-position:82% center}
+ body[data-season=winter] #reader .paper:before,body[data-season=winter] #app .wrap .sheet:before{width:185px;height:132px;background-size:260% auto}
+ body[data-season=winter] #reader .paper:after{opacity:.35}
+}
+
+/* Paper studio */
+#panel #page .sheetMode28{display:grid;grid-template-columns:1fr 1fr;background:#eeeafa;border-radius:15px;padding:4px;margin:15px 0 2px;gap:4px}
+#panel #page .sheetMode28 button,#panel #page .pick28 button,#panel #page .edition28 button{
+ background:none;box-shadow:none;border:0;color:#72578e;margin:0;font-size:15px;padding:11px 4px;line-height:1.45
+}
+#panel #page .sheetMode28 [aria-pressed=true]{color:#513c70;border-radius:12px;background:white;box-shadow:0 2px 6px #6b569a1a;font-weight:600}
+#panel #page .actions28{display:grid;grid-template-columns:1.35fr 1.26fr .9fr;gap:8px;margin:12px 0 18px}
+#panel #page .actions28 :is(button,a){
+ display:flex;align-items:center;justify-content:center;padding:11px 2px;min-width:0;margin:0;font-size:15px;border-radius:13px
+}
+#panel #page .actions28 :is(button,a):not(.primary){color:#624981;background:#f8f5fe;border:1px solid #e1d7f1;box-shadow:none}
+#panel #page .edition28,#panel #page .pick28{display:flex;align-items:baseline;justify-content:space-between;font-size:15px;gap:6px}
+#panel #page .edition28{margin:-12px 0 3px}
+#panel #page .pick28 button,#panel #page .edition28 button{width:auto;white-space:nowrap;text-decoration:underline;text-underline-offset:4px}
+#panel #page .pick28 details{border:0;flex:1;min-width:0}
+#panel #page .pick28:has(details[open]){display:block;text-align:right}
+#panel #page .pick28 details summary{cursor:pointer}
+#panel #page #ready17{font-size:14px;line-height:1.6}
+#panel #page #canvas17{display:block;height:auto;width:min(100%,370px);margin:12px auto 8px;border-radius:3px}
+body[data-season=winter] #panel #page .sheetMode28{background:#e4efff}
+@media print{body[data-season=winter]:has(#print17){background:white!important}}

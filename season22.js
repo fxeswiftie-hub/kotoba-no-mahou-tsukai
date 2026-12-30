@@ -153,7 +153,7 @@ function warmAnswer23(i,b){
   box.innerHTML='<div class="seal23'+(correct?'':' retry23')+'">'+(correct?'✓　堆积':'再记一次　·　堆积')+'</div>'+
   '<div class="jpLine" lang="ja">庭に雪が<mark>積もった</mark>。'+btn(icon14('sound')+'<span class="sr19">朗读例句</span>',"say(\'庭に雪が積もった。\')")+'</div><div class="zh">院子里积了雪。</div>'+
   '<p>「降る」说雪在下，「積もる」说雪落下来，越积越厚。</p>'+
-  (correct?'<a class="toGrammar23" href="study.html?v=garden25#snowquiz">下一步　·　雪天文法</a>':btn('再试一次','warmup23()','go'))
+  (correct?'<a class="toGrammar23" href="study.html?v=studio28#snowquiz">下一步　·　雪天文法</a>':btn('再试一次','warmup23()','go'))
   if(correct)Snow23.burst()
  }
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)done()
