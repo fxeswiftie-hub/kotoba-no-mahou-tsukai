@@ -69,15 +69,17 @@
  @keyframes ink25{from{opacity:.2}to{opacity:1}}
 }
 @media(max-aspect-ratio:11/10){
- body:has(#scene)::before{background-size:max(675vw,242dvh) auto;background-position:0 48%;filter:none;opacity:.98}
- #mobile article{background:linear-gradient(90deg,#ede0d4 0%,#fffaf1 6%,#fff8ef 94%,#f6e8db);border-color:#d3b58d;outline-color:#e9d4b4}
+ html body:has(#scene)::before{background-size:max(725vw,242dvh) auto;background-position:0 48%;filter:none;opacity:.81}
+ body #mobile article{background:linear-gradient(90deg,#ede0d4 0%,#fffaf1 6%,#fff8ef 94%,#f6e8db);border-color:#d3b58d;outline-color:#e9d4b4}
  #mobile #dailyPhone25 button{box-shadow:none;border:none;background:transparent}
  #mobile #dailyPhone25 .title25 button.name25{color:#554240}
  #mobile #dailyPhone25 .title25 button.step25{color:#a88056}
  #mobile #dailyPhone25 button.ribbon25{
    background:url(art/garden-snow25.webp) 69.52% 24.87%/402% auto no-repeat;
    width:min(93%,284px);aspect-ratio:416/64;line-height:1;display:grid;place-items:center;
-   margin:0 auto;color:#765332;mix-blend-mode:multiply
+   margin:0 auto;color:#765332;mix-blend-mode:multiply;
+   -webkit-mask-image:radial-gradient(ellipse 53% 65%,#000 67%,transparent);
+   mask-image:radial-gradient(ellipse 53% 65%,#000 67%,transparent)
  }
  body #mobile{gap:clamp(10px,2dvh,20px)}
  #mobile #dailyPhone25{--u:clamp(9px,2.8vw,11.5px);color:#554240}
@@ -135,7 +137,7 @@
 #panel #page .try25{background:#f0ebfa;border-radius:16px;padding:13px 14px;margin-top:14px;font-size:15px}
 #panel #page .try25 span{font-size:13px;color:#6b5083;font-weight:600;margin-right:6px}
 #panel #page .answers25{display:flex;gap:9px;align-items:stretch;margin-top:10px}
-#panel #page .answers25 button{flex:1;padding:10px 3px;font-size:16px;background:white;color:#593d74;margin:0;line-height:1.45;border:1px solid #d7c7e9;box-shadow:none;border-radius:12px}
+#panel #page .answers25 button{flex:1;padding:10px 3px;font-size:clamp(13px,4vw,16px);background:white;color:#593d74;margin:0;line-height:1.45;border:1px solid #d7c7e9;box-shadow:none;border-radius:12px}
 #panel #page .answers25 button.got25{color:#275e56;border-color:#80beac;background:#e0f6ef}
 #panel #page .answers25 button.miss25{color:#893f38;border-color:#dba39b;background:#fff0eb}
 #panel #page #hint25:not(:empty){padding-top:10px;line-height:1.55}

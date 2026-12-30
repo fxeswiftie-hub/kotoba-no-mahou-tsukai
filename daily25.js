@@ -4,8 +4,9 @@ function slot25(day){
  const scheduled=words25.findIndex(w=>w.date===day)
  if(scheduled>=0)return scheduled
  // Keep New Year expressions and the year-specific headlines out of the off-season mix.
- const pool=[0,7,3,4]
- return pool[(Math.floor(Date.parse(day+'T00:00Z')/86400000)+1)%pool.length]
+ const pool=words25.map((w,i)=>i).filter(i=>![1,2,5,6,8].includes(i))
+ const offset=Math.floor((Date.parse(day+'T00:00Z')-Date.UTC(2027,0,16))/86400000)
+ return pool[(offset%pool.length+pool.length)%pool.length]
 }
 let date25=day25(), word25=slot25(date25)
 function refreshDaily25(){
@@ -46,9 +47,16 @@ function dailyDetail25(index=word25){
  const options=[1,2]
  if(Math.random()<.5)options.reverse()
  const src=w.source?'<a class="src25" target="_blank" rel="noopener noreferrer" href="'+esc(w.source[1])+'">出处　'+esc(w.source[0])+' ↗</a>':''
- const quiz='<div class="try25"><span>试一句</span> '+esc(w.test[0])+'<div class="answers25">'+options.map(i=>'<button lang="ja" onclick="answerDaily25('+index+','+i+',this)">'+esc(w.test[i])+'</button>').join('')+'</div><div role="status" id="hint25"></div></div>'
+ const related=w.link?btn('一起看　'+esc(w.link)+'　›','related25('+words25.findIndex(x=>x.jp===w.link)+')','lesson25'):''
+ const quiz='<div class="try25"><span>试一句</span> '+esc(w.test[0])+'<div class="answers25">'+options.map(i=>'<button lang="'+(w.choicesLang||'ja')+'" onclick="answerDaily25('+index+','+i+',this)">'+esc(w.test[i])+'</button>').join('')+'</div><div role="status" id="hint25"></div></div>'
  show('<section class="detail25"><header>'+art25(w)+'<div><small>'+esc(w.kind)+'</small><h2 lang="ja">'+esc(w.jp)+'</h2><div lang="ja">'+esc(w.kana)+'</div></div></header>'+
-   '<h3>'+esc(w.title)+'</h3><p>'+esc(w.note)+'</p>'+w.examples.map(example).join('')+quiz+src+'</section>')
+   '<h3>'+esc(w.title)+'</h3><p>'+esc(w.note)+'</p>'+w.examples.map(example).join('')+quiz+related+src+'</section>')
+}
+function related25(i){
+ if(i<0)return
+ setWord25(i)
+ dailyDetail25(i)
+ page.querySelector('.prev17')?.focus?.({preventScroll:true})
 }
 function answerDaily25(index,i,b){
  const w=words25[index]

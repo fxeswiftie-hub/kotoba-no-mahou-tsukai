@@ -2,7 +2,7 @@
 <link rel="preload" as="image" href="art/garden-snow25.webp">
 <link rel="preload" as="image" href="art/daily25.webp">
 <link rel="preload" as="image" href="garden.png">
-<link rel="stylesheet" href="daily25.css?v=26">
+<link rel="stylesheet" href="daily25.css?v=27">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7eee1;color:#5e514d;font:17px/1.6 "Songti SC","Noto Serif CJK SC",serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;isolation:isolate}
 body:before{content:'';position:fixed;inset:-50px;background:url(garden.png) center/cover;filter:blur(28px);opacity:.76;z-index:-1}
@@ -811,9 +811,10 @@ function openShelf(){
  if(location.hash==='#snow')return warmup23()
  if(location.hash==='#skins')return catalog(2)
  if(location.hash==='#daily')return dailyDetail25()
- if(location.hash==='#heartburn'||location.hash==='#arashi'){
+ const cover={'#heartburn':0,'#arashi':1,'#meroi':9,'#numaru':14,'#doparu':3}[location.hash]
+ if(cover!==undefined){
    if(panel.open)panel.close()
-   return setWord25(location.hash==='#arashi'?1:0)
+   return setWord25(cover)
  }
  if(location.hash==='#magic')return catalog(1)
  if(location.hash==='#morning')return sample19('4-1')
@@ -873,4 +874,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=23"></script><script src="words25.js?v=25"></script><script src="daily25.js?v=25"></script><script src="season22.js?v=25"></script><script src="magic17.js?v=25"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=23"></script><script src="words25.js?v=27"></script><script src="daily25.js?v=27"></script><script src="season22.js?v=25"></script><script src="magic17.js?v=25"></script></html>

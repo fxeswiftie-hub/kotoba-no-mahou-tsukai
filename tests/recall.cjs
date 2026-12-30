@@ -346,6 +346,10 @@ boot('index.html','#skins')(`
    assert($('hint25').textContent.includes('答对'))
  }
  assert.equal(before,JSON.stringify(journal))
+ assert.equal(new Set(words25.map(w=>w.date)).size,words25.length)
+ assert.equal(new Set(words25.map(w=>(w.art||'')+w.pic)).size,words25.length)
+ assert.equal(new Set(Array.from({length:13},(_,i)=>slot25('2027-01-'+(16+i)))).size,13)
+ for (const w of words25)if(w.link)assert(words25.some(x=>x.jp===w.link))
 `)
 boot('index.html','#arashi')(`assert($('dailyDesk25').innerHTML.includes('嵐'));setWord25(word25-1);assert($('dailyDesk25').innerHTML.includes('胸焼け'))`)
-console.log('Two skins, nine synchronized covers, date boundaries and independent practice passed')
+console.log('Two skins, eighteen synchronized covers, date boundaries and independent practice passed')
