@@ -1,26 +1,6 @@
-/* A change of scenery. No text controls cover the painted pages. */
-body:not([data-season="winter"]) .winterOnly22,
-body[data-season="winter"] .gardenOnly22{display:none}
+body:not([data-season="winter"]) .winterOnly22{display:none}
 body[data-season="winter"]::before,body[data-season="winter"] #scene,
-body[data-season="winter"] #mobile header button.piece{background-image:url(art/newyear22.webp)}
-body[data-season="winter"] #scene #power{background:linear-gradient(#fffcf7,#fbf4ea);color:#554350}
-body[data-season="winter"] #scene .hit:is([data-control="播放读音"],[data-control="とぶ"],[data-control="朗读例句"]){display:none}
-body[data-season="winter"] #scene [data-control="回家"]{left:86%;top:27.5%;width:13%;height:23%}
-body[data-season="winter"] #scene [data-control="小精灵"]{left:6.6%;top:69%;width:6.5%;height:10%}
-body[data-season="winter"] #scene :is(#deskN,#deskR){top:87.6%;width:18.6%;height:8%;left:24%}
-body[data-season="winter"] #scene #deskN{left:57.5%}
-#scene #daily22{left:52%;top:24%;width:28%;height:47%;border-radius:2.2cqw;box-shadow:none;background:none}
-#scene #season22,#mobile #mobileSeason22{
- display:flex;align-items:center;justify-content:center;white-space:nowrap;
- color:#744d40;background:linear-gradient(170deg,#fffefa,#fff3db 72%,#f4dcb9);
- border:1px solid #c79861;box-shadow:inset 0 0 0 2px #fffbed,0 2px 4px #96591333,0 0 10px 3px #fff4dba6;
- font-weight:600;letter-spacing:.04em;gap:.3em;border-radius:3em
-}
-#scene #season22{position:absolute;z-index:2;left:92.4%;top:54.1%;margin:0;transform:translateX(-50%);padding:.23em .75em .23em .5em;width:auto;font-size:1.45cqw;line-height:1.65}
-#scene #season22:is(:hover,:focus-visible),#mobile #mobileSeason22:hover{filter:brightness(1.05);box-shadow:inset 0 0 0 2px #fffbef,0 0 12px 5px #ffeab8}
-#season22 svg,#mobileSeason22 svg{width:1.35em;height:1.35em}
-#mobile .foot22{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 4px}
-#mobile .foot22 button{margin:0;width:auto;background:#fffaf0ed;padding:7px 15px;font-size:clamp(14px,3.8vw,16px)}
+body[data-season="winter"] #mobile header button.piece{background-image:url(art/garden-snow25.webp)}
 .flakes22{position:absolute;inset:0;pointer-events:none;overflow:hidden;mask-image:linear-gradient(#000,transparent 31%,transparent 70%,#000)}
 .flakes22::before,.flakes22::after{
  content:"";position:absolute;inset:-16cqw -4cqw;
@@ -32,23 +12,8 @@ body[data-season="winter"] #scene #deskN{left:57.5%}
 .flakes22::after{animation-duration:17s;animation-delay:-6s;opacity:.72;left:2cqw}
 @keyframes fall22{0%{transform:translateY(-8cqw)}50%{transform:translateX(-1.2cqw)}100%{transform:translateY(8cqw)}}
 @media(prefers-reduced-motion:reduce){.flakes22{display:none}}
-.train22{background:url(art/newyear22.webp) 29.2% 52.2%/367.5% auto no-repeat;aspect-ratio:455/390;width:min(87%,31dvh,280px);border-radius:28px 10px;border:1px solid #edc18c;outline:1px solid #fff7e9;outline-offset:-4px;margin:12px auto 14px;box-shadow:0 4px 15px #88563512}
-#panel .gloss22{color:#564161;text-align:left;line-height:1.8;font-size:16px}
-#panel .gloss22 h3{text-align:center;margin:0 0 10px;font-size:21px}
-@media(max-aspect-ratio:11/10){
- body[data-season="winter"]::before{background-position:52% 0%;background-size:auto 480%;filter:blur(7px)}
- body[data-season="winter"] #mobile header button.mage{background-size:1010%;background-position:2.7% 1.1%}
- body[data-season="winter"] #mobile article{background:linear-gradient(120deg,#fae9cd,#fffaf3 18%,#fffbf3 65%,#fff0dc)}
- #mobile .dailyMobile22{color:#583b35;padding:0 4px}
- #mobile .dailyMobile22 small{display:flex;gap:10px;justify-content:center;align-items:center;font-size:14px;letter-spacing:.14em;color:#9f6537}
- #mobile .dailyMobile22 small:before,#mobile .dailyMobile22 small:after{content:"";height:1px;width:12%;background:#d5a366}
- #mobile .dailyMobile22 .train22{width:min(87%,29dvh,274px);margin:9px auto}
- #mobile .dailyMobile22 h1{font-size:clamp(27px,7vw,35px);line-height:1.6;letter-spacing:.04em}
- #mobile .dailyMobile22 p{text-align:left;margin:7px 0;font-size:clamp(15px,3.8vw,17px);line-height:1.65}
- #mobile .dailyMobile22 p+p{border-top:1px dashed #e1bd92;padding-top:8px}
-}
 /* One illuminated star per learned headword. */
-#panel #page .archiveTabs22{grid-template-columns:repeat(2,1fr)}
+#panel #page .archiveTabs22{grid-template-columns:repeat(3,1fr)}
 #panel #page .roots22{--ink22:#493366;--serif22:"Hiragino Mincho ProN","Songti SC","Noto Serif CJK JP",serif;color:var(--ink22);text-align:left;line-height:1.55}
 #panel #page .roots22 :where(button:not(.primary)){margin:0;box-shadow:none;padding:0;border:none;background:transparent;border-radius:0;color:inherit;line-height:inherit;letter-spacing:0}
 #panel #page .roots22 small{font:400 13px/1.5 var(--font);color:#746782;letter-spacing:0}

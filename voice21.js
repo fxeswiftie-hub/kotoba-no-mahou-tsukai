@@ -1,7 +1,7 @@
 // Optional pronunciation clips for devices without a Japanese system voice.
 // Keep media lifetime independent of the word queue and the student's score.
 const backup21=(()=>{
- const words={'おきる':'rise','七時に起きます。':'morning','かきなおす':'rewrite','住所を間違えたので、書き直した。':'address'}
+ const words={'つもる':'tsumoru','庭に雪が積もった。':'niwa','おきる':'rise','七時に起きます。':'morning','かきなおす':'rewrite','住所を間違えたので、書き直した。':'address'}
  let active=null
  function stop(){
    const player=active;active=null

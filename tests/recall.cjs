@@ -256,7 +256,7 @@ assert(page.innerHTML.includes('继续本组'))
 document.body=$('body')
 switchSeason22(true,true)
 assert.equal(document.body['data-season'],'winter')
-assert.equal($('mobileSeason22')['aria-label'],'切换到云上花园')
+catalog(2);assert(page.innerHTML.includes('云上花园')&&page.innerHTML.includes('雪雪雪'))
 `)
 magic22=boot('index.html','#magic')
 magic22(auto+`
@@ -278,7 +278,7 @@ assert.equal(lit22(rootGroups22[0]),6)
 `)
 storage.kotobaActive='other'
 boot('index.html','#magic')(`assert(!winter22);assert.equal(learned17('n').length,0);assert.equal(family22,0)`)
-boot('index.html','#newyear')(`assert(winter22);assert(!vault.homeTheme22);winterTopic22();assert(page.innerHTML.includes('帰省ラッシュ'));history.replaceState=()=>{};switchSeason22(false,true);assert.equal(vault.homeTheme22,'garden')`)
+boot('index.html','#newyear')(`assert(winter22);assert(!vault.homeTheme22);dailyDetail25(6);assert(page.innerHTML.includes('帰省ラッシュ'));history.replaceState=()=>{};switchSeason22(false,true);assert.equal(vault.homeTheme22,'garden')`)
 storage.kotobaActive='winter'
 boot('index.html','#magic')(`assert.equal(rootGroups22[family22].key,'用');assert(winter22);assert.equal(learned17('n').length,10)`)
 console.log('New Year, N3 families, resume and shared progress passed')
@@ -298,10 +298,10 @@ ice(`
  switchSeason22(true,true)
  assert.equal(vault.homeTheme22,'winter')
 `)
-boot('study.html','#quiz5')(`assert(Snow23.active);assert(app.innerHTML.includes('N3 文法 · '))`)
+boot('study.html','#quiz5')(`assert(Snow23.active);assert(!app.innerHTML.includes('N3 文法 · '))`)
 boot('study.html','#snowquiz')(`
  assert(Snow23.active&&deck.length===3)
- assert(app.innerHTML.includes('friends23'))
+ assert(app.innerHTML.includes('雪だるま')&&!app.innerHTML.includes('winterArt23'))
  const test=deck.slice()
  for(const q of test){
   assert(q.opts.length===4&&q.id&&q.custom)
@@ -316,7 +316,36 @@ boot('study.html','#snowquiz')(`
 boot()(`
  assert(winter22)
  switchSeason22(false,true)
- assert(!Snow23.active&&$('season22').innerHTML.includes('雪雪雪'))
+ assert(!Snow23.active);catalog(2);assert(page.innerHTML.includes('使用中'))
 `)
 boot('study.html','#quiz5')(`assert(!Snow23.active);assert(!app.innerHTML.includes('N3 文法 · '))`)
 console.log('Snow theme, warm-up, N3 feedback, retries and garden restoration passed')
+boot('index.html','#skins')(`
+ assert(page.innerHTML.includes('场景皮肤')&&page.innerHTML.includes('单词精灵'))
+ assert.equal(day25(Date.parse('2026-12-30T15:59:59Z')),'2026-12-30')
+ assert.equal(day25(Date.parse('2026-12-30T16:00:00Z')),'2026-12-31')
+ assert.equal(slot25('2026-12-30'),0)
+ assert.equal(slot25('2026-12-31'),1)
+ assert.equal(slot25('2027-01-01'),2)
+ const before=JSON.stringify(journal)
+ for(const [i,w] of words25.entries()){
+   assert.equal(slot25(w.date),i)
+   setWord25(i)
+   const home=$('dailyDesk25').innerHTML
+   assert(home.includes(w.jp)&&home.includes(w.hook)&&home.includes(w.alt))
+   assert($('dailyPhone25').innerHTML.includes(w.jp))
+   switchSeason22(!winter22,true)
+   assert.equal(home,$('dailyDesk25').innerHTML)
+   dailyDetail25()
+   assert(page.innerHTML.includes(w.kana)&&page.innerHTML.includes(w.test[1]))
+   for(const [jp,cn,key] of w.examples)assert(jp.includes(key)&&page.innerHTML.includes(cn))
+   const fake={classList:{add(){}}}
+   answerDaily25(i,2,fake)
+   assert($('hint25').textContent.includes('再想想'))
+   answerDaily25(i,1,fake)
+   assert($('hint25').textContent.includes('答对'))
+ }
+ assert.equal(before,JSON.stringify(journal))
+`)
+boot('index.html','#arashi')(`assert($('dailyDesk25').innerHTML.includes('嵐'));setWord25(word25-1);assert($('dailyDesk25').innerHTML.includes('胸焼け'))`)
+console.log('Two skins, nine synchronized covers, date boundaries and independent practice passed')

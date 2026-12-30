@@ -1,0 +1,123 @@
+/* Both covers share the original binding, controls and live typesetting.
+   The skin's clean paper masks only the old printed fish and sample text. */
+#scene::before{
+ content:"";position:absolute;inset:0;pointer-events:none;
+ background:#fdf5e9 url(art/garden-snow25.webp) center/100% 100% no-repeat;
+ clip-path:polygon(22.1% 23%,78.7% 23%,81.1% 69.8%,19.9% 69.8%)
+}
+#scene #leaf{z-index:3}
+#scene #spark{z-index:2}
+#scene #dailyDesk25{
+ position:absolute;inset:0;pointer-events:none;--u:1cqw
+}
+:is(#dailyDesk25,#dailyPhone25) button{
+ display:block;pointer-events:auto;padding:0;margin:0;border:0;border-radius:.4em;
+ background:none;box-shadow:none;color:inherit;text-align:center;
+ width:100%;font:inherit;letter-spacing:inherit;line-height:1.4
+}
+:is(#dailyDesk25,#dailyPhone25) :is(button:hover,button:active){transform:none;filter:none}
+:is(#dailyDesk25,#dailyPhone25) button:focus-visible{outline:2px solid #9472ac}
+#dailyDesk25 button.ribbon25{
+ position:absolute;top:23.83%;left:57.56%;width:14.2%;height:5.4%;
+ font-size:1.72cqw;color:#785437;font-weight:600;letter-spacing:.095em;line-height:1
+}
+.ill25{
+ display:block;aspect-ratio:1;width:100%;background:var(--tile25) var(--x25) var(--y25)/300% 300% no-repeat;
+ mix-blend-mode:multiply
+}
+#dailyDesk25 button.art25{
+ position:absolute;left:21.53%;width:25.95%;top:23.05%;mix-blend-mode:multiply
+}
+#dailyDesk25 .art25 .ill25{mix-blend-mode:normal}
+#dailyDesk25 .copy25{
+ position:absolute;width:27.45%;left:51.57%;top:31.3%;height:36.9%;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center
+}
+.copy25 .title25{display:flex;justify-content:space-between;align-items:center;width:100%}
+:is(#dailyDesk25,#dailyPhone25) .title25 button.name25{
+ width:auto;flex-grow:1;color:#554240;white-space:nowrap;line-height:1.2;
+ font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif CJK JP","Songti SC",serif;
+ font-size:min(calc(var(--u)*4.6),calc(var(--u)*20 / var(--length25)));font-weight:600;
+ letter-spacing:.035em;text-shadow:0 1px 0 #fff5df
+}
+:is(#dailyDesk25,#dailyPhone25) .title25 .step25{
+ width:12%;height:calc(var(--u)*4);flex:none;display:grid;place-items:center;
+ color:#b78d60;transition:color .2s,background .2s;border-radius:50%
+}
+:is(#dailyDesk25,#dailyPhone25) .step25:is(:hover,:focus-visible){color:#71497b;background-color:#bfa1d722}
+.step25 svg{width:calc(var(--u)*1.55);height:auto}
+.next25 svg{transform:rotate(180deg)}
+.open25>span{display:block}
+.open25 .meaning25{color:#816546;font-size:calc(var(--u)*1.68);letter-spacing:.09em;margin-top:calc(var(--u)*.48)}
+.open25 .rule25{
+ display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*.7);width:74%;
+ margin:calc(var(--u)*1.37) auto calc(var(--u)*1.32);color:#dcb883
+}
+.rule25:before,.rule25:after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,#d3a86c)}
+.rule25:after{transform:scaleX(-1)}
+.rule25 i{width:calc(var(--u)*.55);aspect-ratio:1;border:1px solid currentColor;transform:rotate(45deg);border-radius:14%;background:#f2dab4}
+.open25 .line25{font-size:calc(var(--u)*1.59);line-height:1.65;font-weight:500;color:#66514b;text-wrap:balance}
+.open25 .hook25{font-size:calc(var(--u)*1.32);color:#735881;line-height:1.7;margin-top:calc(var(--u)*.5);text-wrap:balance}
+.open25 .hook25 span{display:inline-block;transition:transform .22s;font-weight:bold}
+.open25:hover .hook25 span{transform:translateX(.2em)}
+@media(prefers-reduced-motion:no-preference){
+ .art25 .ill25,.open25,.name25{animation:ink25 .38s ease-out both}
+ .art25 .ill25{transition:transform .36s ease-out}
+ .art25:hover .ill25{transform:translateY(-1%)}
+ @keyframes ink25{from{opacity:.2}to{opacity:1}}
+}
+@media(max-aspect-ratio:11/10){
+ body::before{background-size:auto 155%;background-position:0 44%;filter:blur(3px);opacity:.8}
+ body #mobile{gap:clamp(10px,2dvh,20px)}
+ #mobile #dailyPhone25{--u:clamp(9px,2.8vw,11.5px);color:#554240}
+ #dailyPhone25 button.ribbon25{color:#805e40;font-size:16px;letter-spacing:.14em;line-height:1.9;font-weight:600}
+ #dailyPhone25 button.ribbon25:before,#dailyPhone25 button.ribbon25:after{content:'✧';color:#c59857;margin:0 .7em}
+ #dailyPhone25 button.art25{width:min(77%,31dvh,290px);margin:0 auto .35em;mix-blend-mode:multiply}
+ #dailyPhone25 .title25 button.name25{font-size:min(clamp(32px,5.5dvh,44px),calc(58vw / var(--length25)))}
+ #dailyPhone25 .title25 button.step25{height:42px;width:42px}
+ #dailyPhone25 .title25 svg{width:20px}
+ #dailyPhone25 .open25 .meaning25{font-size:18px;margin-top:4px}
+ #dailyPhone25 .open25 .rule25{margin:10px auto}
+ #dailyPhone25 .open25 .line25{font-size:clamp(16px,4.6vw,19px)}
+ #dailyPhone25 .open25 .hook25{font-size:clamp(14px,4.1vw,16px);margin-top:4px}
+}
+#panel #page .archiveTabs22 button{font-size:clamp(13px,4vw,16px);white-space:nowrap}
+#panel #page .land25 button{
+ --rim:#ded1ec;display:flex;position:relative;isolation:isolate;overflow:hidden;
+ align-items:center;text-align:left;border:1px solid var(--rim);border-radius:17px;padding:0;gap:4%;
+ box-shadow:0 3px 10px #7a65930b;background:#fffbf5;height:clamp(120px,20dvh,165px);margin:18px 0 0
+}
+#panel #page .land25 button+button{background:#f6f9ff}
+#panel #page .land25 .scenery25{
+ width:47%;height:100%;flex:none;margin-right:-5%;background:url(garden.png) 0% 49%/623% auto no-repeat;
+ -webkit-mask-image:linear-gradient(90deg,black 67%,transparent);mask-image:linear-gradient(90deg,black 67%,transparent)
+}
+#panel #page .land25 button+button .scenery25{background-image:url(art/garden-snow25.webp)}
+#panel #page .land25 small{font:13px/1.75 var(--font);color:#7e6c81;letter-spacing:.05em}
+#panel #page .land25 b{display:block;letter-spacing:.06em;font:600 clamp(17px,5vw,22px)/1.5 "Songti SC","Noto Serif CJK SC",serif;color:#543b66}
+#panel #page .land25 em{margin-left:auto;margin-right:5%;font:500 14px var(--font);color:#754e9e;white-space:nowrap}
+#panel #page .land25 button[aria-pressed=true]{--rim:#ad91d1;box-shadow:0 0 0 2px #ede5f7}
+#panel #page .land25 button[aria-pressed=true] em{color:#655773;font-size:13px}
+#panel #page .lesson25{margin:15px auto 0;color:#64558f;background:none;border:0;box-shadow:none}
+#panel #page .detail25{text-align:left;color:#513f5c;font:16px/1.7 var(--font)}
+#panel #page .detail25 header{display:flex;justify-content:center;align-items:center;gap:6%;border-radius:20px;padding:8px;background:linear-gradient(116deg,#fff7ed,#fffaf4 52%,#f2ecff)}
+#panel #page .detail25 header>div{text-align:center;padding-right:3%;font-size:14px;color:#765e70}
+#panel #page .detail25 .ill25{width:min(37%,17dvh);flex:none}
+#panel #page .detail25 small{font-size:13px;letter-spacing:.05em;color:#796386}
+#panel #page .detail25 h2{font:600 clamp(21px,6.2vw,31px)/1.38 "Hiragino Mincho ProN","Noto Serif CJK JP",serif;letter-spacing:.02em;margin:5px 0 1px;color:#493858}
+#panel #page .detail25 h3{font:600 18px/1.45 var(--font);margin:18px 0 4px}
+#panel #page .detail25 p{margin:0 0 12px}
+#panel #page .detail25 .ex25{border-top:1px solid #e9dff2;padding-top:12px;line-height:1.6}
+#panel #page .ex25 [lang=ja]{font:500 18px/1.55 "Hiragino Sans","Noto Sans CJK JP",sans-serif}
+#panel #page .detail25 .ex25 p{font:14px/1.6 var(--font);color:#796e82;margin:4px 0 10px}
+#panel #page .detail25 mark{background:none;color:#854a96;box-shadow:inset 0 -.35em #f2e5fb}
+#panel #page .try25{background:#f0ebfa;border-radius:16px;padding:13px 14px;margin-top:14px;font-size:15px}
+#panel #page .try25 span{font-size:13px;color:#6b5083;font-weight:600;margin-right:6px}
+#panel #page .answers25{display:flex;gap:9px;align-items:stretch;margin-top:10px}
+#panel #page .answers25 button{flex:1;padding:10px 3px;font-size:16px;background:white;color:#593d74;margin:0;line-height:1.45;border:1px solid #d7c7e9;box-shadow:none;border-radius:12px}
+#panel #page .answers25 button.got25{color:#275e56;border-color:#80beac;background:#e0f6ef}
+#panel #page .answers25 button.miss25{color:#893f38;border-color:#dba39b;background:#fff0eb}
+#panel #page #hint25:not(:empty){padding-top:10px;line-height:1.55}
+#panel #page .src25{display:block;padding:3px 0 0;margin:10px 0 0;color:#796987;font-size:12px;text-align:right;border:none;box-shadow:none;background:none}
+@media(max-width:370px){#panel #page .land25 button{gap:2%}#panel #page .land25 em{margin-right:3%}#panel #page .land25 .scenery25{width:42%}}
+

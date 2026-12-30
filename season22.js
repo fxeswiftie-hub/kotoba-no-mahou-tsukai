@@ -1,21 +1,9 @@
-// The seasonal spread is independent of the active course and the review queue.
-const topic22='「帰省」是回老家探亲，「ラッシュ」指人流高峰。'
-const dates22='中国的返乡潮多在农历春节前。日本人过公历新年，多在 12 月底返乡。'
-const ice23='<svg viewBox="0 0 32 32" aria-hidden="true" stroke="#698abb" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8">'+[0,60,120,180,240,300].map(a=>'<path transform="rotate('+a+' 16 16)" d="M16 16V2M11 6L16 10L21 6"/>').join('')+'<circle cx="16" cy="16" r="3" fill="#bde5fa"/></svg>'
-const garden22='<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 24Q15 15 26 14M14 18C9 10 15 4 27 5Q28 19 14 18M12 20Q4 20 5 10Q14 10 12 20" fill="#bde3db" stroke="#568e8b" stroke-width="1.65" stroke-linecap="round"/><path d="M13 19L22 10" stroke="#568e8b" stroke-width="1.2"/></svg>'
+// Scene choice is scoped to this learner. A word never selects a season.
 let winter22=false
 function switchSeason22(value,persist=false){
  winter22=value
- const scene=$('scene')
  Snow23.apply(value,persist)
- scene.setAttribute('aria-label',value?'云上词书，雪雪雪，每日一词 帰省ラッシュ，返乡潮':'云上词书，今日一词 とぶ，飞翔')
- const label=value?'云上花园':'雪雪雪'
- for(const id of ['season22','mobileSeason22']){
-   const b=$(id)
-   b.innerHTML=(value?garden22:ice23)+'<span>'+label+'</span>'
-   b.setAttribute('aria-label','切换到'+label)
-   b.title=value?'换个心情 · 云上花园':'元旦限定 · 雪雪雪'
- }
+ paintDaily25()
  if(!persist)return
  if(['#newyear','#garden','#snow'].includes(location.hash))history.replaceState(null,'',location.pathname+location.search)
  try{vault.homeTheme22=value?'winter':'garden'}catch{
@@ -23,13 +11,18 @@ function switchSeason22(value,persist=false){
    setTimeout(()=>n.textContent='',3200)
  }
 }
-function bootSeason22(){
- switchSeason22(Snow23.active)
+function bootSeason22(){switchSeason22(Snow23.active)}
+function wear25(value){
+ switchSeason22(value,true)
+ close17()
 }
-function winterTopic22(){
- show(header17('帰省ラッシュ','每日一词　/　雪雪雪')+
-  '<div class="train22" role="img" aria-label="雪天的新干线站台上，旅客带着行李准备回家"></div>'+
-  '<div class="gloss22"><h3>返乡潮</h3><p>'+topic22+'</p><p>假期一到，大家都赶着回家，就形成了返乡潮。</p><p>'+dates22+'</p></div>'+btn('雪雪雪　·　试一题','warmup23()','primary'))
+function skins25(){
+ const options=[['云上花园','春日 · 原景'],['雪雪雪','元旦限定']]
+ show(archiveHeader22(2)+'<div class="land25">'+options.map(([title,tag],i)=>
+   '<button aria-pressed="'+(i===+winter22)+'" onclick="wear25('+!!i+')">'+
+   '<span class="scenery25" aria-hidden="true"></span><span><small>'+tag+'</small><b>'+title+'</b></span>'+
+   '<em>'+(i===+winter22?'使用中':'换上')+'</em></button>').join('')+'</div>'+
+   (winter22?btn('雪天小课　·　積もる　›','warmup23()','lesson25'):''),catalogUp22)
 }
 
 // Only Sino-Japanese headwords in our own N3 collection count, once per kanji per headword.
@@ -68,6 +61,7 @@ const notes22={
 let family22=0,catalogUp22='close17()',cameFromGrid22=false
 function catalog(v=0,up='close17()'){
  lookup15=null;practice17=null;catalogUp22=up
+ if(v===2)return skins25()
  if(v===1){
    let previous;try{previous=vault.lastMagic22}catch{}
    const i=rootGroups22.findIndex(g=>g.key===previous)
@@ -79,7 +73,7 @@ function catalog(v=0,up='close17()'){
  '<div class="slots15">'+['02','03','04'].map(n=>'<div>✧<small>'+n+'</small></div>').join('')+'</div></div>'+btn('翻开词书　›','book(4)'),up)
 }
 function archiveHeader22(isMagic){
- return header17('图鉴')+'<div class="booknav archiveTabs22">'+['单词精灵','我的魔法'].map((t,i)=>btn(t,'catalog('+i+',catalogUp22)',i===+isMagic?'selected':'')).join('')+'</div>'
+ return header17('图鉴')+'<div class="booknav archiveTabs22">'+['单词精灵','我的魔法','场景皮肤'].map((t,i)=>btn(t,'catalog('+i+',catalogUp22)',i===+isMagic?'selected':'')).join('')+'</div>'
 }
 function lit22(g){return g.items.filter(w=>log17(w.id).learned).length}
 function ring22(g){
@@ -145,7 +139,7 @@ function warmup23(){
  '<p class="warmNote23">热身题不计入今日任务</p></div></div><footer><div id="readMsg" role="status"></div></footer></div>'
  if(!reader.open)reader.showModal()
  reader.scrollTop=0
- say('つもる')
+ say('つもる',()=>{if(practice17?.warm23)$('readMsg').textContent='点击「つもる」听读音。'})
 }
 function warmAnswer23(i,b){
  if(!practice17?.warm23||practice17.answered)return
@@ -159,7 +153,7 @@ function warmAnswer23(i,b){
   box.innerHTML='<div class="seal23'+(correct?'':' retry23')+'">'+(correct?'✓　堆积':'再记一次　·　堆积')+'</div>'+
   '<div class="jpLine" lang="ja">庭に雪が<mark>積もった</mark>。'+btn(icon14('sound')+'<span class="sr19">朗读例句</span>',"say(\'庭に雪が積もった。\')")+'</div><div class="zh">院子里积了雪。</div>'+
   '<p>「降る」说雪在下，「積もる」说雪落下来，越积越厚。</p>'+
-  (correct?'<a class="toGrammar23" href="study.html?v=snow23#snowquiz">下一步　·　雪天文法</a>':btn('再试一次','warmup23()','go'))
+  (correct?'<a class="toGrammar23" href="study.html?v=garden25#snowquiz">下一步　·　雪天文法</a>':btn('再试一次','warmup23()','go'))
   if(correct)Snow23.burst()
  }
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)done()
