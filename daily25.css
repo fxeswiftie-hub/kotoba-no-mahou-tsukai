@@ -3,7 +3,9 @@
 #scene::before{
  content:"";position:absolute;inset:0;pointer-events:none;
  background:#fdf5e9 url(art/garden-snow25.webp) center/100% 100% no-repeat;
- clip-path:polygon(22.1% 23%,78.7% 23%,81.1% 69.8%,19.9% 69.8%)
+ clip-path:polygon(21.8% 20%,79.3% 20%,81.4% 72%,19.4% 72%);
+ -webkit-mask-image:linear-gradient(transparent 20%,black 23.8%,black 69.5%,transparent 72%);
+ mask-image:linear-gradient(transparent 20%,black 23.8%,black 69.5%,transparent 72%)
 }
 #scene #leaf{z-index:3}
 #scene #spark{z-index:2}
@@ -67,11 +69,20 @@
  @keyframes ink25{from{opacity:.2}to{opacity:1}}
 }
 @media(max-aspect-ratio:11/10){
- body::before{background-size:auto 155%;background-position:0 44%;filter:blur(3px);opacity:.8}
+ body:has(#scene)::before{background-size:max(675vw,242dvh) auto;background-position:0 48%;filter:none;opacity:.98}
+ #mobile article{background:linear-gradient(90deg,#ede0d4 0%,#fffaf1 6%,#fff8ef 94%,#f6e8db);border-color:#d3b58d;outline-color:#e9d4b4}
+ #mobile #dailyPhone25 button{box-shadow:none;border:none;background:transparent}
+ #mobile #dailyPhone25 .title25 button.name25{color:#554240}
+ #mobile #dailyPhone25 .title25 button.step25{color:#a88056}
+ #mobile #dailyPhone25 button.ribbon25{
+   background:url(art/garden-snow25.webp) 69.52% 24.87%/402% auto no-repeat;
+   width:min(93%,284px);aspect-ratio:416/64;line-height:1;display:grid;place-items:center;
+   margin:0 auto;color:#765332;mix-blend-mode:multiply
+ }
  body #mobile{gap:clamp(10px,2dvh,20px)}
  #mobile #dailyPhone25{--u:clamp(9px,2.8vw,11.5px);color:#554240}
  #dailyPhone25 button.ribbon25{color:#805e40;font-size:16px;letter-spacing:.14em;line-height:1.9;font-weight:600}
- #dailyPhone25 button.ribbon25:before,#dailyPhone25 button.ribbon25:after{content:'✧';color:#c59857;margin:0 .7em}
+
  #dailyPhone25 button.art25{width:min(77%,31dvh,290px);margin:0 auto .35em;mix-blend-mode:multiply}
  #dailyPhone25 .title25 button.name25{font-size:min(clamp(32px,5.5dvh,44px),calc(58vw / var(--length25)))}
  #dailyPhone25 .title25 button.step25{height:42px;width:42px}
@@ -80,6 +91,16 @@
  #dailyPhone25 .open25 .rule25{margin:10px auto}
  #dailyPhone25 .open25 .line25{font-size:clamp(16px,4.6vw,19px)}
  #dailyPhone25 .open25 .hook25{font-size:clamp(14px,4.1vw,16px);margin-top:4px}
+}
+@media(max-aspect-ratio:11/10) and (max-height:700px){
+ body #mobile{gap:10px;padding-block:6px}
+ #mobile article{padding:13px 16px}
+ #mobile #dailyPhone25 button.art25{width:min(53%,25dvh);margin-bottom:0}
+ #mobile #dailyPhone25 button.ribbon25{width:min(90%,220px);font-size:14px}
+ #mobile #dailyPhone25 .open25 .rule25{margin:6px auto}
+ #mobile #dailyPhone25 .open25 .meaning25{margin-top:0;font-size:16px}
+ #mobile #dailyPhone25 .open25 .hook25{margin-top:0}
+ #mobile>button{margin:7px auto 3px;padding-block:4px;font-size:15px}
 }
 #panel #page .archiveTabs22 button{font-size:clamp(13px,4vw,16px);white-space:nowrap}
 #panel #page .land25 button{
