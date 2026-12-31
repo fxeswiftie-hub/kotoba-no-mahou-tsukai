@@ -454,11 +454,76 @@ run(auto+`
  spirit30();visitKi30(0);assert.equal(rootGroups22[family22].key,'気')
  assert.equal(kiGroup30().items.length,3)
  trainRoot22();finishAuto();assert(resident30())
- home();assert($('haven30').open);assert($('haven30').innerHTML.includes('art/room30.webp'))
+ home();assert($('haven30').open);assert($('haven30').innerHTML.includes('art/court31.webp'))
  $('light30').onclick();assert(json17('room30',{}).night)
- $('tea30').onclick();$('tea30').onclick();assert.equal(json17('room30',{}).teas,1)
+ $('map31').onclick();$('zone31-5').onclick();$('tea30').onclick();$('up31').onclick();$('tea30').onclick();assert.equal(json17('room30',{}).teas,1)
  $('page30').onclick();assert(!$('haven30').open)
 `)
 boot()("assert(resident30());assert(json17('room30',{}).night)")
 console.log('N2 lessons, mixed and retry, independent levels, guest, study to residence, tea and lamp passed')
+
+
+// Exercise the actual button handlers for every part of the house under a new profile.
+storage.kotobaPeople=JSON.stringify([{id:'haven',name:'home'},{id:'second',name:'other'}])
+storage.kotobaActive='haven'
+run=boot('index.html','#home')
+run(`
+ const S=()=>json17('room30',{})
+ const tap=id=>$(id).onclick()
+ const areaTest=i=>{tap('map31');tap('zone31-'+i)}
+ const count=places31.reduce((a,p)=>a+p[3].split(' ').length,0)
+ assert.equal(count,24)
+ assert.deepEqual([0,2,3,11,12,50].map(listening31),[0,0,1,1,2,2])
+ assert.equal(power16(),0)
+ const old=JSON.stringify(journal)
+ tap('call31-0');assert(!$('slip31').innerHTML.includes('ずっと'))
+ tap('do31-0');assert($('slip31').innerHTML.includes('ずっと'))
+ assert.equal(power16(),0)
+ tap('do31-3');tap('do31-0');assert(S().prefs.dim)
+ tap('close31')
+ tap('call31-1');tap('do31-3');tap('do31-1');assert.equal(S().prefs.side,'lotus')
+ tap('close31')
+ tap('call31-2');tap('breeze30')
+ for(let i=0;i<3;i++)tap('target31')
+ assert(S().garland);assert.equal(Object.keys(S().met).length,3)
+ for(let i=0;i<7;i++){
+   const items=places31[i][3].split(' ')
+   for(let j=0;j<items.length;j++){
+     areaTest(i);tap(i===5&&j===1?'tea30':'act31-'+i+'-'+j)
+     const card=$('slip31')
+     assert(!/undefined|NaN/.test(card.innerHTML))
+     if(i===1&&j===2){$('wish31').value='<img onerror=alert()>';tap('do31-0');assert(S().boat.note)}
+     if(i===2&&j===2){tap('do31-2');assert.equal($('haven30')['data-still'],'yes')}
+     if(i===3&&j===0){for(let z=0;z<3;z++)tap('do31-0');assert(card.innerHTML.includes('小塔'))}
+     if(i===3&&j===2){tap('do31-1');tap('do31-0');assert(S().kept.length)}
+     if(i===4&&j===0){tap('do31-2');assert.equal(S().flowers,3)}
+     if(i===4&&j===3){for(let z=0;z<3;z++)tap('target31');assert(S().jar)}
+     if(i===5&&j===2){tap('do31-2');assert.equal(S().snack,3)}
+     if(i===5&&j===3){tap('do31-1');assert.equal(S().invited,1)}
+     if(!$('resume31').hidden)tap('resume31')
+   }
+ }
+ assert(S().swept&&S().teas===1&&S().night)
+ areaTest(1);tap('act31-1-2')
+ assert(!$('slip31').innerHTML.includes('<img onerror'))
+ for(let m=0;m<5;m++){
+   tap('mood31');tap('do31-'+m);assert.equal(S().mood,m)
+   if(m!==1)tap('resume31')
+ }
+ assert.equal(JSON.stringify(journal),old)
+ tap('return30')
+`)
+boot('index.html','#home')(`
+ const state=json17('room30',{})
+ assert(state.garland&&state.boat&&state.prefs.dim&&state.mood===4)
+ assert.equal(Object.keys(state.met).length,3)
+ $('return30').onclick()
+`)
+storage.kotobaActive='second'
+boot('index.html','#home')(`
+ const state=json17('room30',{})
+ assert(!state.prefs.dim&&!state.boat&&!state.garland&&!state.teas)
+ assert.equal(Object.keys(state.met).length,0)
+`)
+console.log('Haven: 24 actions, three spirits, first voices, memories, five moods, escape and profile separation passed')
 

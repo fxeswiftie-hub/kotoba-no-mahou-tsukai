@@ -70,7 +70,7 @@ function catalog(v=0,up='close17()'){
  const met=!!lionKnown()
  show(archiveHeader22(false)+
  '<div class="archive15"><div class="foil15"><small>精霊　 /　 No. 001</small><div class="halo15"><span class="cub"></span></div><h2>小麦狮</h2><small>ライオン　·　'+(met?'已相遇':'精灵预览')+'</small><p>'+(met?'翻开词书时，我就在你身边。':'记住第一个单词，与它相遇。')+'</p></div>'+
- '<div class="slots15">'+kiTile30()+['03','04'].map(n=>'<div>✧<small>'+n+'</small></div>').join('')+'</div></div>'+btn('翻开词书　›','book(4)'),up)
+ '<div class="slots15">'+kiTile30()+spiritTile31(0)+spiritTile31(1)+'</div></div>'+btn('翻开词书　›','book(4)'),up)
 }
 function archiveHeader22(isMagic){
  return header17('图鉴')+'<div class="booknav archiveTabs22">'+['单词精灵','我的魔法','场景皮肤'].map((t,i)=>btn(t,'catalog('+i+',catalogUp22)',i===+isMagic?'selected':'')).join('')+'</div>'
