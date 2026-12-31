@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>云上词书 · 手机试用</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:linear-gradient(145deg,#f5eefe,#faf8f6 62%,#e7eafa);color:#573e72;font:15px/1.5 system-ui,sans-serif}
+nav,main{display:flex;gap:12px;align-items:center;justify-content:center;padding:10px;flex-wrap:wrap}
+nav{border-bottom:1px solid #e8def2;background:#fff9}
+strong{margin-right:8px}button{cursor:pointer;color:#614979;font:inherit;padding:6px 14px;background:white;border:1px solid #dfd5e9;border-radius:20px}
+button[aria-pressed=true]{background:#745a97;color:white}
+main{align-items:start;gap:18px;padding-top:12px}
+section{text-align:center}small{font-variant-numeric:tabular-nums}
+iframe{display:block;border:none;background:#fff;box-shadow:0 8px 28px #55338818;border-radius:18px;margin:6px auto;max-width:96vw}
+@media(max-width:700px){section:not(:nth-child(2)){display:none}iframe{height:calc(100dvh - 148px)}nav{gap:6px}}
+</style>
+<nav><strong>云上词书</strong></nav><main></main>
+<script>
+const pages={'每日一词':'?v=p30','栖灵居':'?v=p30#home','薄荷铃':'?v=p30#ki','词书架':'?v=p30#books','复合动词':'?v=p30#catch','N2 文法':'study.html?level=n2&v=30','新修':'study.html?level=n2&v=30#lesson-1','乱修':'study.html?level=n2&v=30#quiz'}
+for(const [w,h] of [[320,568],[390,844],[430,932]]){
+ let s=document.createElement('section')
+ s.innerHTML='<small>'+w+' × '+h+'</small><iframe title="手机 '+w+'" width="'+w+'" height="'+h+'"></iframe>'
+ document.querySelector('main').append(s)
+}
+for(const [name,url] of Object.entries(pages)){
+ const b=document.createElement('button')
+ b.textContent=name
+ b.onclick=()=>{
+  for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b))
+  for(const f of document.querySelectorAll('iframe'))f.src='../'+url.replace('p30','p30'+b.textContent.length+'-'+Object.keys(pages).indexOf(name))
+ }
+ document.querySelector('nav').append(b)
+}
+document.querySelector('nav button').click()
+</script>
+</html>

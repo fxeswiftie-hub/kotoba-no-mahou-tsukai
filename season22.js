@@ -70,7 +70,7 @@ function catalog(v=0,up='close17()'){
  const met=!!lionKnown()
  show(archiveHeader22(false)+
  '<div class="archive15"><div class="foil15"><small>精霊　 /　 No. 001</small><div class="halo15"><span class="cub"></span></div><h2>小麦狮</h2><small>ライオン　·　'+(met?'已相遇':'精灵预览')+'</small><p>'+(met?'翻开词书时，我就在你身边。':'记住第一个单词，与它相遇。')+'</p></div>'+
- '<div class="slots15">'+['02','03','04'].map(n=>'<div>✧<small>'+n+'</small></div>').join('')+'</div></div>'+btn('翻开词书　›','book(4)'),up)
+ '<div class="slots15">'+kiTile30()+['03','04'].map(n=>'<div>✧<small>'+n+'</small></div>').join('')+'</div></div>'+btn('翻开词书　›','book(4)'),up)
 }
 function archiveHeader22(isMagic){
  return header17('图鉴')+'<div class="booknav archiveTabs22">'+['单词精灵','我的魔法','场景皮肤'].map((t,i)=>btn(t,'catalog('+i+',catalogUp22)',i===+isMagic?'selected':'')).join('')+'</div>'
@@ -111,7 +111,7 @@ function openRoot22(index,grid=false){
  '<button class="arrow22" aria-label="上一枚" onclick="openRoot22(family22-1,cameFromGrid22)">'+Learner.back+'</button>'+
  ring22(g)+'<div class="caption22"><b>'+name+'</b><span lang="ja">'+readings+'</span><small>'+(n===k?'已点亮':'已学')+'　'+n+' / '+k+'</small></div>'+
  '<button class="arrow22 next22" aria-label="下一枚" onclick="openRoot22(family22+1,cameFromGrid22)">'+Learner.back+'</button></div>'+
- '<p class="memo22">'+note+'</p><div class="wordlist22">'+rows+'</div>'+
+ (g.key==='気'?kiTile30(true):'')+'<p class="memo22">'+note+'</p><div class="wordlist22">'+rows+'</div>'+
  btn(mode+'　·　'+k+' 词','trainRoot22()','primary')+'</div>',grid?'allRoots22()':catalogUp22)
 }
 function previewRoot22(i){sample19(rootGroups22[family22].items[i].id,true,'root22')}

@@ -2,11 +2,11 @@
 function picture19(x){
  const code=artIndex19[x.id]
  if(!code)return ''
- const set={b:'art/n2-29',s:'art/study',r:'art/road',d:'art/daily',o:'art/objects',n:'n3words',p:'pal'}[code[0]]
+ const set={c:'art/lesson30',b:'art/n2-29',s:'art/study',r:'art/road',d:'art/daily',o:'art/objects',n:'n3words',p:'pal'}[code[0]]
  const file=set||'story'+code[0],n=Number(code.slice(1))-(set?1:0),wide=file.startsWith('art/')
  const cols=wide?5:3,rows=wide?5:4
  // These are optical centres of the vignettes in the 1254px N2 artwork.
- const isB=x.book==='b'
+ const isB=code[0]==='b'
  const px=isB?([134,381,625,868,1124][n%5]-125.4)/10.032:(n%cols)*100/(cols-1)
  const py=isB?([142,394,646,884,1128][Math.floor(n/5)]-125.4)/10.032:Math.floor(n/cols)*100/(rows-1)
  return '<div class="art19" aria-hidden="true"><div style="background-image:url('+file+'.webp);background-size:'+cols*100+'% '+rows*100+'%;background-position:'+px+'% '+py+'%"></div></div>'
@@ -121,7 +121,7 @@ function moreUses28(x){
   '</div><div class="zh">'+escape17(zh)+'</div></div>').join('')
 }
 function learnCard19(x,detail){
- const title='<div class="vocab19"><h1 lang="ja">'+x.jp+'</h1>'+sayBtn19(x,'y',' '+x.y)+'</div>'
+ const title='<div class="vocab19" style="--chars30:'+Math.max(1,x.jp.length)+'"><h1 lang="ja">'+x.jp+'</h1>'+sayBtn19(x,'y',' '+x.y)+'</div>'
  if(!detail)return title+picture19(x)+'<p class="question19">读一读，猜猜词义</p><div lang="ja" class="jpLine">'+hit19(x.ex,x.blank)+sayBtn19(x,'ex','<span class="sr19">朗读例句</span>')+kanaControl19(x)+'</div>'
  const alt=x.book==='n'&&extras[x.i-n3Base],tip=tips19[x.jp]||x.note||''
  const extra=alt&&alt[2]?'<div class="sentence19"><div lang="ja" class="jpLine">'+hit19(alt[2],alt[4])+btn(icon14('sound'),"say(extras["+(x.i-n3Base)+"][2])")+'</div><div class="zh">'+alt[3]+'</div></div>':''

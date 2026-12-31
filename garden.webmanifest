@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "云上词书 · ことばの魔法使い",
+  "short_name": "云上词书",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "theme_color": "#f5effc",
+  "background_color": "#f5effc",
+  "icons": [
+    {
+      "src": "art/cloud-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "art/cloud-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

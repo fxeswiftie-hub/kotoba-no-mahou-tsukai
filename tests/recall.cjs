@@ -2,13 +2,13 @@ const fs=require('fs'),vm=require('vm'),assert=require('assert')
 // Run with node tests/recall.cjs. This simulates a fresh and a migrated browser with no student data.
 process.chdir(require('node:path').resolve(__dirname,'..'))
 const storage={getItem(k){return this[k]??null},setItem(k,v){this[k]=String(v)}}
-function boot(page='index.html',hash=''){
+function boot(page='index.html',hash='',search=''){
  const els={}
  function node(id){
    return {id,style:{},value:'',setAttribute(k,v){this[k]=v},querySelector(){return node('')},querySelectorAll(){return []},scrollIntoView(){},append(el){if(el.id)els[el.id]=el},showModal(){this.open=true},close(){this.open=false},getContext(){return new Proxy({createLinearGradient(){return {addColorStop(){}}}},{get(o,k){return o[k]||function(){}}})},toDataURL(){return 'ok'}}
  }
  const document={getElementById:id=>els[id]??=node(id),createElement:()=>node('')}
- const ctx=vm.createContext({assert,console,document,window:{scrollTo(){},addEventListener(){}},localStorage:storage,location:{hash},setTimeout(){},clearTimeout(){},history:{},matchMedia:()=>({matches:false})})
+ const ctx=vm.createContext({assert,console,document,window:{scrollTo(){},addEventListener(){}},localStorage:storage,location:{hash,search},setTimeout(){},clearTimeout(){},history:{replaceState(){}},matchMedia:()=>({matches:false})})
  const run=src=>vm.runInContext(src,ctx)
  for (const [,path,inline] of fs.readFileSync(page,'utf8').matchAll(/<script(?: src="([^"]+)")?>([\s\S]*?)<\/script>/g)) {
    run(path ? fs.readFileSync(path.split('?')[0],'utf8') : inline)
@@ -361,10 +361,10 @@ storage.kotobaPeople=JSON.stringify([{id:'n2-test',name:'test'}])
 storage.kotobaActive='n2-test'
 run=boot('index.html','#n2')
 run(auto+`
-assert.equal(all17('b').length,24)
+assert.equal(all17('b').length,36)
 assert.equal(n3Ids().length,120)
 assert.equal(new Set(cards17.map(x=>x.id)).size,cards17.length)
-assert.equal(new Set(book29.map(x=>x.jp)).size,24)
+assert.equal(new Set(book29.map(x=>x.jp)).size,36)
 assert(!book29.some(x=>all17('n').some(y=>y.jp===x.jp)))
 assert(book29.every(x=>use28[x.id].length===2&&x.related.length===2&&x.note&&kana19[x.id]))
 assert.equal(journal.selected,'t')
@@ -400,6 +400,9 @@ paperPool17();assert.equal(paperDraw17.length,12)
 $('from17').value='wrong';paperPool17();assert.equal(paperDraw17.length,1)
 openRound17('learn','b',0,12,close17,false,false);assert.equal(session17.ids[0],'b13')
 finishAuto();assert.equal(power16(),24)
+openRound17('learn','b',0,12,close17,false,false)
+assert.equal(session17.ids[0],'b25')
+finishAuto();assert.equal(power16(),36)
 for(let method=0;method<6;method++){
  openRound17('exam','b:-1',method,5,close17,false,false)
  assert(session17.ids.every(id=>id.startsWith('b')))
@@ -408,4 +411,54 @@ for(let method=0;method<6;method++){
 assert.equal(learned17('t').length,0)
 assert.equal(learned17('n').length,0)
 `)
-console.log('N2 preview, related words, favourites, persistence, two groups, exams and A4 passed')
+console.log('N2 preview, related words, favourites, persistence, three groups, exams and A4 passed')
+
+// The new chapter and N3 have overlapping numerical IDs, but independent state.
+storage.kotobaPeople=JSON.stringify([{id:'sky',name:'sky'}])
+storage.kotobaActive='sky'
+run=boot('study.html','#lesson-1','?level=n2&v=30')
+run(`
+ assert.equal(D.length,10)
+ assert.equal(chapters.length,1)
+ assert.equal(lessonKey,'studyN2')
+ for(const x of D){
+    guess(x.id)
+    assert(app.innerHTML.includes('art/lesson30.webp'))
+    for(let t=0;t<4;t++){
+      lesson(x.id,t)
+      assert(!/undefined|NaN|同一场雨/.test(app.innerHTML))
+      assert(app.innerHTML.includes(x.name))
+    }
+    for(let m of [0,1,1,2]){
+      let q=build(x,m)
+      assert.equal(q.opts.length,4)
+      assert.equal(new Set(q.opts).size,4)
+      assert(!/undefined|NaN/.test(feedbackText(q,x)))
+      if(m===0)assert(q.clue.includes('<mark>'))
+    }
+    finish(x.id)
+ }
+ assert.equal(deck.length,10)
+ assert.equal(count(0),10)
+ answer(1);assert.equal(deck.length,11)
+ randomSet();assert.equal(deck.length,10)
+ directory()
+ assert(!app.innerHTML.includes('N3 文法')&&!app.innerHTML.includes('n3words'))
+ assert.equal(Object.keys(JSON.parse(vault.studyN2).read).length,10)
+`)
+boot('study.html')("assert.equal(D.length,110);assert.equal(count(0),0)")
+run=boot('index.html','#levels')
+run(auto+`
+ assert(page.innerHTML.includes('N2 中高级')&&page.innerHTML.includes('10 / 10'))
+ assert(!resident30());catalog();assert(page.innerHTML.includes('薄荷铃'))
+ spirit30();visitKi30(0);assert.equal(rootGroups22[family22].key,'気')
+ assert.equal(kiGroup30().items.length,3)
+ trainRoot22();finishAuto();assert(resident30())
+ home();assert($('haven30').open);assert($('haven30').innerHTML.includes('art/room30.webp'))
+ $('light30').onclick();assert(json17('room30',{}).night)
+ $('tea30').onclick();$('tea30').onclick();assert.equal(json17('room30',{}).teas,1)
+ $('page30').onclick();assert(!$('haven30').open)
+`)
+boot()("assert(resident30());assert(json17('room30',{}).night)")
+console.log('N2 lessons, mixed and retry, independent levels, guest, study to residence, tea and lamp passed')
+

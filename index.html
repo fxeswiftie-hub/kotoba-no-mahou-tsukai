@@ -1,7 +1,14 @@
-<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>ことばの魔法使い · 云上词书</title>
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="manifest" href="garden.webmanifest">
+<meta name="apple-mobile-web-app-title" content="云上词书">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="art/cloud-180.png">
+<link rel="icon" type="image/png" sizes="192x192" href="art/cloud-192.png">
+<meta name="theme-color" content="#f5effc">
+<title>ことばの魔法使い · 云上词书</title>
 <link rel="preload" as="image" href="art/garden-snow25.webp">
 <link rel="preload" as="image" href="art/daily25.webp">
-<link rel="preload" as="image" href="garden.png">
+<link rel="preload" as="image" href="garden.png" media="(min-aspect-ratio:11/10)">
 <link rel="stylesheet" href="daily25.css?v=27">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7eee1;color:#5e514d;font:17px/1.6 "Songti SC","Noto Serif CJK SC",serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh;isolation:isolate}
@@ -130,11 +137,11 @@ dialog{background:linear-gradient(160deg,#fffaff,#f0e9fd);border-color:#bca8db;o
 <div id="spark"></div><span id="power"></span><div id="leaf"></div>
 <div id="dailyDesk25"></div>
 <div class="flakes22 winterOnly22" aria-hidden="true"></div></main>
-<section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><div class="stats" onclick="profile()">灵力 <b id="mp"></b>　知力 76<br>体力 60　爱力 85</div><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
-<article><div id="dailyPhone25"></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
-<button onclick="home()">合上书　·　回家</button></section>
-<dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
-<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=25"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><link rel="stylesheet" href="studio28.css?v=29"><script src="snow23.js?v=25"></script><script src="voice21.js?v=25"></script><script>
+<section id="mobile"><header><button class="piece mage" aria-label="个人主页" onclick="profile()"></button><button class="stats" onclick="profile()" aria-label="查看个人数值"><span>灵力 <b id="mp"></b></span><span>知力 <b>76</b></span><span>体力 <b>60</b></span><span>爱力 <b>85</b></span></button><button class="piece link" style="--pos:88.7% 2%" aria-label="图鉴" onclick="catalog()"></button><button class="piece link" style="--pos:98.5% 2%" aria-label="魔法书" onclick="book()"></button></header>
+<article><div id="dailyPhone25" aria-live="polite"></div><div class="row"><button onclick="turn(true)">今日复习 <span id="rd17"></span></button><button class="primary" onclick="turn(false)">学习今日单词 <span id="nd17"></span></button></div></article>
+<button class="home30" onclick="home()"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V6q0-3 3-3h13v15H7a2 2 0 0 0 0 4h13M8 3v15m6-11 1 2.6 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/></svg>合上书 · 回家</button></section>
+<dialog id="haven30" aria-label="栖灵居"></dialog><dialog id="panel"><button class="close" aria-label="关闭" onclick="close17()">×</button><div id="page"></div><div id="notice" role="status"></div></dialog><div id="toast" role="status"></div>
+<link rel="stylesheet" href="leaf17.css?v=18"><link rel="stylesheet" href="petal19.css?v=20"><link rel="stylesheet" href="season22.css?v=25"><script src="common17.js?v=17"></script><link rel="stylesheet" href="snow23.css?v=25"><link rel="stylesheet" href="studio28.css?v=29"><link rel="stylesheet" href="phone30.css?v=30"><script src="snow23.js?v=25"></script><script src="voice21.js?v=25"></script><script>
 const $=id=>document.getElementById(id),panel=$('panel'),page=$('page')
 const words=[{jp:"飛ぶ",kana:"とぶ",cn:"飞，飞翔",ex:"鳥が空をとぶ。",tr:"鸟在空中飞翔。"},
 {jp:"芽",kana:"め",romaji:"me",cn:"新芽；萌芽",emoji:"🌱",ex:"小さな芽が出ました。",tr:"冒出了小小的新芽。"},
@@ -509,7 +516,7 @@ function back15(){const [html,y]=trail15.pop();$('branch15').innerHTML=html;read
 let view15=0
 function browse15(v=0){
  view15=v
- const choices=[['全部','名词','动词','い形容词','な形容词','副词'],['全部','和语','汉语词','外来语','混合语'],['全部',...new Set(n3Ids().flatMap(i=>han(words[i])))],[],[],['全部','出行与变更','筹备音乐节']][v]
+ const choices=[['全部','名词','动词','い形容词','な形容词','副词'],['全部','和语','汉语词','外来语','混合语'],['全部',...new Set(n3Ids().flatMap(i=>han(words[i])))],[],[],['全部',...new Set(book29.map(w=>w.theme))]][v]
  show('<div class="booktop"><small>魔法书　 /　 单词</small><h2>'+(['N3 词库','N3 词库','N3 词库','我的收藏','已学单词','N2 词库'][v])+'</h2></div>'+
  (v===5?btn((journal.selected==='b'?'继续背诵':'选用这本词书')+'　·　N2', "setup17('learn','b','browse15(5)')",'primary'):'')+
  (v<3?'<div class="booknav">'+['词性','语种','汉字'].map((t,j)=>btn(t,'browse15('+j+')',j===v?'selected':'')).join('')+'</div>':'')+
@@ -806,7 +813,7 @@ function say(t,onFailure){
 }
 const btn=(t,f,p='')=>'<button class="'+p+'" onclick="'+f+'">'+t+'</button>'
 const title=t=>'<small>✧　ことばの魔法使い　✧</small><h2>'+t+'</h2>'
-function home(){show(title('栖灵居')+'<div class="piece friend"></div><p>欢迎回家，魔法使。</p><small>这里为以后收集的单词精灵留了位置。</small>'+btn('翻开词书','panel.close()','primary'))}
+function home(){enterRoom30()}
 function openShelf(){
  if(reader?.open&&location.hash!=='#n3words')reader.close()
  open16=false
@@ -822,6 +829,10 @@ function openShelf(){
    if(panel.open)panel.close()
    return setWord25(cover)
  }
+ if(location.hash==='#home')return home()
+ if(location.hash==='#ki')return spirit30()
+ if(location.hash==='#verbs'){browse15(5);$('filter15').value='复合动词';return list15()}
+ if(location.hash==='#catch')return sample19('b25',false,'browse15(5)')
  if(location.hash==='#magic')return catalog(1)
  if(location.hash==='#morning')return sample19('4-1')
  if(location.hash==='#rewrite')return sample19('n20')
@@ -844,7 +855,7 @@ function openShelf(){
  if(tab!==undefined)book(tab)
 }
 window.addEventListener?.('hashchange',openShelf)
-function lionKnown(){try{return power16()||JSON.parse(vault.studyN3||'{}').lion}catch{return known.length}}
+function lionKnown(){try{return power16()||JSON.parse(vault.studyN3||'{}').lion||JSON.parse(vault.studyN2||'{}').lion}catch{return known.length}}
 function shuffle(a){a=[...a];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function celebrate(){
  if(Snow23.burst())return
@@ -884,4 +895,4 @@ function n3Body17(i,detail){
 return detail?explain:guess
 }
 </script>
-<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=29"></script><script src="words25.js?v=27"></script><script src="daily25.js?v=27"></script><script src="season22.js?v=28"></script><script src="use28.js?v=28"></script><script src="wheel28.js?v=28"></script><script src="sheet28.js?v=29"></script><script src="n2book29.js?v=29"></script><script src="magic17.js?v=29"></script></html>
+<script src="lessons.js?v=mist14"></script><script src="rounds17.js?v=22"></script><script src="context19.js?v=20"></script><script src="kana19.js?v=20"></script><script src="reader19.js?v=30"></script><script src="words25.js?v=27"></script><script src="daily25.js?v=27"></script><script src="season22.js?v=30"></script><script src="use28.js?v=28"></script><script src="wheel28.js?v=28"></script><script src="sheet28.js?v=29"></script><script src="n2book29.js?v=30"></script><script src="mono30.js?v=30"></script><script src="room30.js?v=30"></script><script src="magic17.js?v=30"></script></html>
