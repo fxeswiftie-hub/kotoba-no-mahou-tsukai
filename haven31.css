@@ -21,8 +21,8 @@
  --safe:max(14px,env(safe-area-inset-bottom));--ink:#554565;
  font:500 15px/1.55 var(--font);color:var(--ink);touch-action:pan-x pan-y pinch-zoom;
 }
-#haven30[open]{display:block;background:#f3e6df}
-#haven30:before{content:'';position:absolute;inset:-25px;background:center / cover url(art/court31.webp);filter:blur(22px)}
+#haven30[open]{display:block;background:#f3e6df;overflow:clip}
+#haven30:before{content:'';position:absolute;inset:0;background:center / cover url(art/court31.webp);filter:blur(22px);pointer-events:none}
 #haven30[data-night=yes]:before{background-image:url(art/moon31.webp)}
 #haven30 [hidden]{display:none!important}
 #haven30 button{
@@ -120,7 +120,10 @@
 #slip31 #close31{margin-left:auto;font:26px/1 system-ui;color:#8f7d94}
 .body31{padding:4px 6px 12px;color:#605367;line-height:1.62;overflow-wrap:anywhere}
 .body31 p{margin:2px 0 6px;text-wrap:pretty}
-#slip31 .line31{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;color:#534168;font-size:18px;font-weight:600}
+#slip31 .line31{display:flex;align-items:center;justify-content:center;gap:4px;color:#534168;font-size:clamp(16px,4.6vw,18px);font-weight:600;text-wrap:balance}
+#slip31 .line31:lang(ja){flex-wrap:wrap}
+#slip31 #read31{flex-shrink:0}
+#slip31 .body31{text-wrap:balance}
 #slip31 small{font-weight:400;display:block;letter-spacing:0;font-size:13px;color:#79677d;margin-top:3px}
 #slip31 .links31{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
 #slip31 .links31 button{

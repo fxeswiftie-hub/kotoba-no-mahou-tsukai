@@ -64,11 +64,11 @@ function enterRoom30(friend=-1){
  const level=listening31(power16())
  const sound=soundscape31(),reduce=matchMedia('(prefers-reduced-motion:reduce)').matches
  const homePos=[[47,65],[42,84],[32,35]]
- let focus=39.5,scene=0,mode='',rain=false,timer,noticeTime,idle,tracking,resting=false,touched=0,view='',floating=0
+ let focus=39.5,scene=0,mode='',rain=false,timer,noticeTime,idle,tracking,resting=false,touched=0,floating=0
  let pageIndex=0,abandoned=false
  let session=0
- const hot=places31.map(([name,x,y],i)=>{
-  const [px,py]=[[32,65],[72,68],[12,43],[64,26],[45,43],[21,60],[79,13]][i]
+ const hot=places31.map(([name],i)=>{
+  const [px,py]=[[29.5,62],[72,68],[12,43],[64,26],[45,43],[21,60],[79,13]][i]
   return '<button id="where31-'+i+'" style="left:'+px+'%;top:'+py+'%" class="pin31" aria-label="'+name+'"><span>'+name+'</span></button>'
  }).join('')
  const cast=friends31.map((f,i)=>'<button id="guest31-'+i+'" class="person31 wisp31" aria-label="和'+f.name+'说话">'+spiritArt31(i)+'</button>').join('')
@@ -118,7 +118,7 @@ function enterRoom30(friend=-1){
    if(!h||!w)return
    // Keep the actor visible over a conversation, and the whole illustration on wide screens.
    const free=slip.hidden?0:slip.offsetHeight+16
-   const lift=slip.hidden?0:Math.min(h*.31,Math.max(0,(tracking-94)*h/100+free))
+   const lift=slip.hidden?0:Math.min(h*.36,Math.max(0,(tracking-97)*h/100+free))
    world.style.translate='0 -'+lift+'px'
    aim(focus,true)
  }
@@ -163,7 +163,8 @@ function enterRoom30(friend=-1){
  function guestFocus(i){
    const el=$('guest31-'+i)
    tracking=parseFloat(el.style.top)+4
-   aim(parseFloat(el.style.left))
+   const x=parseFloat(el.style.left)
+   aim(i===0&&x>40?41:x)
  }
  function clean(){
     session++;clearTimeout(timer);clearTimeout(idle);stopWord21()
@@ -179,7 +180,10 @@ function enterRoom30(friend=-1){
     room.close();room.innerHTML=''
     if(location.hash)history.replaceState(null,'',location.pathname+location.search)
  }
- function visibility(){if(document.hidden)sound.hush();else if(rain)sound.play('rain')}
+ function visibility(){
+    if(document.hidden){sound.hush();clearTimeout(idle)}
+    else{if(rain)sound.play('rain');idleVisit()}
+ }
  function idleVisit(){
    clearTimeout(idle)
    if(quiet()||!slip.hidden||resting||mode||abandoned)return
@@ -390,7 +394,7 @@ function enterRoom30(friend=-1){
          $('ship31').animate?.(reduce?[]:[{transform:'translate(-78%,12%)'},{transform:'translate(0,0)'}],{duration:1700})
          aim(70);rest('送它远去')
        }
-       card('一只纸船',(state.boat?'<p>上次放的船'+(state.boat.note?'上写着「'+escape17(state.boat.note)+'」':'还在桥边')+'。</p>':'')+
+       card('一只纸船',(state.boat?'<p>'+(state.boat.note?'上次写的是「'+escape17(state.boat.note)+'」':'上次放的小船还在桥边。')+'</p>':'')+
         '<input id="wish31" autocomplete="off" placeholder="写下几个字，也可以留白" maxlength="36" aria-label="纸船上的话">'+
         '<small>只保留最近一只船，留在本机档案里。</small>',[['放进池里',release],...(state.boat?[['收回小船',()=>{delete state.boat;state.kept=state.kept.filter(s=>s!=='池上的纸船');paint();area(1)}]]:[])],()=>area(1))
     }else{
@@ -410,8 +414,8 @@ function enterRoom30(friend=-1){
    else card('想抱着谁睡？','',friends31.map((f,i)=>[spiritArt31(i)+f.name,()=>nap(i,true)]),()=>area(2))
  }
  function nap(i,sleep){
-    me(12.5,45.2,16.5,2);aim(14)
-    if(i>=0)move(i,13.7,46.1,5)
+    me(12.4,43.4,14.1,2);aim(14)
+    if(i>=0)move(i,13.7,44.1,4.6)
     else if(state.night)move(0,16,43,4)
     if(sleep)fx.innerHTML='<span class="zzz31">z ᶻ</span>'
     rest(sleep?'睡醒了':'掀开被子')
@@ -522,9 +526,10 @@ function enterRoom30(friend=-1){
  }
  function roof(k){
     weather(false);state.night=k!==0;paint()
-    me(74,4.7,8.5);aim(83);move(2,79,10,6)
+    me(76,6.4,7.6);aim(84);move(2,81,11,6)
     if(!k)fx.innerHTML='<div class="sun31"></div>'
     rest(k===2?'下屋顶':'下楼')
+    $('resume31').onclick=()=>free()
     if(k===2){
        function shooting(){
           if(!resting)return
@@ -549,7 +554,7 @@ function enterRoom30(friend=-1){
  $('light30').onclick=()=>{
     state.night=!state.night;paint();sound.play('chime')
     if(slip.hidden)settle()
-    if(!quiet())showHint(state.night?'灯亮了，池里也多了一轮月。':'云海又亮起来了。')
+    if(!quiet()&&slip.hidden)showHint(state.night?'灯亮了，池里也多了一轮月。':'云海又亮起来了。')
  }
  places31.forEach((p,i)=>$('where31-'+i).onclick=()=>area(i))
  friends31.forEach((f,i)=>{$('call31-'+i).onclick=$('guest31-'+i).onclick=()=>talk(i)})

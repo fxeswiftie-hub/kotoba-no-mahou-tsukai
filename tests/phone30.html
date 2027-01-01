@@ -17,7 +17,7 @@ iframe{display:block;border:none;background:#fff;box-shadow:0 8px 28px #55338818
 </style>
 <nav><strong>云上词书</strong></nav><main></main>
 <script>
-const pages={'每日一词':'?v=p31','栖灵居':'?v=p31#home','薄荷铃':'?v=p31#ki','词书架':'?v=p31#books','复合动词':'?v=p31#catch','N2 文法':'study.html?level=n2&v=30','新修':'study.html?level=n2&v=30#lesson-1','乱修':'study.html?level=n2&v=30#quiz'}
+const pages={'每日一词':'?v=p32','栖灵居':'?v=p32#home','薄荷铃':'?v=p32#ki','词书架':'?v=p32#books','复合动词':'?v=p32#catch','N2 文法':'study.html?level=n2&v=30','新修':'study.html?level=n2&v=30#lesson-1','乱修':'study.html?level=n2&v=30#quiz'}
 for(const [w,h] of [[320,568],[390,844],[430,932]]){
  let s=document.createElement('section')
  s.innerHTML='<small>'+w+' × '+h+'</small><iframe title="手机 '+w+'" width="'+w+'" height="'+h+'"></iframe>'
@@ -28,7 +28,7 @@ for(const [name,url] of Object.entries(pages)){
  b.textContent=name
  b.onclick=()=>{
   for(const x of document.querySelectorAll('nav button'))x.setAttribute('aria-pressed',String(x===b))
-  for(const f of document.querySelectorAll('iframe'))f.src='../'+url.replace('p31','p31'+b.textContent.length+'-'+Object.keys(pages).indexOf(name))
+  for(const f of document.querySelectorAll('iframe'))f.src='../'+url.replace('p32','p32'+b.textContent.length+'-'+Object.keys(pages).indexOf(name))
  }
  document.querySelector('nav').append(b)
 }
